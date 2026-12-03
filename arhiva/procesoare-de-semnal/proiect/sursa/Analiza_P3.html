@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Pr2026 – File-Mitita_131451_Analiza</title>
+<style>
+  @page { size: A4; margin: 15mm 17mm; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10.3pt; line-height: 1.38; color: #111; }
+  h1 { font-size: 14pt; margin: 0 0 2px; }
+  .sub { color: #444; margin: 0 0 10px; }
+  h2 { font-size: 11.5pt; margin: 11px 0 4px; break-after: avoid; }
+  p { margin: 0 0 5px; }
+  ul { margin: 0 0 5px; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  table.swot { width: 100%; border-collapse: collapse; margin: 4px 0 6px; }
+  table.swot td { width: 50%; vertical-align: top; border: 1px solid #888; padding: 5px 8px; }
+  table.swot b { display: block; margin-bottom: 2px; }
+  table.swot ul { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Monitorizarea parametrilor de mediu în zone urbane – P3. Analiza SWOT</h1>
+<p class="sub">Proiect Procesoare de semnal 2026 · FILE-MITIȚĂ Traian, grupa 441A, ID 131451</p>
+
+<h2>Soluția propusă (pe scurt)</h2>
+<p>Rețea de noduri de măsurare în București (intersecții, parcuri, lângă școli, zone industriale) care trimit măsurători
+(JSON: stație, timp, parametru, valoare) la un server. Serverul prelucrează semnalele (validare, filtru median și medie
+mobilă, corecția particulelor la umiditate mare, medii orare cu verificarea completitudinii, comparare cu pragurile) și le
+afișează într-o aplicație web cu hartă, grafice și o prognoză pe 24 de ore.</p>
+
+<h2>Scurt studiu state-of-the-art</h2>
+<ul>
+  <li><b>Rețeaua oficială (RNMCA, calitateaer.ro):</b> stații de referință, precise, dar puține în București și cu perioade
+    fără date. România a fost condamnată de CJUE (cauza C-638/18, 2020) pentru depășirea sistematică a limitei zilnice
+    de PM10 în București.</li>
+  <li><b>Rețele de senzori ieftini:</b> Sensor.Community (senzori SDS011 + BME280 montați de cetățeni, date deschise),
+    InfoAer al Primăriei București, Airly (senzori proprii, inclusiv în școli), uRADMonitor (rețea românească).</li>
+  <li><b>Agregatoare și prognoză:</b> IQAir AirVisual și WAQI/aqicn combină stațiile oficiale cu senzorii; Google Air
+    Quality API (fostul BreezoMeter) dă prognoză pe baza unui model; CAMS (Copernicus) are prognoză europeană pe 4 zile,
+    la rezoluție de aproximativ 11 km.</li>
+  <li><b>Context legal:</b> Legea 104/2011 (limitele actuale) și Directiva (UE) 2024/2881, care coboară limitele până în 2030.</li>
+</ul>
+<p>Ce lipsește la soluțiile existente: rezoluție pe tipuri de loc (o intersecție față de un parc din același cartier),
+transparență asupra prelucrării (semnal brut față de filtrat) și explicații pe înțelesul oricui.</p>
+
+<h2>Analiza SWOT</h2>
+<table class="swot">
+<tr>
+<td><b>S – Puncte tari</b>
+<ul>
+  <li>noduri ieftine (ESP32, SDS011, BME280), deci se pot pune multe, pe tipuri de loc diferite;</li>
+  <li>prelucrare de semnal vizibilă: valorile brute lângă cele filtrate, vârfurile eliminate, completitudinea;</li>
+  <li>prognoză pe 24 h și „cel mai curat interval” al zilei, explicate pe înțeles;</li>
+  <li>aplicație web ușoară, cu hartă proprie, merge repede și pe telefon.</li>
+</ul></td>
+<td><b>W – Puncte slabe</b>
+<ul>
+  <li>senzorii ieftini greșesc la umiditate mare și derivă în timp, nu sunt certificați;</li>
+  <li>NO<sub>2</sub> și CO vin dintr-un model (CAMS), nu sunt măsurate de nodurile noastre;</li>
+  <li>la început sunt puține noduri, deci acoperire mică;</li>
+  <li>un singur server și dependență de servicii externe (date meteo, model de prognoză).</li>
+</ul></td>
+</tr>
+<tr>
+<td><b>O – Oportunități</b>
+<ul>
+  <li>interes public mare pentru calitatea aerului în București (decizia CJUE, rețeaua oficială criticată);</li>
+  <li>limitele noi din 2030 obligă autoritățile să măsoare mai mult;</li>
+  <li>școli, asociații de proprietari și primării care caută date locale;</li>
+  <li>date deschise (Sensor.Community, CAMS) pentru completare și calibrare; finanțări smart-city.</li>
+</ul></td>
+<td><b>T – Amenințări</b>
+<ul>
+  <li>concurenți mari și cunoscuți (Airly, IQAir, Google);</li>
+  <li>licențele unor surse de date interzic redistribuirea sau uzul comercial;</li>
+  <li>vandalism, intemperii și defecte la nodurile de pe stradă;</li>
+  <li>încredere scăzută în senzorii ieftini după valorile contestate ale altor rețele.</li>
+</ul></td>
+</tr>
+</table>
+
+<h2>Ce rezultă din analiză pentru etapele următoare</h2>
+<ul>
+  <li>Datele de test devin date din București (Sensor.Community + CAMS) în locul setului UCI „Air Quality” din P2, care
+    are o singură stație din Italia și nu conține PM2.5/PM10.</li>
+  <li>Corecția de umiditate pentru particule și calibrarea nodurilor față de cea mai apropiată stație oficială.</li>
+  <li>Pragurile se verifică pe perioada lor (PM10 pe 24 h, NO<sub>2</sub> pe oră, CO pe 8 h), iar pentru „acum” se folosește
+    indicele european de calitate a aerului (pe valori orare).</li>
+  <li>Accesul la server pentru trimiterea datelor se face cu cheie; observațiile din implementare vor fi adăugate în
+    documentația finală.</li>
+</ul>
+</body>
+</html>

@@ -49,3 +49,13 @@ legătură/tăietură și că e minimală. `sursa/tema1_calcule.py`: calculele T
 
 ## Status
 Rezolvări gata de copiat de mână; nu sunt încărcate.
+
+## Tema 4 (adăugată 3 dec 2026)
+- Moodle assignid 8586, termen 17 dec 2026 08:59, scris de mână → PDF scanat. Enunț (`materiale/CAF - Tema 4.pdf`): pentru AMDEC
+  (FMEA/FMECA) sau arbori de defectare, să se găsească online și să se comenteze un exemplu, altul decât cele de la curs; etapele
+  metodei și avantajele ei. Curs 6 (`materiale/curs/CAF - Curs 6.pdf`) are ca exemple: servomotor, protecție la incendiu, „no light in
+  the room”, audit failure (toate arbori).
+- Ales: FMEA pentru un bancomat (funcția „eliberează suma cerută”, exemplul de pe pagina ASQ despre FMEA); notele S/O/D sunt estimate de
+  mine și spuse ca atare. Etape (7), tabel cu 6 rânduri, RPN 200/192/160/126/84/84, acțiuni corective cu RPN recalculat, avantaje + o
+  limită (nu tratează combinații → arbori de defectare).
+- Foaie de copiat: `caf/teme/CAF_Tema4_de_copiat.pdf` (2 pagini), sursa `sursa/CAF_Tema4.html`, copiată și în `~/Desktop/CAF teme de copiat/`.

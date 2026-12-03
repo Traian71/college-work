@@ -58,3 +58,11 @@
 - **Testat aici:** server + simulator prin HTTP, toate rutele, previzualizarea pe desktop/telefon, luminos/întunecat.
 - **Previzualizare (date demonstrative):** https://claude.ai/artifact/4fGRNyKrKr5kX7mQzb7PNC (privat), fișierele în
   `sursa/previzualizare/`, refăcute cu `sursa/aplicatie/export_demo.py` + `construieste_previzualizare.py`.
+
+## P3 încărcat (3 dec 2026)
+
+- Moodle „P3 Upload” (assignid 11001, termen extins 6 dec 2026, doar .pdf, 1 fișier).
+- PDF: `procesoare-de-semnal/proiect/Pr2026 –File-Mitita_131451_Analiza.pdf` (2 pagini): soluția pe scurt, scurt SOTA
+  (RNMCA, Sensor.Community, InfoAer, Airly, uRADMonitor, IQAir/WAQI, Google AQ API, CAMS, Legea 104/2011, Directiva 2024/2881,
+  CJUE C-638/18), SWOT în tabel 2×2, ce rezultă pentru etapele următoare. Sursa: `sursa/Analiza_P3.html` (din `sursa/analiza-p3.md`,
+  fără afirmațiile greu de verificat). **Status: submitted, 3 dec 2026.**
