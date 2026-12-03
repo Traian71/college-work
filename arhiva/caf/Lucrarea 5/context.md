@@ -20,7 +20,7 @@
     - `Ex2`: the handout's λp table.
     - `Ex3`: R(t) table and 2 charts.
     - `Ex4`, `Ex5`: tables only.
-    - `Ex6`, `Ex7`: the RDF formulas (asked by the task), parameters and λ.
+    - `Ex6`, `Ex7`: parameter and λ tables only; Traian did not want the formulas written out.
   - Not uploaded. Moodle "Referate laborator" wants PDFs, and that is his.
 - **Values** (from sqconline, 3 Dec 2026, in failures/10⁶ h):
   - Inputs:

@@ -1,5 +1,5 @@
 # Genereaza "CAF L5 rezolvare.xlsx" (ruleaza din radacina repo-ului).
-# Un sheet pe exercitiu (Ex1..Ex7), fara titluri sau text explicativ (cerinta lui Traian), doar ce cere fisa.
+# Un sheet pe exercitiu (Ex1..Ex7), fara titluri, formule scrise sau text explicativ (cerinta lui Traian), doar tabele.
 # Ex2-5: λp de pe sqconline.com (MIL-HDBK-217, Resistor / Capacitor MTBF), 3 dec 2026:
 #   rezistor RL (fixed, film), calitate R, 0.5 W din 1 W; condensator CK (fixed, ceramic), 1 uF, calitate R, 1 V nominal,
 #   5 V aplicat, 100 ohm; laborator = GB 20 °C, aerian = AIF 40 °C, naval = NS 60 °C.
@@ -200,27 +200,18 @@ def ci(tac, P, n, nefav):
 cazuri = [dioda(30, 0.01, 365, False), dioda(70, 0.1, 730, True), ci(30, 0.05, 365, False), ci(70, 0.3, 730, True)]
 
 ws = wb.create_sheet('Ex6')
-ws['A1'] = 'Diodă (1N4148, DO-35):  λ = [πU·λ0·Σ(πt)i·τi/(τon+τoff) + 2,75·10⁻³·Σ(πn)i·(ΔTi)^0,68·λB + πI·λEOS]·10⁻⁹/h'
-ws['A2'] = 'CI (LM741, bipolar liniar, PDIL 8):  λ = [(λ1·N·e^(−0,35a) + λ2)·Σ(πt)i·τi/(τon+τoff) + 2,75·10⁻³·πα·Σ(πn)i·(ΔTi)^0,68·λ3 + πI·λEOS]·10⁻⁹/h'
-antet(ws, 4, 1, ['', 'Diodă', '', 'CI', ''])
-antet(ws, 5, 1, ['', 'favorabil', 'nefavorabil', 'favorabil', 'nefavorabil'])
-ws.merge_cells('B4:C4')
-ws.merge_cells('D4:E4')
+antet(ws, 1, 1, ['', 'Diodă', '', 'CI', ''])
+antet(ws, 2, 1, ['', 'favorabil', 'nefavorabil', 'favorabil', 'nefavorabil'])
+ws.merge_cells('B1:C1')
+ws.merge_cells('D1:E1')
 randuri = [('tac (°C)', 'tac', '0'), ('P (W)', 'P', '0.00'), ('tj (°C)', 'tj', '0.0'), ('πt', 'pt', '0.000'),
            ('n (cicluri/an)', 'n', '0'), ('ΔT (°C)', 'dT', '0.0'), ('λEOS (FIT)', 'eos', '0'),
            ('λdie (FIT)', 'die', '0.000'), ('λpackage (FIT)', 'pack', '0.000'), ('λoverstress (FIT)', 'over', '0'),
            ('λ (FIT)', 'lam', '0.00')]
 for k, (et, cheie, fmt) in enumerate(randuri):
-    celula(ws, 6 + k, 1, et)
+    celula(ws, 3 + k, 1, et)
     for j, c in enumerate(cazuri):
-        celula(ws, 6 + k, 2 + j, c[cheie], fmt)
-r0 = 6 + len(randuri) + 1
-fixe = [('Diodă', 'λ0 = 0,07 FIT;  λB = 2,5 FIT;  Rja = 400 °C/W;  πU = 1;  τon = 1, τoff = 0'),
-        ('CI', f'λ1 = 2,2·10⁻² FIT;  N = 20;  a = 22;  λ2 = 3,3 FIT;  λ3 = {l3:.2f} FIT;  Rja = {Rja_ci:.0f} °C/W;  '
-               f'πα = {pa:.2f};  τon = 1, τoff = 0')]
-for k, (a, b) in enumerate(fixe):
-    ws.cell(r0 + k, 1, a)
-    ws.cell(r0 + k, 2, b)
+        celula(ws, 3 + k, 2 + j, c[cheie], fmt)
 latimi(ws, [18, 13, 13, 13, 13])
 
 # ---------------------------------------------------------------- Ex7 (RDF 2000, circuit hibrid)
@@ -242,10 +233,7 @@ B_dep = pt_h * ((0.01 * Re + 0.04 * Rm) * pii + 0.1 * Cd)
 B = (B_int + B_dep) * (1 + ciclu)
 
 ws = wb.create_sheet('Ex7')
-ws['A1'] = 'λ = (A + B)·10⁻⁹/h'
-ws['A2'] = 'A = ΣλS + 0,023·|αS − αC|^1,68 · 2,7·10⁻³·Σ(πn)i·(ΔTi)^0,68 · 0,2·πp·D^1,57'
-ws['A3'] = 'B = {5·10⁻³·πc·[Nt·√(1 + Nt/S) + Np·(1 + 0,1·√S)/3·πL + 0,8·Nx] + πt·[Σ(0,01·Re + 0,04·Rm)·πi + 0,1·C]} · (1 + 2,7·10⁻³·Σ(πn)i·(ΔTi)^0,68)'
-antet(ws, 5, 1, ['Mărime', 'Valoare'])
+antet(ws, 1, 1, ['Mărime', 'Valoare'])
 date7 = [('λS CI (FIT)', lamS[0], '0.00'), ('λS diodă (FIT) × 2', lamS[1], '0.00'), ('αS (ppm/°C)', aS, '0.0'),
          ('αC (ppm/°C)', aC, '0.0'), ('n (cicluri/an)', 365, '0'), ('ΔT (°C)', 8, '0'), ('πp', pp, '0'),
          ('D (mm)', D, '0'), ('S (cm²)', S, '0'), ('Nt', Nt, '0'), ('Np', Np, '0'), ('πL', piL, '0'), ('Nx', Nx, '0'),
@@ -254,9 +242,9 @@ date7 = [('λS CI (FIT)', lamS[0], '0.00'), ('λS diodă (FIT) × 2', lamS[1], '
          ('ΣλS (FIT)', A_add, '0.00'), ('A package (FIT)', A_pack, '0.00'), ('A (FIT)', A, '0.00'),
          ('B (FIT)', B, '0.000'), ('λ (FIT)', A + B, '0.00')]
 for k, (et, v, fmt) in enumerate(date7):
-    celula(ws, 6 + k, 1, et)
-    celula(ws, 6 + k, 2, v, fmt)
-for r in range(6 + len(date7) - 5, 6 + len(date7)):
+    celula(ws, 2 + k, 1, et)
+    celula(ws, 2 + k, 2, v, fmt)
+for r in range(2 + len(date7) - 5, 2 + len(date7)):
     ws.cell(r, 1).font = bold
     ws.cell(r, 2).font = bold
 latimi(ws, [22, 12])
