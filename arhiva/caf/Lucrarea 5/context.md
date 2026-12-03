@@ -7,13 +7,20 @@
   3. R(t) = e^(−λp·t) over 0–1000 h in 100 h steps, with 2 charts.
   4. How λ changes when one parameter changes.
   5. Lowering the electrical stress.
-  - The bonus 6–7 (RDF 2000) was not done.
+  - Bonus: 6. RDF 2000 models and failure rates for 2 active components (favourable / unfavourable). 7. The model for a
+    complex component, e.g. a hybrid circuit.
   - Traian asked (3 Dec 2026) for it "in an excel" in `caf/Lucrarea 5/`.
-- **Deliverable:** `caf/Lucrarea 5/CAF L5 rezolvare.xlsx`, one sheet `Aplicatie`, fits on 1 printed page:
-  - the series model as a row of blocks;
-  - the λp table, the R(t) table and 2 charts;
-  - small tables for questions 4 and 5, one line each.
-  - Traian asked for it much simpler, without text: "simplifică-l mult mai mult".
+- **Deliverable:** `caf/Lucrarea 5/CAF L5 rezolvare.xlsx`, one sheet per exercise, `Ex1`–`Ex7`. There are no titles
+  and no explanatory text, only what the handout asks.
+  - Traian's requests (3 Dec 2026):
+    - first "simplifică-l mult mai mult";
+    - then one sheet per exercise, strictly the lab's content, plus the bonus.
+  - Sheets:
+    - `Ex1`: "Model serie" and the chain of blocks.
+    - `Ex2`: the handout's λp table.
+    - `Ex3`: R(t) table and 2 charts.
+    - `Ex4`, `Ex5`: tables only.
+    - `Ex6`, `Ex7`: the RDF formulas (asked by the task), parameters and λ.
   - Not uploaded. Moodle "Referate laborator" wants PDFs, and that is his.
 - **Values** (from sqconline, 3 Dec 2026, in failures/10⁶ h):
   - Inputs:
@@ -36,6 +43,24 @@
   - Q5:
     - Resistor at 0.25 W: 0.000191 / 0.005378 / 0.003353.
     - Capacitor at 0.5 V: 0.000124 / 0.004505 / 0.004583. The handout's 5 V on a 1 V capacitor gives πV ≈ 580.
+- **Bonus (RDF 2000, UTE C 80-810).** Mission profile:
+
+  | Case | Ambient | Operation | Cycles | Other |
+  |---|---|---|---|---|
+  | Favourable | 30 °C | permanent | n = 365/year, ΔT = 8 °C | |
+  | Unfavourable | 70 °C, higher power | on/off twice a day (n = 730) | ΔT = ΔTj/3 + tac − 15 | the IC is an interface on railways: λEOS = 100 FIT |
+
+  - **Ex6, diode** 1N4148, DO-35 (λ0 0.07, λB 2.5, Rja 400): 2.56 FIT favourable, 19.29 FIT unfavourable.
+  - **Ex6, IC** LM741, bipolar linear, N = 20, a = 22, PDIL 8 (λ3 = 9.72, Rja = 171, πα = 1.05): 11.81 FIT favourable,
+    212.96 FIT unfavourable.
+  - **Ex7, hybrid amplifier.**
+    - Inputs:
+      - Alumina substrate on FR4.
+      - Add-ons: the IC and 2 diodes from Ex6, favourable case.
+      - D = 25 mm, S = 6 cm².
+      - 6 thick-film resistors.
+    - Result: A = 48.03 FIT, B = 0.31 FIT, λ = 48.34 FIT.
+  - All of these choices are my own, as the task allows ("la alegere").
 - **Sources:**
   - `sursa/genereaza_l5.py` builds the workbook.
   - `sursa/genereaza_l5_v1_detaliat.py` is the first, longer version, with π-factor tables, formulas and observations.
