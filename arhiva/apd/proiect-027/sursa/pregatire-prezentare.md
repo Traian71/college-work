@@ -13,6 +13,15 @@
   apoi A (ca în rularea din raport). C pleacă la 45 s după pornirea lui și E intră la 15 s după pornirea lui, deci:
   C trebuie pornit cu 5–45 s înainte de A, iar E cu cel mult 15 s înainte de A. Altfel evenimentele cad în afara fluxului de 40 s.
 
+## Packet Tracer pas cu pas (RC)
+- Packet Tracer 9.0.1, modul Realtime. Fișierul: `~/college/college-work/apd/proiect-027/RC/Tema027_RC_FileMitita_Traian.pkt`.
+- Ce arăți: topologia (5 SBC-PT + switch 2960, legături verzi); pe o placă, tabul Physical (modulul PT-IOT-NM-1CFE)
+  și Config (IP-ul); tabul Programming cu proiectul plăcii (Sursa_A pe A, Membru_B … Membru_E), fișierul main.py.
+- Rulare: pe fiecare placă, Programming → main.py → Run; ordinea B, C, D, E la ~8 s, apoi A. Ieșirea apare în consola de jos.
+  La A urmărești: JOIN-urile, „trimiteri: 4” de la n = 16, „LEAVE de la 192.168.1.3 … 46”, „trimiteri: 3” după, rezumatul final (266).
+- Programele nu se opresc singure (rămân într-o buclă la final): înainte de o rulare nouă dai Stop pe toate plăcile.
+- Dacă nu merge live, arăți capturile din raportul RC (fig. 1–7), care sunt din rularea bună.
+
 ## Cifre de știut
 - B = 512, K = 4 consumatori, p = 5 (1 producător + 4), capacități 1/8/64, n = 1.000.000 și 4.000.000, MacBook Air M2 (8 nuclee logice).
 - S ≈ 1,40–1,45 (1M) și 1,50–1,53 (4M); E ≈ 0,3; C ≈ 3,3–3,6 × Ts.
