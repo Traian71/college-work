@@ -36,3 +36,5 @@
 - **Upload:** încercat pe 12 nov, refuzat de Moodle: trimiterile se deschid abia **duminică 15 nov 2026, 00:00**
   (allowsubmissionsfromdate). De încărcat atunci: `python3 instrumente/moodle.py submit 7573 apd/proiect-027/Tema027_FileMitita_Traian.zip --yes`.
 - **Status:** încărcat pe Moodle de Claude pe 15 nov 2026, la cererea lui Traian (status submitted, `Tema027_FileMitita_Traian.zip`). Prezentarea e în săptămânile 9–10 (23 nov – 4 dec).
+- **Prezentare:** poimâine, 9 dec 2026 (Traian a ales un număr liber până la 40 ca să prezinte printre primii). Fițuica de pregătire:
+  `sursa/pregatire-prezentare.md` (ordinea prezentării, demo, cifre, întrebări probabile).
