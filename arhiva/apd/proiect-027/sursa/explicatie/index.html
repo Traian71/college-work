@@ -1,0 +1,283 @@
+<title>Merge Sort pe niveluri</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE everyday, o lecție pentru un student care prezintă mâine
+   IDEA o bucătărie de restaurant: ospătarul scrie bonuri, bucătarii le iau de pe șină
+   PICTURE nivelurile sortării, desenate cu cifre reale, apoi bucătăria cu șina de bonuri
+   COLOUR alb / aproape negru, roșu-roșie pentru bonuri, câte o culoare pe bucătar
+   TYPE Figtree 800 pentru titluri, Figtree pentru text
+   LAYOUT laptop: titlu sus, desenul pe toată lățimea, secțiuni text + desen; telefon: totul pe o coloană */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--ink:light-dark(#16181d,#eceef2);--soft:light-dark(#5d626d,#a3a8b3);--line:light-dark(#e3e5ea,#2a2e36);--panel:light-dark(#f5f6f8,#181b21);--bon:light-dark(#ff4d2e,#ff6a4d);--paper:light-dark(#fff8ec,#2a241b);--c1:#2f6bff;--c2:#f08a00;--c3:#12a37a;--c4:#d9467a;--gri:light-dark(#c9ccd3,#3b404a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:18px;color:var(--soft)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:start}
+.panel{background:var(--panel);border-radius:14px;padding:clamp(14px,2.5vw,24px)}
+.hr{border:0;border-top:1px solid var(--line);margin:0}
+/* nivelurile cu cifre */
+.niv{display:grid;gap:10px}
+.rand{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+.rand .et{font-size:13px;color:var(--soft);line-height:1.3}
+.rand .et b{display:block;color:var(--ink);font-size:14px}
+.grupuri{display:flex;gap:8px;flex-wrap:wrap}
+.grup{display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--g,var(--gri))}
+.cel{width:clamp(28px,4.6vw,40px);height:clamp(28px,4.6vw,40px);display:grid;place-items:center;background:var(--bg);border-radius:6px;font-weight:600;font-size:clamp(12px,1.6vw,15px);font-variant-numeric:tabular-nums}
+.sageata{color:var(--soft);font-size:13px;padding-left:calc(7.5em + 12px)}
+.nota{font-size:14px;color:var(--soft);margin-top:12px}
+/* vectorul mare */
+.vector{display:flex;height:38px;border-radius:8px;overflow:hidden;gap:2px;background:var(--bg)}
+.vector i{flex:1;background:var(--gri)}
+.vector i:nth-child(4n+1){background:var(--c1)}
+.vector i:nth-child(4n+2){background:var(--c2)}
+.vector i:nth-child(4n+3){background:var(--c3)}
+.vector i:nth-child(4n+4){background:var(--c4)}
+.cifre{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+/* grafic niveluri */
+.bare{display:grid;gap:6px}
+.bara{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bara .t{height:18px;border-radius:4px;background:var(--bon)}
+.bara.putin .t{background:var(--gri)}
+.bara .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bara .w{color:var(--soft);white-space:nowrap}
+/* bucătăria */
+.bucatarie{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.statie{background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.statie h3{margin:0;font-size:16px}
+.statie .cod{font:13px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft)}
+.om{width:44px;height:44px}
+.sina{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border:2px dashed var(--gri);border-radius:10px}
+.bon{background:var(--paper);border-top:4px solid var(--bon);border-radius:4px;padding:6px 8px;font-size:13px;line-height:1.25;box-shadow:0 1px 0 var(--line)}
+.bon b{display:block;font-size:14px}
+.liber{border:2px dashed var(--gri);border-radius:4px;width:58px;min-height:44px}
+.bucatari{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bucatar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.bucatar span{width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-size:12px}
+.dest{display:flex;gap:3px;margin-top:4px}
+.dest div{flex:1;height:30px;border-radius:5px;background:var(--c);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.flux{display:none}
+/* tabel termeni */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+/* bucata fara pereche + table */
+.pasi{display:grid;gap:10px}
+.lin{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pc{height:34px;min-width:44px;padding:0 10px;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;background:var(--c,var(--gri))}
+.pc.gol{background:none;border:2px dashed var(--gri);color:var(--soft)}
+.tabla{flex:1;border:2px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.tabla b{display:block;margin-bottom:6px}
+/* viata unui bucatar */
+.viata{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st{padding:10px 14px;border-radius:999px;background:var(--panel);font-weight:600;font-size:15px;border:2px solid var(--line)}
+.st.activ{border-color:var(--c1)}
+.st.fin{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ar{color:var(--soft);font-size:14px}
+/* de ce 1,5 */
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600;color:#fff}
+.split div{display:grid;place-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.mare{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.repere{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:14px}
+.repere div{background:var(--panel);border-radius:12px;padding:12px}
+.repere span{display:block;color:var(--soft);font-size:14px}
+.script{border-left:4px solid var(--bon);background:var(--panel);border-radius:0 12px 12px 0;padding:16px 18px;font-size:17px}
+.script p{max-width:none}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.bucatarie{grid-template-columns:minmax(0,1fr)}.flux{display:block;text-align:center;color:var(--soft);font-size:20px;line-height:1}}
+@media(max-width:600px){.rand{grid-template-columns:minmax(0,1fr);gap:4px}.sageata{padding-left:0}.bara{grid-template-columns:4.6em minmax(0,1fr) 4em;font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;gap:6px;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0;display:block}.stack td::before{content:attr(data-l);display:block;color:var(--soft);font-size:12.5px}
+.grupuri{gap:5px}.grup{padding:2px}.cel{width:27px;height:27px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Merge Sort pe niveluri, cu bucătari</h1>
+  <p class="lead">Tema 027 pe înțelesul tuturor: ce știi din video, ce face în plus programul și cum explici asta mâine.</p>
+  <div class="duo" style="margin-top:22px">
+    <div>
+      <h2>Ce ai văzut în video e bun</h2>
+      <p>Tai vectorul până rămân numere singure, apoi le lipești două câte două, în ordine: 1+1 dă 2, 2+2 dă 4, 4+4 dă 8.</p>
+      <p>Truc important: <b>tăiatul nu sortează nimic.</b> Doar hotărăște cine se lipește cu cine. Toată munca e la „lipește în ordine”, adică la <b>interclasare</b>.</p>
+      <p>Așa că programul nostru sare peste tăiat și pornește direct de jos, nivel cu nivel. Desenul arată exact asta.</p>
+    </div>
+    <div class="panel"><div class="niv" id="niv"></div>
+      <p class="nota">Fiecare rând e un <b>nivel</b>. Pe un nivel, lipiturile sunt independente: perechea verde nu are nevoie de perechea portocalie. Aici intră paralelismul.</p>
+    </div>
+  </div>
+</div></section>
+
+<hr class="hr">
+
+<section class="band"><div class="wrap duo">
+  <div>
+    <h2>Cu 1.000.000 de numere începem din bucăți de 512</h2>
+    <p>Ai putea tăia până la 1 element și cu un milion de numere, calculatorul poate. Tema cere însă altfel: vectorul se împarte în <b>blocuri de 512</b>, iar fiecare bloc se sortează exact ca în video, de un singur thread.</p>
+    <p>După asta avem 1.954 de bucăți sortate. De aici încep nivelurile: 512 + 512 → 1.024, apoi 2.048 și tot așa, până la vectorul întreg. Sunt <b>11 niveluri</b>.</p>
+  </div>
+  <div class="panel">
+    <div class="vector" aria-label="Vectorul de 1.000.000 împărțit în blocuri"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cifre"><span>poziția 0</span><span>1.954 de blocuri de câte 512</span><span>999.999</span></div>
+    <p class="nota">Desenul are mai puține blocuri, să se vadă. Fiecare culoare e un bloc deja sortat.</p>
+    <h3 style="margin:18px 0 8px;font-size:16px">Câte perechi are fiecare nivel</h3>
+    <div class="bare" id="bare"></div>
+    <p class="nota">Pe ultimele niveluri sunt mai puține perechi decât bucătari, deci unii stau degeaba (gri).</p>
+  </div>
+</div></section>
+
+<hr class="hr">
+
+<section class="band"><div class="wrap">
+  <h2>Un nivel e o bucătărie cu 4 bucătari</h2>
+  <p>Ia primul nivel dintr-un vector mic de 8 blocuri. Trebuie făcute 4 lipituri: 1+2, 3+4, 5+6, 7+8. Le fac 4 bucătari în același timp.</p>
+  <div class="bucatarie" style="margin-top:16px">
+    <div class="statie">
+      <svg class="om" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="13" r="8" fill="var(--ink)"/><path d="M8 42c0-9 6-15 14-15s14 6 14 15z" fill="var(--ink)"/><rect x="27" y="24" width="12" height="15" rx="2" fill="var(--paper)" stroke="var(--bon)" stroke-width="2"/></svg>
+      <h3>Ospătarul = producătorul</h3>
+      <p style="margin:0;font-size:15px">Scrie bonurile și le pune pe șină. Un bon spune doar <i>ce</i> bucăți se lipesc, nu numerele.</p>
+      <div class="cod">coada.Add(Pereche(st, mij, dr))</div>
+      <p style="margin:0;font-size:15px">La final strigă „gata comenzile”.</p>
+      <div class="cod">coada.CompleteAdding()</div>
+    </div>
+    <div class="flux" aria-hidden="true">↓</div>
+    <div class="statie">
+      <h3>Șina cu bonuri = BlockingCollection</h3>
+      <div class="sina"><div class="bon"><b>1 + 2</b>0 … 1024</div><div class="bon"><b>3 + 4</b>1024 … 2048</div><div class="bon"><b>5 + 6</b>2048 … 3072</div><div class="liber"></div><div class="liber"></div></div>
+      <p style="margin:0;font-size:15px">Are <b>loc limitat</b> (am testat 1, 8 și 64 de locuri). Plină: ospătarul așteaptă. Goală: bucătarii așteaptă. Asta face singură, de aici numele „blocking”.</p>
+    </div>
+    <div class="flux" aria-hidden="true">↓</div>
+    <div class="statie">
+      <h3>Bucătarii = consumatorii</h3>
+      <div class="bucatari"><div class="bucatar" style="--c:var(--c1)"><span>C1</span>ia 1 + 2</div><div class="bucatar" style="--c:var(--c2)"><span>C2</span>ia 3 + 4</div><div class="bucatar" style="--c:var(--c3)"><span>C3</span>ia 5 + 6</div><div class="bucatar" style="--c:var(--c4)"><span>C4</span>ia 7 + 8</div></div>
+      <p style="margin:0;font-size:15px">Fiecare scrie rezultatul în <b>bucata lui</b> din vectorul destinație:</p>
+      <div class="dest"><div style="--c:var(--c1)">C1</div><div style="--c:var(--c2)">C2</div><div style="--c:var(--c3)">C3</div><div style="--c:var(--c4)">C4</div></div>
+      <p style="margin:0;font-size:15px">Nu se calcă pe picioare, deci <b>nu e nevoie de lock</b>.</p>
+    </div>
+  </div>
+  <p style="margin-top:16px">Când toți au terminat, șeful (threadul principal) așteaptă pe fiecare cu <code>Join</code> și abia apoi trece la nivelul următor, pentru că acela lipește ce s-a lipit acum.</p>
+</div></section>
+
+<hr class="hr">
+
+<section class="band"><div class="wrap">
+  <h2>Dicționar: ce înseamnă fiecare cuvânt din cod</h2>
+  <div style="overflow-x:auto">
+  <table class="stack">
+    <thead><tr><th>În cod</th><th>În bucătărie</th><th>Ce face de fapt</th></tr></thead>
+    <tbody id="dictionar"></tbody>
+  </table>
+  </div>
+</div></section>
+
+<hr class="hr">
+
+<section class="band"><div class="wrap duo">
+  <div>
+    <h2>Două table și bucata fără pereche</h2>
+    <p>Lipirea nu se poate face pe loc, așa că sunt două „table”: citești de pe <b>sursă</b> și scrii pe <b>destinație</b>. La nivelul următor își schimbă rolurile.</p>
+    <p>Dacă numărul de bucăți e impar, ultima n-are pereche. Nu se lipește cu nimic, dar trebuie <b>copiată</b> pe destinație. Altfel, după schimbarea tablelor, locul ei ar avea date vechi.</p>
+  </div>
+  <div class="panel pasi">
+    <div class="lin"><b style="width:6.5em">Sursa</b><div class="pc" style="--c:var(--c1)">1</div><div class="pc" style="--c:var(--c1)">2</div><div class="pc" style="--c:var(--c2)">3</div><div class="pc" style="--c:var(--c2)">4</div><div class="pc" style="--c:var(--c3)">5</div></div>
+    <div class="lin"><b style="width:6.5em">Bonuri</b><div class="bon"><b>1 + 2</b></div><div class="bon"><b>3 + 4</b></div><span class="ar">5 n-are pereche</span></div>
+    <div class="lin"><b style="width:6.5em">Destinația</b><div class="pc" style="--c:var(--c1);flex:2">1 2 lipite</div><div class="pc" style="--c:var(--c2);flex:2">3 4 lipite</div><div class="pc" style="--c:var(--c3)">5 copiat</div></div>
+    <div class="lin" style="margin-top:6px"><div class="tabla"><b>Nivelul 1</b>citește sursa → scrie destinația</div><span class="ar">⇄</span><div class="tabla"><b>Nivelul 2</b>citește destinația → scrie sursa</div></div>
+  </div>
+</div></section>
+
+<hr class="hr">
+
+<section class="band"><div class="wrap duo">
+  <div>
+    <h2>Viața unui bucătar (diagrama de stări)</h2>
+    <p>Asta e diagrama de stări de la IS, spusă simplu: bucătarul așteaptă un bon, lipește, apoi așteaptă iar. Pleacă acasă doar când ospătarul a strigat „gata comenzile” <b>și</b> pe șină nu mai e nimic.</p>
+    <p>Dacă ospătarul ar uita de <code>CompleteAdding</code>, bucătarii ar aștepta la nesfârșit, iar șeful ar aștepta după ei: programul s-ar bloca.</p>
+  </div>
+  <div class="panel">
+    <div class="viata"><div class="st">Aștept un bon</div><span class="ar">→ am luat bonul →</span><div class="st activ">Lipesc în ordine</div><span class="ar">→ înapoi la așteptat</span></div>
+    <div class="viata" style="margin-top:14px"><span class="ar">șina închisă și goală →</span><div class="st fin">Plec acasă (threadul se termină)</div></div>
+    <p class="nota">În cod e o singură linie: <code>foreach (Pereche p in coada.GetConsumingEnumerable())</code>. Ea face singură toate trei stările.</p>
+  </div>
+</div></section>
+
+<hr class="hr">
+
+<section class="band"><div class="wrap duo">
+  <div>
+    <h2>De ce e doar de 1,5 ori mai rapid, deși sunt 5 threaduri</h2>
+    <p><b>Unu:</b> sortarea blocurilor de 512 o face un singur thread, cum cere tema. E cam 45% din toată munca (9 din cele ~20 de niveluri ale unui Merge Sort pe un milion).</p>
+    <p><b>Doi:</b> pe ultimele niveluri sunt 1–2 bonuri pentru 4 bucătari, deci lucrează unul și ceilalți stau.</p>
+    <p><b>Trei:</b> ospătarul e numărat printre cele 5 threaduri, dar el doar scrie bonuri mici, deci aproape stă. De asta eficiența e ~0,3.</p>
+  </div>
+  <div class="panel">
+    <div class="split"><div style="flex:45;background:var(--soft)">1 thread: blocurile</div><div style="flex:55;background:var(--c1)">4 bucătari: nivelurile</div></div>
+    <div class="cifre"><span>~45% din muncă</span><span>~55% din muncă</span></div>
+    <div class="repere">
+      <div><span class="mare">1,7</span><span>maximul posibil așa (legea lui Amdahl)</span></div>
+      <div><span class="mare">1,4–1,5</span><span>cât am măsurat (1 mil. și 4 mil. de numere)</span></div>
+      <div><span class="mare">0,3</span><span>eficiența E = S / 5</span></div>
+    </div>
+  </div>
+</div></section>
+
+<hr class="hr">
+
+<section class="band"><div class="wrap">
+  <h2>Ce spui mâine, în 30 de secunde</h2>
+  <div class="script">
+    <p>„Vectorul se împarte în blocuri de 512, sortate secvențial cu Merge Sort. Apoi blocurile se interclasează două câte două, pe niveluri. Pe fiecare nivel, un thread producător pune în BlockingCollection descrierile perechilor, iar 4 consumatori le iau și le interclasează în intervale separate din vectorul destinație, deci fără lock.</p>
+    <p>Producătorul semnalează finalul cu CompleteAdding, iar threadul principal face Join pe toți înainte de nivelul următor. Bucata fără pereche se copiază, apoi sursa și destinația își schimbă rolurile. Accelerarea iese în jur de 1,5, pentru că sortarea blocurilor e secvențială și pe ultimele niveluri sunt prea puține perechi pentru toți consumatorii.”</p>
+  </div>
+</div></section>
+
+<script>
+{
+  const culori = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)"];
+  const start = [38, 27, 43, 3, 9, 82, 10, 15];
+  const lipeste = (a, b) => { const r = []; let i = 0, j = 0; while (i < a.length && j < b.length) r.push(a[i] <= b[j] ? a[i++] : b[j++]); return r.concat(a.slice(i), b.slice(j)); };
+  let nivel = start.map((x) => [x]);
+  const randuri = [["Pornire", "8 bucăți de câte 1", nivel]];
+  const nume = ["Nivelul 1", "Nivelul 2", "Nivelul 3"];
+  for (let k = 0; nivel.length > 1; k++) {
+    const nou = [];
+    for (let i = 0; i < nivel.length; i += 2) nou.push(lipeste(nivel[i], nivel[i + 1]));
+    nivel = nou;
+    randuri.push([nume[k], `${nou.length} ${nou.length === 1 ? "bucată" : "bucăți"} de câte ${nou[0].length}`, nou]);
+  }
+  document.getElementById("niv").innerHTML = randuri.map(([t, s, gr], r) => `
+    ${r ? `<div class="sageata">↓ lipesc două câte două, în ordine</div>` : ""}
+    <div class="rand"><div class="et"><b>${t}</b>${s}</div>
+      <div class="grupuri">${gr.map((g, i) => `<div class="grup" style="--g:${r === 0 ? "var(--gri)" : r === 3 ? "var(--ink)" : culori[i % 4]}">${g.map((x) => `<span class="cel">${x}</span>`).join("")}</div>`).join("")}</div>
+    </div>`).join("");
+
+  const n = 1000000, B = 512, bare = [];
+  for (let w = B, k = 1; w < n; w *= 2, k++) {
+    let perechi = 0;
+    for (let st = 0; st + w < n; st += 2 * w) perechi++;
+    bare.push({ k, w, perechi });
+  }
+  const max = bare[0].perechi, fmt = (x) => x.toLocaleString("ro-RO");
+  document.getElementById("bare").innerHTML = bare.map((b) => `
+    <div class="bara ${b.perechi < 4 ? "putin" : ""}"><span class="w">nivel ${b.k}</span>
+      <div><div class="t" style="width:${Math.max(1.5, (b.perechi / max) * 100)}%"></div></div>
+      <span class="n">${fmt(b.perechi)}</span></div>`).join("");
+
+  const dictionar = [
+    ["Producator()", "ospătarul", "un thread care pune în coadă perechile de bucăți de lipit pe nivelul curent"],
+    ["BlockingCollection (capacitate 1 / 8 / 64)", "șina cu bonuri, cu locuri limitate", "o coadă sigură pentru mai multe threaduri; blochează singură când e plină sau goală"],
+    ["Pereche(st, mij, dr)", "bonul", "trei numere: lipește [st, mij) cu [mij, dr)"],
+    ["Consumator() × 4", "bucătarii", "iau perechi din coadă și le interclasează în vectorul destinație"],
+    ["CompleteAdding()", "„gata comenzile”", "anunță că nu mai vin perechi; consumatorii se opresc după ce golesc coada"],
+    ["Join()", "șeful așteaptă să termine toți", "threadul principal așteaptă toate threadurile înainte de nivelul următor"],
+    ["sursa / dest + schimbarea lor", "cele două table", "citești de pe una, scrii pe cealaltă, apoi le inversezi"],
+  ];
+  document.getElementById("dictionar").innerHTML = dictionar.map(([c, b, f]) =>
+    `<tr><td data-l="În cod"><code>${c}</code></td><td data-l="În bucătărie">${b}</td><td data-l="Ce face">${f}</td></tr>`).join("");
+}
+</script>

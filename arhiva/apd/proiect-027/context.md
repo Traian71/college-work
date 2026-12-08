@@ -38,3 +38,6 @@
 - **Status:** încărcat pe Moodle de Claude pe 15 nov 2026, la cererea lui Traian (status submitted, `Tema027_FileMitita_Traian.zip`). Prezentarea e în săptămânile 9–10 (23 nov – 4 dec).
 - **Prezentare:** poimâine, 9 dec 2026 (Traian a ales un număr liber până la 40 ca să prezinte printre primii). Fițuica de pregătire:
   `sursa/pregatire-prezentare.md` (ordinea prezentării, demo, cifre, întrebări probabile).
+- **Explicație pentru Traian (8 dec):** pagină cu scheme simple (Merge Sort pe niveluri, bucătăria: ospătar = producător,
+  șina cu bonuri = BlockingCollection, bucătari = consumatori), `sursa/explicatie/index.html`,
+  publicată privat la https://claude.ai/artifact/Qi5Xd7bB53DKEKV4eB8uNQ.
