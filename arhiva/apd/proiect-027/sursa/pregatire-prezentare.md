@@ -53,3 +53,12 @@
 - RC: de ce B primește primul eșantionul 1 și D eșantionul 2? n = 0 a plecat înainte ca A să proceseze vreun JOIN (0 trimiteri), iar JOIN-ul lui D a ajuns puțin mai târziu.
 - RC: de ce modulul PT-IOT-NM-1CFE? SBC-PT din Packet Tracer 9 are doar Wireless și Bluetooth; modulul îi dă un port FastEthernet pentru switch.
 - RC: fs față de semnal: f = 1/T = 0,25 Hz, fs = 2 Hz > 2f (Nyquist), 8 eșantioane pe perioadă.
+
+## Lămuriri (8 dec) și cum aș optimiza
+- Un bon `Pereche(st, mij, dr)` = două bucăți vecine deja sortate: [st, mij) și [mij, dr) (pe nivelul 1, câte 512 numere), nu două numere.
+- Consumatorii nu își împart bonurile pe sferturi: fiecare ia următorul bon din coadă când e liber; încep cât timp producătorul încă scrie.
+- Un singur vector destinație, comun; fiecare bon scrie în [st, dr), bucăți care nu se suprapun, deci fără lock.
+- Threadul principal (Main) ≠ producătorul: pornește 1 producător + 4 consumatori pe fiecare nivel, face Join pe toți, copiază bucata fără pereche, inversează sursa/destinația. Coadă nouă și CompleteAdding la fiecare nivel.
+- Sursa/destinația: interclasarea nu se poate face pe loc, deci se citește dintr-un vector și se scrie în altul; la nivelul următor se citește din cel scris (se inversează doar referințele, nu se copiază un milion de numere).
+- Optimizări, în ordinea câștigului: (1) și sortarea blocurilor pe bonuri (45% din muncă devine paralelă); (2) ultimele lipituri mari tăiate în 4 lipituri independente (căutare binară), ca să lucreze toți consumatorii; (3) threaduri refolosite în loc de 5 noi pe nivel (55 în total), cu barieră; (4) producătorul să ia și el bonuri după CompleteAdding (E mai bun); (5) de testat B și K (B = 4096 a dat S ≈ 1,25–1,35). Nu ajută: capacitatea cozii. Limită: lățimea de bandă a memoriei.
+
