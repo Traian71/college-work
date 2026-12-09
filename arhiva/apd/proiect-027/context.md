@@ -41,3 +41,5 @@
 - **Explicație pentru Traian (8 dec):** pagină cu scheme simple (Merge Sort pe niveluri, bucătăria: ospătar = producător,
   șina cu bonuri = BlockingCollection, bucătari = consumatori), `sursa/explicatie/index.html`,
   publicată privat la https://claude.ai/artifact/Qi5Xd7bB53DKEKV4eB8uNQ.
+- **Codul explicat bucată cu bucată (9 dec):** `sursa/explicatie/cod/index.html` (generat cu `construieste.py` din Program.cs),
+  publicat privat la https://claude.ai/artifact/AKpi51z2d2LoMHfLC1wPyP.
