@@ -159,7 +159,7 @@ namespace ConsoleApplication1
 
         static void Main(string[] args)
         {
-            int[] lungimi = { 1000000, 4000000 };
+            int[] lungimi = { 1000000, 4000000, 8000000 };
             int[] capacitati = { 1, 8, 64 };
 
             Console.WriteLine("Merge Sort cu BlockingCollection: bloc B = {0}, consumatori K = {1}, p = {2}", B, K, P);

@@ -13,3 +13,6 @@ __pycache__/
 # installers over GitHub's 100 MB limit, see arhiva/inginerie-software/lab3/context.md
 inginerie-software/LAB3/Borland Together Archtect 2006.zip
 inginerie-software/LAB3/jdk-8u73-windows-i586.exe
+
+# prea mare pentru GitHub (235 MB); in repo e arhivat ca .zip langa el
+ia2/evaluator/Evaluator exemplu test1-20261111/expected_train2.npz
