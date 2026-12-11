@@ -31,9 +31,8 @@ Claude le copiază în folderul lui de memorie pentru proiectul ăsta (pe Window
 `%USERPROFILE%\.claude\projects\C--Users-<user>-college-college-work\memory\`). Contextul fiecărei teme e
 oricum în `arhiva/<materie>/<task>/context.md`.
 
-Transcrierile conversațiilor de pe Mac **nu** sunt în repo (repo public, iar una conținea tokenul Moodle).
-Sunt în arhiva `claude-transcrieri-mac-dec2026.tar.gz` de pe Desktop-ul Mac-ului, cu tokenul șters.
-Copiază-o tu pe un stick sau în cloud-ul personal, dacă o vrei.
+Transcrierile conversațiilor de pe Mac nu s-au păstrat (decizia lui Traian, 11 dec 2026): ajung memoria,
+CLAUDE.md și `context.md`-urile din `arhiva/`.
 
 ## 4. MCP-ul pentru Packet Tracer
 
