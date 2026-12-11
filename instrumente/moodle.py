@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Mic client pentru Moodle-ul UPB (curs.upb.ro/2026), prin API-ul aplicatiei mobile.
 
-Tokenul nu sta in repo: e in Keychain (serviciul "moodle-upb-token"). Fara biblioteci externe.
+Tokenul nu sta in repo. Il caut, in ordine: variabila de mediu MOODLE_UPB_TOKEN (Windows: setx),
+fisierul ~/.moodle-upb-token, apoi Keychain-ul de pe Mac (serviciul "moodle-upb-token"). Fara biblioteci externe.
 
   python3 instrumente/moodle.py whoami
   python3 instrumente/moodle.py due [--days 21]            # teme de predat / intarziate
@@ -11,7 +12,7 @@ Tokenul nu sta in repo: e in Keychain (serviciul "moodle-upb-token"). Fara bibli
   python3 instrumente/moodle.py get <fileurl> <fisier>           # un fisier din `files`
   python3 instrumente/moodle.py submit <assignid> <fisier>... [--yes]   # fara --yes doar arata ce ar face
 """
-import argparse, html, json, mimetypes, re, subprocess, sys, time, uuid
+import argparse, html, json, mimetypes, os, re, subprocess, sys, time, uuid
 import urllib.parse, urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -20,11 +21,17 @@ BASE = "https://curs.upb.ro/2026"
 
 
 def token():
+    t = os.environ.get("MOODLE_UPB_TOKEN", "").strip()
+    if t:
+        return t
+    f = Path.home() / ".moodle-upb-token"
+    if f.exists():
+        return f.read_text().strip()
     try:
         return subprocess.run(["security", "find-generic-password", "-s", "moodle-upb-token", "-w"],
                               check=True, capture_output=True, text=True).stdout.strip()
-    except subprocess.CalledProcessError:
-        sys.exit("Nu gasesc tokenul in Keychain (serviciul moodle-upb-token).")
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        sys.exit("Nu gasesc tokenul Moodle: pune-l in variabila MOODLE_UPB_TOKEN sau in ~/.moodle-upb-token.")
 
 
 def flatten(params, prefix=""):
@@ -231,6 +238,7 @@ def cmd_submit(a):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # diacriticele in consola Windows
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("whoami").set_defaults(f=cmd_whoami)

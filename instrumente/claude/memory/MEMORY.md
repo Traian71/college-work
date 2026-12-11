@@ -1,0 +1,3 @@
+- [Exam calendar Nov–Dec 2026](exam-calendar-2026.md) — PS L1 10 Nov, IA2 test 13 Nov, IA2 partial 25 Nov, CAF final 15 Dec; prep in Romanian from Moodle + students' Drive
+- [Homework uploads and style](homework-upload-and-style.md) — standing OK to submit homework to Moodle; student level, only lab-taught methods
+- [Reminders pending](reminders-pending.md) — what to remind Traian about next time (IOM recording, CAF scans, IOM project with Matei, PIm prompts)

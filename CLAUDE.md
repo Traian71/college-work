@@ -23,13 +23,16 @@ wrote in about an hour.
 
 - **Cloud chat (from my iPhone)** is the main one. I send it the tasks and files. It solves them, pushes to
   `main` and sends me the deliverables in the chat, ready to upload.
-- It can't reach my Mac. When a step has to run on the Mac (an IDE, real measurements, local apps), it does
-  everything else first. Then it ends with one ready-to-paste message for the Mac chat: the context, the repo
+- It can't reach my laptop. When a step has to run on the laptop (an IDE, real measurements, local apps), it does
+  everything else first. Then it ends with one ready-to-paste message for the PC chat: the context, the repo
   path, the exact steps, what to push and what to give back. It does this only when it's needed.
-- **Mac chat (Claude Code running locally on the Mac)** only takes over those handoffs. It runs the steps,
+- **PC chat (Claude Code running locally on my laptop)** only takes over those handoffs. It runs the steps,
   pushes to `main` and copies the deliverable to my Desktop.
-- Mac: the repo is at `~/college/college-work` (the only clone, there's none on the Desktop). `dotnet` is at
-  `~/.dotnet/dotnet`, not on PATH. Use Chrome for PDFs.
+- **Since Dec 2026 the laptop is my personal Windows PC** (the work Mac is gone; nothing college-related runs
+  there anymore). The repo is at `~/college/college-work` (`%USERPROFILE%\college\college-work`, the only clone).
+  Use `python`, not `python3`. Use Chrome for PDFs (`C:\Program Files\Google\Chrome\Application\chrome.exe`).
+  Setup and what changed from the Mac: `instrumente/MIGRARE-WINDOWS.md`. Old Mac-only notes in `arhiva/` (osascript,
+  Keychain, `clic`/`trage3`/`rot` Swift helpers, `~/.dotnet/dotnet`) don't apply on Windows.
 
 ## Git is the backup: push everything
 
@@ -44,15 +47,15 @@ push everything to `main`, not just the deliverable.
     recordings, zips), exactly as received. Save them here at the start of the task, before working.
   - `sursa/`: working files (generators, HTML/Markdown sources, measurement outputs, old versions).
 - If I ask about an old task, read its `arhiva/.../context.md` first.
-- The Mac chat does the same for anything it produces (e.g. measurement results).
+- The PC chat does the same for anything it produces (e.g. measurement results).
 - Only skip what can be recreated and isn't material: `.DS_Store`, Office lock files, virtual envs, `bin/`, `obj/`,
   `__pycache__` (all in `.gitignore`). Files over 100 MB can't go to GitHub: ask me, and note them in `context.md`.
 
 
-## Moodle (curs.upb.ro/2026), Mac only
+## Moodle (curs.upb.ro/2026), PC only
 
-`instrumente/moodle.py` talks to Moodle through the mobile app API. The token is in the Mac's Keychain
-(`moodle-upb-token`; the calendar feed URL is `moodle-upb-calendar`), never in the repo or in chat.
+`instrumente/moodle.py` talks to Moodle through the mobile app API. The token is in the `MOODLE_UPB_TOKEN`
+environment variable or in `~/.moodle-upb-token` (outside the repo), never in the repo or in chat.
 
 - `due` lists what's due or overdue and not submitted; `show <assignid>` the task text and accepted file types;
   `files <courseid> [--grep lab]` + `get <url> <file>` download handouts (save them to `arhiva/.../materiale/`);
@@ -61,11 +64,21 @@ push everything to `main`, not just the deliverable.
 - **Uploading homework is pre-approved (7 Nov 2026):** submit finished work without asking, then tell me what was
   uploaded where. Keep it student level: only what the task asks, with the methods and style from our labs, no
   functions or techniques we haven't been taught.
-- A weekly scheduled task (`moodle-weekly-check`, Mondays 08:30) runs `due` and sends a macOS notification.
+- A weekly scheduled task (`moodle-weekly-check`, Mondays 08:30) runs `due` and sends a Windows notification.
+  Both scheduled tasks' prompts are in `instrumente/claude/scheduled-tasks/`.
 - Teams (teachers often post only in each team's General channel): Teams web is signed in inside the Claude app's
   browser pane (teams.cloud.microsoft). `instrumente/teams_sweep.js` clicks through this year's teams and returns
   the General posts (run it with javascript_tool, batches of 6). The `teams-weekly-sweep` task does this Mondays
   08:45. Read-only: never post, and never read Teams' login tokens. If the page asks for sign-in, I sign in myself.
 - Token expired: sign me in via UPB Login in the browser pane, then fetch
   `admin/tool/mobile/launch.php?service=moodle_mobile_app&passport=x&urlscheme=moodlemobile&confirmed=1` from the
-  signed-in page and decode the `moodlemobile://token=` link (base64, token after `:::`).
+  signed-in page and decode the `moodlemobile://token=` link (base64, token after `:::`). Write it straight to
+  `~/.moodle-upb-token` without printing it.
+
+## Packet Tracer
+
+PT 9.0.1 with the `cisco-pt-mcp` MCP server (`uvx cisco-pt-mcp==0.1.8`) and its PT extension
+`instrumente/packet-tracer/cisco-pt-mcp.pts` (Extensions > Packet Tracer MCP opens the bridge window; if it's closed
+the bridge disconnects). On SBC-PT boards the MCP can't set IPs or run code: use the device window (Config,
+Programming > Run). Programs saved in a .pkt start by themselves when the file is opened: Stop + Clear Outputs on
+every board before a timed run. Never save a submitted .pkt.
