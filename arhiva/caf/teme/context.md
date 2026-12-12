@@ -87,3 +87,8 @@ Rezolvări gata de copiat de mână; nu sunt încărcate.
 - T2 refăcută ca la colegi (Traian nu înțelegea etichetele „(5–6)” = serie, citea minus): desenul din enunț (imaginea extrasă din PDF,
   `sursa/T2_diagrama.png`) cu blocurile 1, 2, 3, 5, 6, 9 încercuite, apoi schema cu 4 = 3–L și 7 = 5–6, schema cu 8 = 2∥4∥7, seria 1–8–9
   și expresia finală; la partea 2 schema paralel cu R1…Rn. Fără etichete în paranteze.
+- T3 refăcută în același stil (12 dec): enunțul din `materiale/` e identic (SHA-256) cu atașamentul de pe Moodle (assign view id=71922).
+  Desenul randat din PDF-ul enunțului (`sursa/T3_diagrama.png`, e vectorial) cu blocurile încercuite. **Numerotare nouă**: P nu mai e
+  „blocul 6”; 1 = (B–C)∥D, 2 = E–F, 3 = G–H, 4 = (I–J)∥(K–L), 5 = M∥(N–O), 6 = Q∥R, 7 = S–T, 8 = blocul de ieșire;
+  R_SIST = R_A·R_NED·R8. Schema redusă cu N1…N6 și câte o schemă mică pentru fiecare din cele 4 cazuri Bayes (P bun/defect × 3 bun/defect).
+  Formula verificată prin enumerarea stărilor blocurilor (`sursa/verificare_t3_numerotare.py`), diferențe ~1e-16.
