@@ -11,8 +11,13 @@
   h2 { font-size: 13.5pt; margin: 10px 0 4px; break-after: avoid; }
   p { margin: 3px 0; }
   .katex { font-size: 1.02em; }
-  .katex-display { margin: 4px 0 4px 24px; text-align: left; }
+  .katex-display { margin: 3px 0 3px 24px; text-align: left; }
   .katex-display > .katex { text-align: left; }
+  svg { display: block; margin: 4px 0 4px 10px; }
+  svg text { font-family: "Times New Roman", serif; }
+  .bloc text { font-size: 16px; }
+  .cerc { fill: none; stroke: #1a3fa0; stroke-width: 2; }
+  .nr { fill: #1a3fa0; font-size: 20px; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -20,22 +25,97 @@
 <div class="sub">File-Mitita Traian, grupa 441A</div>
 
 <h2>1.</h2>
-$$R_1=1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)\qquad(\mathrm{A}\parallel\mathrm{B}\parallel\mathrm{C}\parallel\mathrm{D}\parallel\mathrm{E})$$
-$$R_2=R_FR_G\qquad(\mathrm{F\!-\!G})$$
-$$R_3=R_HR_I+R_JR_K-R_HR_IR_JR_K\qquad(\mathrm{H\!-\!I}\parallel\mathrm{J\!-\!K})$$
-$$R_4=R_3\cdot R_L\qquad(3\!-\!\mathrm{L})$$
-$$R_5=R_M+R_NR_O-R_MR_NR_O\qquad(\mathrm{M}\parallel\mathrm{N\!-\!O})$$
-$$R_6=R_P+R_R-R_PR_R\qquad(\mathrm{P}\parallel\mathrm{R})$$
-$$R_7=R_5\cdot R_6\qquad(5\!-\!6)$$
-$$R_8=1-(1-R_2)(1-R_4)(1-R_7)\qquad(2\parallel4\parallel7)$$
-$$R_9=1-(1-R_S)(1-R_TR_V)(1-R_U)\qquad(\mathrm{S}\parallel\mathrm{T\!-\!V}\parallel\mathrm{U})$$
-$$R_{\mathrm{SIST}}=R_1\cdot R_8\cdot R_9\qquad(1\!-\!8\!-\!9\ \text{în serie})$$
-$$R_{\mathrm{SIST}}=\big[1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)\big]\;\cdot$$
+<svg width="620" height="213" viewBox="0 0 594 204">
+  <image href="T2_diagrama.png" x="0" y="0" width="594" height="204"/>
+  <ellipse class="cerc" cx="96" cy="86" rx="48" ry="64"/>
+  <ellipse class="cerc" cx="262" cy="27" rx="66" ry="20"/>
+  <ellipse class="cerc" cx="248" cy="86" rx="66" ry="33"/>
+  <ellipse class="cerc" cx="238" cy="157" rx="58" ry="29"/>
+  <ellipse class="cerc" cx="352" cy="151" rx="32" ry="28"/>
+  <ellipse class="cerc" cx="486" cy="80" rx="68" ry="40"/>
+  <text class="nr" x="40" y="40">1</text><text class="nr" x="334" y="22">2</text><text class="nr" x="168" y="66">3</text>
+  <text class="nr" x="168" y="182">5</text><text class="nr" x="390" y="132">6</text><text class="nr" x="556" y="52">9</text>
+</svg>
+$$R_1=1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)$$
+$$R_2=R_F\cdot R_G$$
+$$R_3=R_HR_I+R_JR_K-R_HR_IR_JR_K$$
+$$R_5=R_M+R_NR_O-R_MR_NR_O$$
+$$R_6=R_P+R_R-R_PR_R$$
+$$R_9=1-(1-R_S)(1-R_TR_V)(1-R_U)$$
+
+<svg class="bloc" width="560" height="160" viewBox="0 0 560 160">
+  <g stroke="#000" stroke-width="1.4" fill="none">
+    <circle cx="12" cy="80" r="4"/><line x1="16" y1="80" x2="40" y2="80"/>
+    <rect x="40" y="68" width="40" height="24"/><line x1="80" y1="80" x2="120" y2="80"/>
+    <line x1="120" y1="30" x2="120" y2="130"/><line x1="420" y1="30" x2="420" y2="130"/>
+    <line x1="120" y1="30" x2="230" y2="30"/><rect x="230" y="18" width="40" height="24"/><line x1="270" y1="30" x2="420" y2="30"/>
+    <line x1="120" y1="80" x2="170" y2="80"/><rect x="170" y="68" width="40" height="24"/><line x1="210" y1="80" x2="270" y2="80"/>
+    <rect x="270" y="68" width="40" height="24"/><line x1="310" y1="80" x2="420" y2="80"/>
+    <line x1="120" y1="130" x2="170" y2="130"/><rect x="170" y="118" width="40" height="24"/><line x1="210" y1="130" x2="270" y2="130"/>
+    <rect x="270" y="118" width="40" height="24"/><line x1="310" y1="130" x2="420" y2="130"/>
+    <line x1="420" y1="80" x2="460" y2="80"/><rect x="460" y="68" width="40" height="24"/><line x1="500" y1="80" x2="532" y2="80"/>
+    <circle cx="536" cy="80" r="4"/>
+  </g>
+  <ellipse class="cerc" cx="240" cy="80" rx="88" ry="19"/>
+  <ellipse class="cerc" cx="240" cy="130" rx="88" ry="19"/>
+  <g text-anchor="middle">
+    <text x="60" y="85">1</text><text x="250" y="35">2</text><text x="190" y="85">3</text><text x="290" y="85">L</text>
+    <text x="190" y="135">5</text><text x="290" y="135">6</text><text x="480" y="85">9</text>
+    <text x="12" y="106" font-size="13">IN</text><text x="536" y="106" font-size="13">OUT</text>
+  </g>
+  <text class="nr" x="336" y="66">4</text><text class="nr" x="336" y="116">7</text>
+</svg>
+$$R_4=R_3\cdot R_L$$
+$$R_7=R_5\cdot R_6$$
+
+<svg class="bloc" width="560" height="160" viewBox="0 0 560 160">
+  <g stroke="#000" stroke-width="1.4" fill="none">
+    <circle cx="12" cy="80" r="4"/><line x1="16" y1="80" x2="40" y2="80"/>
+    <rect x="40" y="68" width="40" height="24"/><line x1="80" y1="80" x2="150" y2="80"/>
+    <line x1="150" y1="30" x2="150" y2="130"/><line x1="390" y1="30" x2="390" y2="130"/>
+    <line x1="150" y1="30" x2="250" y2="30"/><rect x="250" y="18" width="40" height="24"/><line x1="290" y1="30" x2="390" y2="30"/>
+    <line x1="150" y1="80" x2="250" y2="80"/><rect x="250" y="68" width="40" height="24"/><line x1="290" y1="80" x2="390" y2="80"/>
+    <line x1="150" y1="130" x2="250" y2="130"/><rect x="250" y="118" width="40" height="24"/><line x1="290" y1="130" x2="390" y2="130"/>
+    <line x1="390" y1="80" x2="460" y2="80"/><rect x="460" y="68" width="40" height="24"/><line x1="500" y1="80" x2="532" y2="80"/>
+    <circle cx="536" cy="80" r="4"/>
+  </g>
+  <ellipse class="cerc" cx="270" cy="80" rx="140" ry="74"/>
+  <g text-anchor="middle">
+    <text x="60" y="85">1</text><text x="270" y="35">2</text><text x="270" y="85">4</text><text x="270" y="135">7</text><text x="480" y="85">9</text>
+    <text x="12" y="106" font-size="13">IN</text><text x="536" y="106" font-size="13">OUT</text>
+  </g>
+  <text class="nr" x="404" y="24">8</text>
+</svg>
+$$R_8=1-(1-R_2)(1-R_4)(1-R_7)$$
+
+<svg class="bloc" width="360" height="50" viewBox="0 0 360 50">
+  <g stroke="#000" stroke-width="1.4" fill="none">
+    <circle cx="12" cy="25" r="4"/><line x1="16" y1="25" x2="50" y2="25"/>
+    <rect x="50" y="13" width="40" height="24"/><line x1="90" y1="25" x2="150" y2="25"/>
+    <rect x="150" y="13" width="40" height="24"/><line x1="190" y1="25" x2="250" y2="25"/>
+    <rect x="250" y="13" width="40" height="24"/><line x1="290" y1="25" x2="332" y2="25"/>
+    <circle cx="336" cy="25" r="4"/>
+  </g>
+  <g text-anchor="middle"><text x="70" y="30">1</text><text x="170" y="30">8</text><text x="270" y="30">9</text></g>
+</svg>
+$$R_{\mathrm{SIST}}=R_1\cdot R_8\cdot R_9=\big[1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)\big]\;\cdot$$
 $$\cdot\;\Big\{1-(1-R_FR_G)\big[1-(R_HR_I+R_JR_K-R_HR_IR_JR_K)R_L\big]\;\cdot$$
 $$\cdot\;\big[1-(R_M+R_NR_O-R_MR_NR_O)(R_P+R_R-R_PR_R)\big]\Big\}\;\cdot$$
 $$\cdot\;\big[1-(1-R_S)(1-R_TR_V)(1-R_U)\big]$$
 
 <h2>2.</h2>
+<svg class="bloc" width="300" height="150" viewBox="0 0 300 150">
+  <g stroke="#000" stroke-width="1.4" fill="none">
+    <circle cx="12" cy="75" r="4"/><line x1="16" y1="75" x2="60" y2="75"/>
+    <line x1="60" y1="20" x2="60" y2="130"/><line x1="240" y1="20" x2="240" y2="130"/>
+    <line x1="60" y1="20" x2="130" y2="20"/><rect x="130" y="9" width="40" height="22"/><line x1="170" y1="20" x2="240" y2="20"/>
+    <line x1="60" y1="58" x2="130" y2="58"/><rect x="130" y="47" width="40" height="22"/><line x1="170" y1="58" x2="240" y2="58"/>
+    <line x1="60" y1="130" x2="130" y2="130"/><rect x="130" y="119" width="40" height="22"/><line x1="170" y1="130" x2="240" y2="130"/>
+    <line x1="240" y1="75" x2="284" y2="75"/><circle cx="288" cy="75" r="4"/>
+  </g>
+  <g text-anchor="middle"><text x="150" y="25">R<tspan font-size="11" dy="4">1</tspan></text><text x="150" y="63">R<tspan font-size="11" dy="4">2</tspan></text>
+  <text x="150" y="98">⋮</text><text x="150" y="135">R<tspan font-size="11" dy="4">n</tspan></text></g>
+</svg>
 <p>Sistemul paralel se defectează numai dacă se defectează toate cele n elemente:</p>
 $$F_{\mathrm{SIST}}=F_1F_2\dots F_n=\prod_{i=1}^{n}(1-R_i)$$
 $$\boxed{R_{\mathrm{SIST}}=1-\prod_{i=1}^{n}(1-R_i)=1-(1-R_1)(1-R_2)\dots(1-R_n)}$$

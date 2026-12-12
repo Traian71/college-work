@@ -10,10 +10,10 @@ la data limită specificată. Nu se vor da doar rezultatele, ci vor fi incluse �
   2. „Se face o încercare de fiabilitate asupra unui eșantion de 100 circuite integrate. Defectările apar după cum
      urmează: t(h) 100 200 300 400 500 600; rCUMULAT 2 5 9 11 13 20. Să se calculeze, precizând numele indicatorilor de
      fiabilitate și unitățile de măsură: R̂(200); R̂(800); F̂(400); f̄̂(200,300); z̄̂(300,400); m̂; t̂0,2”
-- **Tema 2** (assignid 8572; termen 13 Dec 2026 23:59): 1. „Se consideră diagrama de fiabilitate a unui sistem de
+- **Tema 2** (assignid 8572; termen inițial 13 Dec, acum 17 Dec 2026 08:59): 1. „Se consideră diagrama de fiabilitate a unui sistem de
   telecomunicații prezentată mai jos. Să se exprime: RSIST = φ(RA...RU)” 2. „Să se calculeze RSIST pentru o structură
   fiabilistică paralel formată din n elemente Ri (i=1, ..., n).”
-- **Tema 3** (assignid 8573; termen 13 Dec 2026 23:59): „a. Să se exprime RSIST = φ(RA...RZ) utilizând formula lui Bayes
+- **Tema 3** (assignid 8573; termen inițial 13 Dec, acum 17 Dec 2026 08:59): „a. Să se exprime RSIST = φ(RA...RZ) utilizând formula lui Bayes
   (a probabilității totale). Să se sugereze și o altă metodă de soluționare a problemei (ex: teoremele de transfigurare
   etc.). b. Să se definească și să se enumere 8 legături minimale și 8 tăieturi minimale pentru această diagramă de
   fiabilitate.”
@@ -78,3 +78,12 @@ Rezolvări gata de copiat de mână; nu sunt încărcate.
   blocuri + schema redusă (definesc N1…N6), cazurile Bayes, rezultatul, „altă metodă” într-o frază, definițiile și cele 8+8.
   T4: aceleași etape/tabel/RPN, comentariul și avantajele scurtate. Fără casete gri.
 - La T1 ex. 2, Traian scrie doar: notația, numele indicatorului + unitatea (cerute de enunț) și calculul pe un rând.
+
+## Termene și Tema 2 cu desen (12 dec 2026, verificat pe Moodle)
+- Pe Moodle (curs 5322, pagina de activități) **toate patru temele și „Referate laborator” au termen joi 17 dec 2026, 08:59**
+  (Tema 2 și 3 nu mai sunt pe 13 dec). Nimic încărcat.
+- Enunțul Temei 2 din `materiale/` e identic (SHA-256) cu atașamentul de pe Moodle (assign view id=71921) și cu „CAF - Tema 2.pdf”
+  din Drive-ul colegilor.
+- T2 refăcută ca la colegi (Traian nu înțelegea etichetele „(5–6)” = serie, citea minus): desenul din enunț (imaginea extrasă din PDF,
+  `sursa/T2_diagrama.png`) cu blocurile 1, 2, 3, 5, 6, 9 încercuite, apoi schema cu 4 = 3–L și 7 = 5–6, schema cu 8 = 2∥4∥7, seria 1–8–9
+  și expresia finală; la partea 2 schema paralel cu R1…Rn. Fără etichete în paranteze.
