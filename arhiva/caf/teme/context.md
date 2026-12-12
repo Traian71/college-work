@@ -29,10 +29,10 @@ Materiale: `materiale/` (enunțurile), `materiale/curs/` (Curs 1–5 de pe Moodl
   z̄̂(300,400) = 2/(91·100) = 2,2·10⁻⁴ h⁻¹; t̂0,2 = 600 h (r = n·α = 20).
   - **R̂(800): nu se poate calcula** – încercarea se oprește la 600 h și cursul spune că estimările neparametrice nu se
     extrapolează; s-a scris doar R̂(800) ≤ R̂(600) = 0,80.
-  - **m̂ = 350 h** = media pe cele 20 CI defectate, cu mijlocul intervalelor (Σ = 7000 h / 20), ca în rezolvarea lab 2.
-    Cu observația că 80 de CI încă funcționau, deci media pe tot lotul nu se poate estima (ar fi ≥ 550 h).
-    Alternative posibile, dacă profesorul vrea altceva: capetele intervalelor → 400 h; timp total de funcționare / r
-    (ipoteza exponențială) → 55000/20 = 2750 h.
+  - **m̂: nu se poate estima neparametric** (corectat pe 12 dec 2026; înainte era 350 h = media celor 20 CI defectate).
+    Motiv: cursul 3 dă m̂ = Σti/n pe toate cele n produse, iar în grila finală din 2021 (Drive, `arhiva/caf/examen/materiale/drive/caf.pdf`,
+    întrebarea 1) feedback-ul profesorului la o încercare trunchiată este: „pentru F(t) și R(t) se poate face o estimare neparametrică,
+    iar pentru m și D nu se poate face o astfel de estimare”. Pe foaie rămâne doar marginea inferioară m > 550 h ca observație.
 - T2: citire desen: 3 blocuri în serie: (A∥B∥C∥D∥E) · [F–G ∥ ((H–I ∥ J–K)–L) ∥ ((M ∥ N–O)–(P ∥ R))] · (S ∥ T–V ∥ U).
   Etichetele „J”, „K” sunt scrise sub rândul de jos al ramurii a 2-a, „M” sub elementul de sus al ramurii a 3-a.
   În desen nu există Q, iar V există (enunțul zice RA...RU). Partea 2: R = 1 − ∏(1 − Ri), cu de Morgan.

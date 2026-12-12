@@ -89,12 +89,13 @@
   &nbsp;(= <span class="fr"><span><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">f</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(300,400)</span><span><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(300)</span></span> = <span class="fr"><span>2·10<sup>−4</sup></span><span>0,91</span></span> = 2,198·10<sup>−4</sup> h<sup>−1</sup>)</p>
 
 <p><b>f)</b> <math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> – media timpului de (bună) funcționare (MTBF), [h]:</p>
-<p class="eq">Momentele exacte ale defectărilor nu se cunosc ⇒ fiecare defectare se ia la mijlocul intervalului său
-  (50, 150, 250, 350, 450, 550 h). Până la 600 h s-au defectat r = 20 CI:</p>
-<p class="eq">Σt<sub>i</sub> = 2·50 + 3·150 + 4·250 + 2·350 + 2·450 + 7·550 = 100 + 450 + 1000 + 700 + 900 + 3850 = 7000 h</p>
-<p class="eq"><math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> = <span class="fr"><span>Σt<sub>i</sub></span><span>r</span></span> = <span class="fr"><span>7000</span><span>20</span></span> = <span class="rez">350 h</span></p>
-<p class="obs">Obs.: celelalte 80 de CI funcționau încă la 600 h, deci 350 h este media doar pentru CI defectate. Media
-  pentru tot lotul nu se poate estima neparametric (ar fi cel puțin (7000 + 80·600)/100 = 550 h).</p>
+<p class="eq">Estimarea neparametrică: <math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> = <span class="fr"><span>Σt<sub>i</sub></span><span>n</span></span>, suma fiind făcută pe momentele de defectare ale <b>tuturor</b> celor n = 100 CI.</p>
+<p class="eq">Încercarea este trunchiată la 600 h: s-au defectat doar r = 20 CI, iar celelalte 80 funcționau încă
+  ⇒ momentele lor de defectare nu se cunosc ⇒ <span class="rez"><math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> nu se poate estima neparametric</span> din aceste date
+  (la fel nici D̂ și σ̂; pentru m ar trebui o estimare parametrică, cu legea de repartiție cunoscută).</p>
+<p class="obs">Obs.: se poate da doar o margine inferioară. Cu defectările la mijlocul intervalelor
+  (Σt<sub>i</sub> = 2·50 + 3·150 + 4·250 + 2·350 + 2·450 + 7·550 = 7000 h) și cele 80 de CI rămase socotite la 600 h:
+  m &gt; (7000 + 80·600)/100 = 550 h.</p>
 
 <p><b>g)</b> <math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,2</sub> – cuantila de ordinul 0,2 a timpului de funcționare, [h]:</p>
 <p class="eq">n·α = 100 · 0,2 = 20 defectări; r = 20 la t = 600 h &nbsp;(<math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(600) = 20/100 = 0,2)
