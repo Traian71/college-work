@@ -1,0 +1,26 @@
+# CAF – Referate laborator L1–L5 (de scris de mână)
+
+- **Cerința (Moodle, săptămâna 14–20 dec):** „Referate laborator” = 5 fișiere PDF, câte unul pe lucrare; referatul conține partea
+  teoretică (preferabil scrisă de mână), partea aplicativă (grafice, tabele, calcule, rezolvări probleme) și răspunsurile la întrebări;
+  scris de mână pe foi (+ poză / scan) sau pe tabletă. Nu se tipăresc, sunt deschise din Moodle la colocviu (discuție individuală pe baza
+  referatelor). Termen: 17 dec 2026 08:59 (ca Tema 1 și 4).
+- **Cererea lui Traian (12 dec 2026):** totul de copiat de mână, prioritar față de pregătirea pentru examen; colegii vorbeau de puncte pe
+  „foaie milimetrică” – sunt graficele (L1 curbe OC, L2 F/R și f/z, L5 R(t)) și hârtiile probabilistice de la L3.
+- **Livrabile:** `caf/Lucrarea N/CAF LN referat de copiat.pdf` (N = 1…5). Casetele gri = indicații pentru el (nu se copiază), cu scări
+  pentru milimetric și grafic model la scară. Surse: `sursa/calcule.py` (toate valorile), `sursa/grafice.py` (PNG în `sursa/grafice/`),
+  `sursa/genereaza_referate.py` (HTML → PDF cu Chrome headless).
+- **Decizii:**
+  - L1 nu era rezolvată: N = 5000 (litera L), nivel II, normal; produs „monitor”; planuri din tabelele MIL-STD-105E (II-A, II-B, III-A,
+    IV-A); la AQL 0,15 săgeată în jos (planul M), la AQL 10 săgeată în sus (planul K). OC cu Poisson, ca Tabelul X-L (verificat: n = 200,
+    Ac = 3, Pa = 95% → 0,683%). Pct. 4: N = 20000 → M, normal 315/7/8, sever 315/5/6. sqconline: N = 5000, II, AQL 1% (valori din tabele,
+    site-ul nu e accesibil din cloud).
+  - L2: date din `desfasurarea lucrarii 2.docx` (problema 5, 7, 3, 2, 3, 4; cere z̄(100,600), z̄(200,600)); PDF-ul fișei are altă variantă
+    (5, 7, 5, 2, 1, 2 și R̂(200,600)). f̂ și ẑ pe rândul ti sunt pe (ti, ti+100), cu rând t = 0. Cuantile prin interpolare liniară.
+    m̂, D̂, σ̂ (și la problemă m̂, σ̂): „nu se pot estima neparametric” (încercare trunchiată), ca în feedback-ul profesorului din grila 2021,
+    plus valori orientative.
+  - L3: rezultatele din aplicația EMI (rulată de Traian pe 5 nov). Hârtii: `caf/Lucrarea 3/paper_*.pdf`, Weibull pagina 4 (un ciclu,
+    100–1000 h); alternativă pe milimetric cu coordonate transformate.
+  - L4 nu era rezolvată: toate 5 exercițiile; la 5b (mesh) toate 10 elementele cu R = 0,7, calcul cu probabilitatea totală pe E și pe
+    triunghiul B-C-G, verificat prin enumerarea celor 2^10 stări (R = 0,9814).
+  - L5: valorile sqconline din `arhiva/caf/Lucrarea 5/context.md`; bonusul RDF 2000 marcat opțional.
+- **Status:** gata de copiat (12 dec 2026). Nimic încărcat.

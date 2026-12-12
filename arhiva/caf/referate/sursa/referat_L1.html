@@ -1,0 +1,177 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>CAF – Lucrarea 1: Controlul statistic de recepție al componentelor electronice</title>
+<style>
+@page { size: A4; margin: 14mm 16mm; }
+body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.42; color: #000; }
+h1 { font-size: 15.5pt; text-align: center; margin: 0 0 2px; }
+.sub { text-align: center; margin-bottom: 10px; }
+h2 { font-size: 13.2pt; margin: 13px 0 5px; }
+h3 { font-size: 12.2pt; margin: 9px 0 4px; }
+p { margin: 3px 0; }
+ul, ol { margin: 3px 0 3px 0; padding-left: 24px; }
+li { margin: 1px 0; }
+.eq { margin: 4px 0 4px 26px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; }
+.fr > span:first-child { border-bottom: 1px solid #000; padding: 0 3px; }
+.fr > span { line-height: 1.2; }
+table { border-collapse: collapse; margin: 5px 0 5px 10px; page-break-inside: avoid; }
+td, th { border: 1px solid #000; padding: 1px 6px; text-align: center; }
+th { font-weight: bold; }
+table.mic td, table.mic th { font-size: 10.5pt; padding: 0 4px; }
+table.f9 td, table.f9 th { font-size: 9.6pt; padding: 0 3px; }
+.rez { border: 1px solid #000; padding: 1px 5px; white-space: nowrap; display: inline-block; vertical-align: middle; }
+.nota { background: #ececec; border-left: 4px solid #888; padding: 5px 9px; margin: 7px 0; font-family: Arial, "Liberation Sans", sans-serif;
+        font-size: 9.6pt; line-height: 1.35; color: #333; }
+.nota b.t { color: #000; }
+.pb { page-break-before: always; }
+.model { text-align: center; margin: 4px 0; }
+.model img { max-width: 100%; }
+.model .cap { font-family: Arial, sans-serif; font-size: 9pt; color: #555; }
+math { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 1em; }
+.k { font-weight: bold; }
+</style></head><body>
+<h1>CAF – Lucrarea 1: Controlul statistic de recepție al componentelor electronice</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
+
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Se copiază tot ce e cu negru, pe foi A4 (scris de mână), apoi graficul de la punctul 5 pe <b>hârtie milimetrică</b>.
+La punctul 1 am ales produsul „monitor”, iar la punctele 2, 3 și 5 lotul N = 5000 (litera de cod L). Dacă la laborator ai ales alt N,
+spune-mi și refac tabelele. Valorile vin din tabelele MIL-STD-105E (I, II-A, II-B, III-A, IV-A, X-L), aceleași pe care le folosește aplicația și sqconline.</div>
+
+<h2>1. Scopul lucrării</h2>
+<p>Studiul controlului statistic de recepție prin atribute al componentelor electronice, după standardul MIL-STD-105E
+„Sampling procedures and tables for inspection by attributes” (în România STAS 3160-84).</p>
+
+<h2>2. Noțiuni teoretice</h2>
+<p><b>Controlul de recepție</b> stabilește, pe baza unor reguli obiective (raționamente probabilistice și procedee statistice),
+dacă un lot de produse se <b>acceptă</b> sau se <b>respinge</b> față de specificații. Se face prin <b>sondaj</b>: se verifică un eșantion
+aleator de n produse din lotul de N produse și decizia se ia pe baza lui.</p>
+<p>Controlul prin eșantionare este un test de ipoteze statistice. Fie p = fracțiunea defectivă a lotului și p<sub>0</sub> un nivel critic:</p>
+<p class="eq">H<sub>1</sub>: p ≤ p<sub>0</sub> → lotul se acceptă; &nbsp;&nbsp; H<sub>2</sub>: p &gt; p<sub>0</sub> → lotul se respinge.</p>
+<p><b>Caracteristica operativă</b> (OC) a planului: P<sub>acc</sub> = f(p) = probabilitatea de acceptare a lotului în funcție de proporția de defecte.</p>
+<ul>
+<li>[0, p<sub>1</sub>] = zona de acceptare; (p<sub>1</sub>, p<sub>2</sub>) = zona de indiferență (risc); [p<sub>2</sub>, 100%] = zona de respingere;</li>
+<li>p<sub>1</sub> = <b>AQL</b> (nivel de calitate acceptabil): P<sub>acc</sub>(AQL) = 1 − α;</li>
+<li>p<sub>2</sub> = <b>LQ</b> (fracțiunea defectivă tolerată), de la care beneficiarul nu mai acceptă lotul: P<sub>acc</sub>(LQ) = β;</li>
+<li>p<sub>0</sub> = fracțiunea defectivă probabilă: P<sub>acc</sub>(p<sub>0</sub>) = 0,5;</li>
+<li>α = riscul de ordinul I (al <b>producătorului</b>): un lot bun este respins; β = riscul de ordinul II (al <b>beneficiarului</b>): un lot slab este acceptat.</li>
+<li>La controlul 100% caracteristica este ideală, o treaptă în p<sub>0</sub> (P<sub>acc</sub> = 1 pentru p ≤ p<sub>0</sub>, 0 în rest).</li>
+</ul>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Aici desenează o curbă OC generală (în formă de S întors, de la 1 la 0) și marchează pe ea 1−α, 0,5, β pe axa P<sub>acc</sub> și p<sub>1</sub>, p<sub>0</sub>, p<sub>2</sub> pe axa p, plus cele 3 zone. Alături, caracteristica ideală (treaptă în p<sub>0</sub>). Ca în figura din fișa lucrării, pag. 2–3.</div>
+<p><b>Elementele unui plan de control prin atribute:</b> N = volumul lotului; N<sub>c</sub> = nivelul de control (3 niveluri generale I, II, III,
+uzual II, și 4 speciale S-1…S-4), care împreună cu N dă <b>litera de cod</b> (tabelul I); AQL; n = volumul eșantionului;
+A = numărul de acceptare; R = numărul de respingere.</p>
+<p><b>AQL după tipul defectelor:</b> critice (pot duce la efecte grave) 0,1…0,4%; majore (reduc utilizarea produsului) 0,4…1%;
+minore tip A (reduc puțin utilizarea) 1,5…4%; minore tip B (aspect estetic) 4…10%.</p>
+<p><b>Tipuri de planuri:</b></p>
+<ul>
+<li><b>sondaj simplu</b>: se extrage eșantionul de n produse și se găsesc d defecte; d ≤ A → lotul se acceptă; d ≥ R → lotul se respinge;</li>
+<li><b>sondaj dublu</b>: primul eșantion n<sub>1</sub>, d<sub>1</sub> defecte: d<sub>1</sub> ≤ A<sub>1</sub> → acceptare; d<sub>1</sub> ≥ R<sub>1</sub> → respingere;
+A<sub>1</sub> &lt; d<sub>1</sub> &lt; R<sub>1</sub> → se extrage al doilea eșantion n<sub>2</sub>, d = d<sub>1</sub> + d<sub>2</sub>: d ≤ A<sub>2</sub> → acceptare, d ≥ R<sub>2</sub> → respingere;</li>
+<li><b>sondaj multiplu</b>: la fel ca dublul, dar cu cel mult 7 eșantioane; după fiecare se compară numărul cumulat de defecte cu A<sub>i</sub>, R<sub>i</sub>
+(# = acceptarea nu este permisă la acel pas).</li>
+</ul>
+<p><b>Severitatea controlului:</b> <b>normal</b> – când nu există temeri asupra calității; <b>sever</b> – A și R mai mici; se trece la el când
+2 din 5 loturi consecutive au fost respinse la prima prezentare și se revine la normal după 5 loturi consecutive acceptate;
+<b>redus</b> – când nu s-au respins loturi și numărul total de defecte din ultimele 10 loturi nu depășește limita din tabelul VIII (T2).</p>
+<p>Controlul prin atribute se folosește când caracteristicile de calitate nu sunt măsurabile sau când e suficient să știm dacă sunt în toleranță.</p>
+
+<h2>3. Desfășurarea lucrării</h2>
+<h3>1) Exemple de defecte – produs ales: monitor</h3>
+<ul>
+<li><b>critice</b> (AQL 0,15%): carcasa sau conectorul ajung sub tensiune (izolație defectă la sursa internă) – pericol de electrocutare;
+supraîncălzire cu fum / miros de ars; cablu de alimentare cu izolația deteriorată;</li>
+<li><b>majore</b> (AQL 0,65%): monitorul nu pornește sau nu afișează imagine; linii / coloane de pixeli moarte; o intrare video (HDMI, DisplayPort)
+nu funcționează; imaginea pâlpâie;</li>
+<li><b>minore tip A</b> (AQL 2,5%): 1–2 pixeli morți; iluminare neuniformă a ecranului (pete la margini); butoanele de meniu se apasă greu;
+piciorul nu se fixează bine;</li>
+<li><b>minore tip B</b> (AQL 10%): zgârieturi pe carcasă; logo imprimat strâmb; diferențe de nuanță la plastic; ambalaj deteriorat.</li>
+</ul>
+
+<h3>2) Planurile de control: N = 5000, N<sub>c</sub> = II, control normal → litera de cod L</h3>
+<table class="f9">
+<tr><th rowspan="2">Defecte</th><th rowspan="2">AQL<br>%</th><th colspan="3">Sondaj simplu</th><th colspan="5">Sondaj dublu</th><th colspan="15">Sondaj multiplu</th></tr>
+<tr><th>n</th><th>A</th><th>R</th><th>n</th><th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>n</th>
+<th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>A3</th><th>R3</th><th>A4</th><th>R4</th><th>A5</th><th>R5</th><th>A6</th><th>R6</th><th>A7</th><th>R7</th></tr>
+<tr><td>critice</td><td>0,15</td><td>315</td><td>1</td><td>2</td><td>200</td><td>0</td><td>2</td><td>1</td><td>2</td><td>80</td>
+<td>#</td><td>2</td><td>#</td><td>2</td><td>0</td><td>2</td><td>0</td><td>3</td><td>1</td><td>3</td><td>1</td><td>3</td><td>2</td><td>3</td></tr>
+<tr><td>majore</td><td>0,65</td><td>200</td><td>3</td><td>4</td><td>125</td><td>1</td><td>4</td><td>4</td><td>5</td><td>50</td>
+<td>#</td><td>3</td><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td><td>5</td><td>3</td><td>6</td><td>4</td><td>6</td><td>6</td><td>7</td></tr>
+<tr><td>minore A</td><td>2,5</td><td>200</td><td>10</td><td>11</td><td>125</td><td>5</td><td>9</td><td>12</td><td>13</td><td>50</td>
+<td>0</td><td>5</td><td>3</td><td>8</td><td>6</td><td>10</td><td>8</td><td>13</td><td>11</td><td>15</td><td>14</td><td>17</td><td>18</td><td>19</td></tr>
+<tr><td>minore B</td><td>10</td><td>125</td><td>21</td><td>22</td><td>80</td><td>11</td><td>16</td><td>26</td><td>27</td><td>32</td>
+<td>2</td><td>9</td><td>7</td><td>14</td><td>13</td><td>19</td><td>19</td><td>25</td><td>25</td><td>29</td><td>31</td><td>33</td><td>37</td><td>38</td></tr>
+</table>
+<p>Obs.: la AQL = 0,15% litera L are săgeată în jos → se folosește planul literei M (n = 315 / 200 / 80); la AQL = 10% săgeată în sus →
+planul literei K (n = 125 / 80 / 32). La dublu și multiplu n este volumul fiecărui eșantion; # = acceptarea nu e permisă la acel pas.</p>
+
+<h3>3) N = 5000 (litera L), AQL = 0,65%</h3>
+<table class="f9">
+<tr><th rowspan="2">N</th><th rowspan="2">AQL %</th><th colspan="3">Sondaj simplu</th><th colspan="5">Sondaj dublu</th><th colspan="15">Sondaj multiplu</th></tr>
+<tr><th>n</th><th>A</th><th>R</th><th>n</th><th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>n</th>
+<th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>A3</th><th>R3</th><th>A4</th><th>R4</th><th>A5</th><th>R5</th><th>A6</th><th>R6</th><th>A7</th><th>R7</th></tr>
+<tr><td>5000</td><td>0,65</td><td>200</td><td>3</td><td>4</td><td>125</td><td>1</td><td>4</td><td>4</td><td>5</td><td>50</td>
+<td>#</td><td>3</td><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td><td>5</td><td>3</td><td>6</td><td>4</td><td>6</td><td>6</td><td>7</td></tr>
+</table>
+<p>Mărimea eșantionului: simplu n = 200; dublu n<sub>1</sub> = n<sub>2</sub> = 125 (cel mult 250); multiplu 7 eșantioane de câte 50 (cel mult 350).</p>
+<p><b>Algoritmii pentru d = 0, 1, 2 defecte găsite:</b></p>
+<ul>
+<li><b>Simplu:</b> se extrag 200 de produse; d = 0, 1 sau 2 ≤ A = 3 ⇒ <b>lotul se acceptă</b> din primul pas în toate cele 3 cazuri
+(s-ar respinge abia la d ≥ R = 4).</li>
+<li><b>Dublu:</b> se extrag 125 de produse (d<sub>1</sub> = d).
+d = 0 sau 1 ≤ A<sub>1</sub> = 1 ⇒ lotul se acceptă după primul eșantion.
+d = 2: A<sub>1</sub> = 1 &lt; 2 &lt; R<sub>1</sub> = 4 ⇒ se extrage al doilea eșantion de 125 și se adună defectele: d<sub>1</sub> + d<sub>2</sub> ≤ A<sub>2</sub> = 4
+(adică d<sub>2</sub> ≤ 2) ⇒ acceptare; d<sub>1</sub> + d<sub>2</sub> ≥ R<sub>2</sub> = 5 (d<sub>2</sub> ≥ 3) ⇒ respingere.</li>
+<li><b>Multiplu</b> (eșantioane de 50, se compară numărul <b>cumulat</b> de defecte): pas 1: A<sub>1</sub> = # (nu se poate accepta), R<sub>1</sub> = 3 ⇒
+pentru d = 0, 1, 2 se continuă; pas 2 (100 produse): A<sub>2</sub> = 0 ⇒ d = 0 se <b>acceptă la pasul 2</b>; d = 1, 2 continuă (&lt; R<sub>2</sub> = 3);
+pas 3 (150): A<sub>3</sub> = 1 ⇒ d = 1 se acceptă la pasul 3; pas 4 (200): A<sub>4</sub> = 2 ⇒ d = 2 se acceptă la pasul 4
+(dacă în eșantioanele următoare nu mai apar defecte).</li>
+</ul>
+<p>Numărul minim de pași la sondajul multiplu în acest caz: <span class="rez">2 pași</span> (la primul eșantion acceptarea nu e permisă – „#”).</p>
+
+<h3>4) Control normal vs. sever: N = 20000, AQL = 1% → litera de cod M</h3>
+<table>
+<tr><th rowspan="2">N</th><th rowspan="2">AQL %</th><th colspan="3">normal</th><th colspan="3">sever</th></tr>
+<tr><th>n</th><th>A</th><th>R</th><th>n</th><th>A</th><th>R</th></tr>
+<tr><td>20000</td><td>1</td><td>315</td><td>7</td><td>8</td><td>315</td><td>5</td><td>6</td></tr>
+</table>
+<p>La controlul sever eșantionul rămâne același (n = 315), dar A și R scad cu 2 (7/8 → 5/6): lotul se respinge mai ușor, caracteristica
+operativă se deplasează spre stânga și devine mai abruptă ⇒ beneficiarul este mai bine protejat (β mai mic), iar riscul furnizorului crește.</p>
+
+<h3>5) Caracteristicile operative: N = 5000, litera de cod L</h3>
+<table class="mic">
+<tr><th rowspan="2">Defecte</th><th>P<sub>acc</sub></th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th><th>P9</th></tr>
+<tr><th>AQL %</th><th>0,99</th><th>0,95</th><th>0,90</th><th>0,75</th><th>0,50</th><th>0,25</th><th>0,10</th><th>0,05</th><th>0,01</th></tr>
+<tr><td>critice</td><td>0,15</td><td>0,047</td><td>0,113</td><td>0,169</td><td>0,305</td><td>0,533</td><td>0,855</td><td>1,235</td><td>1,506</td><td>2,107</td></tr><tr><td>majore</td><td>0,65</td><td>0,412</td><td>0,683</td><td>0,872</td><td>1,268</td><td>1,836</td><td>2,555</td><td>3,340</td><td>3,877</td><td>5,023</td></tr><tr><td>minore A</td><td>2,5</td><td>2,386</td><td>3,085</td><td>3,510</td><td>4,310</td><td>5,334</td><td>6,510</td><td>7,703</td><td>8,481</td><td>10,07</td></tr><tr><td>minore B</td><td>10,0</td><td>10,06</td><td>11,91</td><td>12,99</td><td>14,95</td><td>17,33</td><td>19,97</td><td>22,55</td><td>24,19</td><td>27,48</td></tr>
+</table>
+<p>(valorile lui p sunt în %, din tabelul X-L al standardului; planurile: AQL 0,15 → n = 315, A = 1; 0,65 → n = 200, A = 3;
+2,5 → n = 200, A = 10; 10 → n = 125, A = 21)</p>
+<p>Graficul P<sub>acc</sub>(p) pentru cele 4 valori AQL este pe foaia milimetrică anexată.</p>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Graficul pe hârtie milimetrică</b> (o singură foaie, toate 4 curbele): axa orizontală p [%] de la 0 la 28, scara <b>1 cm = 2%</b>
+(14 cm); axa verticală P<sub>acc</sub> de la 0 la 1, scara <b>1 cm = 0,1</b> (10 cm). Pentru fiecare AQL pui cele 9 puncte (p; P<sub>acc</sub>) din
+tabelul de mai sus și le unești cu o curbă netedă. Notezi lângă fiecare curbă AQL-ul. Curbele 0,15 și 0,65 sunt înghesuite lângă 0,
+e normal: acolo planurile sunt cele mai severe. Modelul de mai jos e desenat exact la scara asta.</div>
+<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L1_OC.png" style="width:92%"><div class="cap">Model: așa trebuie să arate graficul (nu se copiază, se desenează de mână pe milimetric)</div></div>
+
+<h2>4. Răspunsuri la întrebări</h2>
+<p><b>1) Planuri pe bază de atribute vs. pe bază de măsurare.</b> La atribute fiecare produs este doar clasificat bun / defect (decizie binară):
+controlul este simplu, rapid și ieftin pe produs, fără aparatură de precizie și cu personal mai puțin calificat, dar dă puțină informație,
+așa că pentru aceeași protecție (aceleași riscuri α, β) cere eșantioane mai mari. La măsurare se măsoară valoarea caracteristicii și se
+calculează media și abaterea: se obține mai multă informație (cât de aproape sunt produsele de limitele de toleranță, tendințe ale procesului),
+iar eșantioanele sunt mai mici pentru aceeași protecție; în schimb fiecare verificare costă mai mult (aparate, timp), trebuie cunoscută
+legea de distribuție a caracteristicii (de obicei normală) și e nevoie de câte un plan pentru fiecare caracteristică.</p>
+<p><b>2) Corelația nivel de control – risc – efectivul eșantionului.</b> Pentru același N, nivelul de control dă litera de cod, deci n.
+Nivel mai ridicat (III față de II, I sau S-1…S-4) ⇒ literă de cod mai mare ⇒ n mai mare ⇒ caracteristica operativă mai abruptă ⇒ riscurile
+α și β mai mici (loturile bune și cele slabe sunt mai bine separate), dar costul controlului crește. Nivelurile mici și cele speciale
+(n mic, riscuri mari) se folosesc când controlul este scump sau distructiv.</p>
+<p><b>3) Când se aplică planurile simple, duble, multiple.</b> Cele trei tipuri au practic aceeași caracteristică operativă; diferă numărul
+mediu de produse controlate. Când lotul este <b>foarte bun</b> (p mult sub AQL) sau <b>foarte slab</b> (p mult peste LQ), planurile duble și mai ales
+multiple decid din primele eșantioane, deci controlează în medie mai puține produse (avantajos la încercări scumpe sau distructive).
+Când calitatea lotului este <b>intermediară</b> (în zona de risc, în jurul lui AQL) sau necunoscută, se ajunge des la eșantioanele următoare
+și planul simplu este mai avantajos; el este și cel mai ușor de organizat și de aplicat. Planul dublu este un compromis
+(și dă „o a doua șansă” lotului).</p>
+<p><b>4) sqconline.com – Military Standard 105E Tables.</b> Parametri introduși: N = 5000, nivel general de inspecție II, AQL = 1%.
+Rezultate: litera de cod L; control normal: sondaj simplu n = 200, Ac = 5, Re = 6; sondaj dublu n<sub>1</sub> = n<sub>2</sub> = 125,
+Ac/Re = 2/5 și 6/7; sondaj multiplu 7 × 50: #/4, 1/5, 2/6, 3/7, 5/8, 7/9, 9/10; control sever: n = 200, Ac = 3, Re = 4; control redus: n = 80,
+Ac = 2, Re = 5. Graficul afișat este caracteristica operativă a planului simplu normal: P<sub>acc</sub> ≈ 0,95 la p ≈ 1,3%, P<sub>acc</sub> = 0,5
+la p ≈ 2,8% și P<sub>acc</sub> ≈ 0,10 la p ≈ 4,6%.</p>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Valorile de la întrebarea 4 sunt cele din tabelele standardului (site-ul le calculează la fel). Dacă ai timp, intră pe site cu acești parametri și verifică; dacă afișează altfel, scrie ce vezi acolo.</div>
+
+</body></html>

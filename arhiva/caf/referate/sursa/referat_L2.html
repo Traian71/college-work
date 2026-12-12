@@ -1,0 +1,126 @@
+<!doctype html><html lang="ro"><head><meta charset="utf-8"><title>CAF – Lucrarea 2: Calculul indicatorilor de fiabilitate prin metoda neparametrică</title>
+<style>
+@page { size: A4; margin: 14mm 16mm; }
+body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.42; color: #000; }
+h1 { font-size: 15.5pt; text-align: center; margin: 0 0 2px; }
+.sub { text-align: center; margin-bottom: 10px; }
+h2 { font-size: 13.2pt; margin: 13px 0 5px; }
+h3 { font-size: 12.2pt; margin: 9px 0 4px; }
+p { margin: 3px 0; }
+ul, ol { margin: 3px 0 3px 0; padding-left: 24px; }
+li { margin: 1px 0; }
+.eq { margin: 4px 0 4px 26px; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; }
+.fr > span:first-child { border-bottom: 1px solid #000; padding: 0 3px; }
+.fr > span { line-height: 1.2; }
+table { border-collapse: collapse; margin: 5px 0 5px 10px; page-break-inside: avoid; }
+td, th { border: 1px solid #000; padding: 1px 6px; text-align: center; }
+th { font-weight: bold; }
+table.mic td, table.mic th { font-size: 10.5pt; padding: 0 4px; }
+table.f9 td, table.f9 th { font-size: 9.6pt; padding: 0 3px; }
+.rez { border: 1px solid #000; padding: 1px 5px; white-space: nowrap; display: inline-block; vertical-align: middle; }
+.nota { background: #ececec; border-left: 4px solid #888; padding: 5px 9px; margin: 7px 0; font-family: Arial, "Liberation Sans", sans-serif;
+        font-size: 9.6pt; line-height: 1.35; color: #333; }
+.nota b.t { color: #000; }
+.pb { page-break-before: always; }
+.model { text-align: center; margin: 4px 0; }
+.model img { max-width: 100%; }
+.model .cap { font-family: Arial, sans-serif; font-size: 9pt; color: #555; }
+math { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 1em; }
+.k { font-weight: bold; }
+</style></head><body>
+<h1>CAF – Lucrarea 2: Calculul indicatorilor de fiabilitate prin metoda neparametrică</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
+
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Se copiază tot ce e cu negru. Tabelul mare (31 de rânduri) se scrie integral, e „tabelul de forma…” cerut. Graficele (2 pentru partea 1 și 2 pentru problemă)
+se fac pe <b>hârtie milimetrică</b>, cu scările din casetele gri. Problema e rezolvată cu datele din <i>desfasurarea lucrarii 2.docx</i> de pe Moodle
+(5, 7, 3, 2, 3, 4 defectări), varianta pe care ai lucrat-o și în Excel.</div>
+<h2>1. Scopul lucrării</h2>
+<p>Calculul indicatorilor de fiabilitate ai componentelor electronice pe baza rezultatelor experimentale, prin metoda neparametrică.</p>
+
+<h2>2. Noțiuni teoretice</h2>
+<p><b>Date inițiale.</b> Se face o încercare în laborator pe un eșantion de n componente prelevat aleator din lotul omogen care trebuie
+caracterizat. Rezultatul îl formează momentele t<sub>i</sub> (i = 1…r) la care se defectează componente, după un criteriu de defectare
+precis definit. Componentele defecte se pot înlocui cu altele noi (rar în practică), de unde r ≤ n. Dacă nu există un utilaj care să
+înregistreze automat defectările, toate componentele se măsoară la momentele t<sub>j</sub> și se numără defectele cumulate (cazul lucrării:
+măsurători din 100 în 100 de ore). Identitatea fiecărei componente se păstrează pentru analiza defectelor.</p>
+<p><b>Estimații.</b> Valorile adevărate ale indicatorilor nu se pot calcula, pentru că se cunoaște doar un eșantion; se calculează
+<b>estimații</b>: punctuale (o singură valoare) sau cu <b>interval de încredere</b> (limite θ<sub>inf</sub>, θ<sub>sup</sub> care conțin valoarea adevărată cu
+probabilitatea 1 − α = nivel de încredere). Bilateral simetric: P(θ &lt; θ<sub>inf</sub>) = P(θ &gt; θ<sub>sup</sub>) = α/2; unilateral: P(θ &gt; θ<sub>inf</sub>) = 1 − α.</p>
+<p><b>Estimarea neparametrică</b> se aplică atunci când nu se poate identifica legea de distribuție a timpului de funcționare.
+Valorile obținute <b>nu pot fi extrapolate</b> pentru intervale de timp diferite de durata încercării.</p>
+<p>Notații: n = numărul inițial de produse; r = numărul cumulat de defecte la momentul t; n(t) = n − r = produse în funcționare la t;
+Δr(Δt) = defectări în intervalul (t, t+Δt).</p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(t) = <span class="fr"><span>r</span><span>n</span></span> &nbsp;&nbsp; <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t) = 1 − <math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(t) = <span class="fr"><span>n − r</span><span>n</span></span> &nbsp;&nbsp;
+(dacă ultima defectare coincide cu t: <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math> = <span class="fr"><span>n − r + 1</span><span>n + 1</span></span>)</p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">f</mi><mo>^</mo></mover></math>(t, t+Δt) = <span class="fr"><span>n(t) − n(t+Δt)</span><span>n·Δt</span></span> = <span class="fr"><span>Δr(Δt)</span><span>n·Δt</span></span> [h<sup>−1</sup>] &nbsp;&nbsp;
+<math><mover accent="true"><mi mathvariant="normal">z</mi><mo>^</mo></mover></math>(t, t+Δt) = <span class="fr"><span>n(t) − n(t+Δt)</span><span>n(t)·Δt</span></span> = <span class="fr"><span><math><mover accent="true"><mi mathvariant="normal">f</mi><mo>^</mo></mover></math>(t, t+Δt)</span><span><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t)</span></span> [h<sup>−1</sup>]</p>
+<p>f(t) și z(t) nu se pot estima ca valori instantanee, ci doar ca valori medii, considerate constante pe un interval suficient de mic (t, t+Δt).</p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>α</sub>: <math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(<math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>α</sub>) = α (momentul la care apar n·α defectări) &nbsp;&nbsp;
+<math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t<sub>1</sub>, t<sub>2</sub>) = <span class="fr"><span><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t<sub>2</sub>)</span><span><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t<sub>1</sub>)</span></span></p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> = <span class="fr"><span>Σ t<sub>i</sub></span><span>n</span></span> &nbsp;&nbsp; <math><mover accent="true"><mi mathvariant="normal">D</mi><mo>^</mo></mover></math> = <span class="fr"><span>Σ (t<sub>i</sub> − <math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math>)<sup>2</sup></span><span>n</span></span> &nbsp;&nbsp;
+<math><mover accent="true"><mi mathvariant="normal">σ</mi><mo>^</mo></mover></math> = √<math><mover accent="true"><mi mathvariant="normal">D</mi><mo>^</mo></mover></math> &nbsp;&nbsp; (sumele se fac pe <b>toate</b> cele n produse ⇒ e nevoie de o încercare completă)</p>
+
+<h2>3. Desfășurarea lucrării</h2>
+<h3>(1) Încercare pe n = 1000 de tranzistoare, măsurate din 100 în 100 de ore (Δt = 100 h)</h3>
+<p>1. Indicatorii estimați (<math><mover accent="true"><mi mathvariant="normal">f</mi><mo>^</mo></mover></math> și <math><mover accent="true"><mi mathvariant="normal">z</mi><mo>^</mo></mover></math> sunt pe intervalul (t<sub>i</sub>, t<sub>i</sub> + 100 h), în 10<sup>−4</sup> h<sup>−1</sup>):</p>
+<table class="mic">
+<tr><th>t<sub>i</sub> (h)</th><th>r</th><th>Δr(Δt<sub>i</sub>)</th><th>n(t<sub>i</sub>)</th><th><math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(t<sub>i</sub>)</th><th><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t<sub>i</sub>)</th>
+<th><math><mover accent="true"><mi mathvariant="normal">f</mi><mo>^</mo></mover></math>(t<sub>i</sub>, t<sub>i</sub>+Δt)<br>[10<sup>−4</sup> h<sup>−1</sup>]</th><th><math><mover accent="true"><mi mathvariant="normal">z</mi><mo>^</mo></mover></math>(t<sub>i</sub>, t<sub>i</sub>+Δt)<br>[10<sup>−4</sup> h<sup>−1</sup>]</th></tr>
+<tr><td>0</td><td>0</td><td>–</td><td>1000</td><td>0,000</td><td>1,000</td><td>5,00</td><td>5,00</td></tr><tr><td>100</td><td>50</td><td>50</td><td>950</td><td>0,050</td><td>0,950</td><td>4,00</td><td>4,21</td></tr><tr><td>200</td><td>90</td><td>40</td><td>910</td><td>0,090</td><td>0,910</td><td>3,20</td><td>3,52</td></tr><tr><td>300</td><td>122</td><td>32</td><td>878</td><td>0,122</td><td>0,878</td><td>2,50</td><td>2,85</td></tr><tr><td>400</td><td>147</td><td>25</td><td>853</td><td>0,147</td><td>0,853</td><td>2,00</td><td>2,34</td></tr><tr><td>500</td><td>167</td><td>20</td><td>833</td><td>0,167</td><td>0,833</td><td>1,70</td><td>2,04</td></tr><tr><td>600</td><td>184</td><td>17</td><td>816</td><td>0,184</td><td>0,816</td><td>1,60</td><td>1,96</td></tr><tr><td>700</td><td>200</td><td>16</td><td>800</td><td>0,200</td><td>0,800</td><td>1,60</td><td>2,00</td></tr><tr><td>800</td><td>216</td><td>16</td><td>784</td><td>0,216</td><td>0,784</td><td>1,50</td><td>1,91</td></tr><tr><td>900</td><td>231</td><td>15</td><td>769</td><td>0,231</td><td>0,769</td><td>1,40</td><td>1,82</td></tr><tr><td>1000</td><td>245</td><td>14</td><td>755</td><td>0,245</td><td>0,755</td><td>1,50</td><td>1,99</td></tr><tr><td>1100</td><td>260</td><td>15</td><td>740</td><td>0,260</td><td>0,740</td><td>1,40</td><td>1,89</td></tr><tr><td>1200</td><td>274</td><td>14</td><td>726</td><td>0,274</td><td>0,726</td><td>1,40</td><td>1,93</td></tr><tr><td>1300</td><td>288</td><td>14</td><td>712</td><td>0,288</td><td>0,712</td><td>1,30</td><td>1,83</td></tr><tr><td>1400</td><td>301</td><td>13</td><td>699</td><td>0,301</td><td>0,699</td><td>1,40</td><td>2,00</td></tr><tr><td>1500</td><td>315</td><td>14</td><td>685</td><td>0,315</td><td>0,685</td><td>1,30</td><td>1,90</td></tr><tr><td>1600</td><td>328</td><td>13</td><td>672</td><td>0,328</td><td>0,672</td><td>1,30</td><td>1,93</td></tr><tr><td>1700</td><td>341</td><td>13</td><td>659</td><td>0,341</td><td>0,659</td><td>1,30</td><td>1,97</td></tr><tr><td>1800</td><td>354</td><td>13</td><td>646</td><td>0,354</td><td>0,646</td><td>1,40</td><td>2,17</td></tr><tr><td>1900</td><td>368</td><td>14</td><td>632</td><td>0,368</td><td>0,632</td><td>1,20</td><td>1,90</td></tr><tr><td>2000</td><td>380</td><td>12</td><td>620</td><td>0,380</td><td>0,620</td><td>1,20</td><td>1,94</td></tr><tr><td>2100</td><td>392</td><td>12</td><td>608</td><td>0,392</td><td>0,608</td><td>1,30</td><td>2,14</td></tr><tr><td>2200</td><td>405</td><td>13</td><td>595</td><td>0,405</td><td>0,595</td><td>1,20</td><td>2,02</td></tr><tr><td>2300</td><td>417</td><td>12</td><td>583</td><td>0,417</td><td>0,583</td><td>1,30</td><td>2,23</td></tr><tr><td>2400</td><td>430</td><td>13</td><td>570</td><td>0,430</td><td>0,570</td><td>1,40</td><td>2,46</td></tr><tr><td>2500</td><td>444</td><td>14</td><td>556</td><td>0,444</td><td>0,556</td><td>1,60</td><td>2,88</td></tr><tr><td>2600</td><td>460</td><td>16</td><td>540</td><td>0,460</td><td>0,540</td><td>2,00</td><td>3,70</td></tr><tr><td>2700</td><td>480</td><td>20</td><td>520</td><td>0,480</td><td>0,520</td><td>2,50</td><td>4,81</td></tr><tr><td>2800</td><td>505</td><td>25</td><td>495</td><td>0,505</td><td>0,495</td><td>3,00</td><td>6,06</td></tr><tr><td>2900</td><td>535</td><td>30</td><td>465</td><td>0,535</td><td>0,465</td><td>4,00</td><td>8,60</td></tr><tr><td>3000</td><td>575</td><td>40</td><td>425</td><td>0,575</td><td>0,425</td><td>–</td><td>–</td></tr>
+</table>
+<p>Exemplu de calcul (t = 500 h): <math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(500) = 167/1000 = 0,167; <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(500) = 833/1000 = 0,833;
+<math><mover accent="true"><mi mathvariant="normal">f</mi><mo>^</mo></mover></math>(500, 600) = (833 − 816)/(1000·100) = 1,7·10<sup>−4</sup> h<sup>−1</sup>; <math><mover accent="true"><mi mathvariant="normal">z</mi><mo>^</mo></mover></math>(500, 600) = 17/(833·100) = 2,04·10<sup>−4</sup> h<sup>−1</sup>.</p>
+<p>2., 3. Graficele F(t), R(t) și f(t), z(t) sunt pe foile milimetrice anexate. Rata defectărilor are forma de „cadă de baie”: scade la
+început (defectări timpurii, până la ≈ 500 h), este aproximativ constantă ≈ 2·10<sup>−4</sup> h<sup>−1</sup> între 500 și 2400 h (defectări
+aleatoare, perioada de viață utilă) și crește după 2500 h (defectări de uzură).</p>
+<p>4. Cuantilele (<math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>α</sub> = momentul la care s-au defectat n·α tranzistoare):</p>
+<ul>
+<li>α = 0,1: n·α = 100; r(200) = 90 &lt; 100 &lt; r(300) = 122 ⇒ <math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,1</sub> ∈ (200, 300) h; prin interpolare liniară
+<math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,1</sub> ≈ 200 + <span class="fr"><span>100 − 90</span><span>122 − 90</span></span>·100 = <span class="rez">231 h</span></li>
+<li>α = 0,5: n·α = 500; r(2700) = 480 &lt; 500 &lt; r(2800) = 505 ⇒ <math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,5</sub> ≈ 2700 + <span class="fr"><span>500 − 480</span><span>505 − 480</span></span>·100 = <span class="rez">2780 h</span></li>
+<li>α = 0,9: n·α = 900, dar până la 3000 h s-au defectat doar 575 ⇒ <span class="rez"><math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,9</sub> nu se poate determina</span> (nu se extrapolează).</li>
+</ul>
+<p>5. <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(500, 1500) = <span class="fr"><span><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(1500)</span><span><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(500)</span></span> = <span class="fr"><span>0,685</span><span>0,833</span></span> = <span class="rez">0,822</span>
+(probabilitatea ca un tranzistor care funcționa la 500 h să funcționeze și la 1500 h).</p>
+<p>6. <math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math>, <math><mover accent="true"><mi mathvariant="normal">D</mi><mo>^</mo></mover></math>, <math><mover accent="true"><mi mathvariant="normal">σ</mi><mo>^</mo></mover></math>: încercarea s-a oprit la 3000 h, când doar r = 575 din cele 1000 de tranzistoare se defectaseră;
+momentele de defectare ale celorlalte 425 nu se cunosc ⇒ <span class="rez"><math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math>, <math><mover accent="true"><mi mathvariant="normal">D</mi><mo>^</mo></mover></math>, <math><mover accent="true"><mi mathvariant="normal">σ</mi><mo>^</mo></mover></math> nu se pot estima neparametric</span>
+(formulele cer toate cele n momente). Orientativ, luând defectările la mijlocul intervalelor (50, 150, …, 2950 h):
+Σ Δr·t<sub>mijloc</sub> = 803 350 h; media celor 575 defectate = 803 350/575 ≈ 1397 h, iar pentru
+tot lotul m &gt; (803 350 + 425·3000)/1000 ≈ 2078 h.</p>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> La punctul 6 răspunsul corect pentru profesor este „nu se poate estima neparametric (încercare trunchiată)”: exact asta scrie el în feedback-ul
+de la grila finală din 2021 (din Drive). Rândul „Orientativ…” arată că știi și ce ar da calculul.</div>
+<h3>(2) Problemă: n = 200 tranzistoare, încercare trunchiată fără înlocuire, 1000 h</h3>
+<table class="mic">
+<tr><th>Interval (h)</th><th>Δt</th><th>Δr</th><th>n(t)</th><th>n(t+Δt)</th><th>r cumulat</th><th><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t+Δt)</th><th><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">z</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(t, t+Δt) [h<sup>−1</sup>]</th></tr>
+<tr><td>0 – 100</td><td>100</td><td>5</td><td>200</td><td>195</td><td>5</td><td>0,975</td><td>2,50·10<sup>−4</sup></td></tr><tr><td>100 – 200</td><td>100</td><td>7</td><td>195</td><td>188</td><td>12</td><td>0,940</td><td>3,59·10<sup>−4</sup></td></tr><tr><td>200 – 400</td><td>200</td><td>3</td><td>188</td><td>185</td><td>15</td><td>0,925</td><td>7,98·10<sup>−5</sup></td></tr><tr><td>400 – 600</td><td>200</td><td>2</td><td>185</td><td>183</td><td>17</td><td>0,915</td><td>5,41·10<sup>−5</sup></td></tr><tr><td>600 – 800</td><td>200</td><td>3</td><td>183</td><td>180</td><td>20</td><td>0,900</td><td>8,20·10<sup>−5</sup></td></tr><tr><td>800 – 1000</td><td>200</td><td>4</td><td>180</td><td>176</td><td>24</td><td>0,880</td><td>1,11·10<sup>−4</sup></td></tr>
+</table>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(200) = <span class="fr"><span>r(200)</span><span>n</span></span> = <span class="fr"><span>12</span><span>200</span></span> = <span class="rez">0,06</span> (funcția de repartiție, adimensional)</p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(600) = <span class="fr"><span>n − r(600)</span><span>n</span></span> = <span class="fr"><span>200 − 17</span><span>200</span></span> = <span class="rez">0,915</span> (funcția de fiabilitate, adimensional)</p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(1500): încercarea s-a oprit la 1000 h ⇒ <span class="rez">nu se poate estima</span> (nu se extrapolează)</p>
+<p class="eq"><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">f</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(200, 400) = <span class="fr"><span>Δr</span><span>n·Δt</span></span> = <span class="fr"><span>3</span><span>200·200</span></span> = <span class="rez">7,5·10<sup>−5</sup> h<sup>−1</sup></span> (densitatea de probabilitate medie)</p>
+<p class="eq"><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">z</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(100, 600) = <span class="fr"><span>n(100) − n(600)</span><span>n(100)·Δt</span></span> = <span class="fr"><span>195 − 183</span><span>195·500</span></span> = <span class="rez">1,23·10<sup>−4</sup> h<sup>−1</sup></span> (rata medie a defectărilor)</p>
+<p class="eq"><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">z</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(200, 600) = <span class="fr"><span>n(200) − n(600)</span><span>n(200)·Δt</span></span> = <span class="fr"><span>188 − 183</span><span>188·400</span></span> = <span class="rez">6,65·10<sup>−5</sup> h<sup>−1</sup></span></p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math>, <math><mover accent="true"><mi mathvariant="normal">σ</mi><mo>^</mo></mover></math>: la 1000 h funcționau încă 176 din 200 de tranzistoare ⇒ <span class="rez">nu se pot estima neparametric</span></p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,05</sub>: n·α = 10 defectări; r(100) = 5 &lt; 10 &lt; r(200) = 12 ⇒ <math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,05</sub> ∈ (100, 200) h,
+prin interpolare ≈ 100 + <span class="fr"><span>10 − 5</span><span>12 − 5</span></span>·100 ≈ <span class="rez">171 h</span></p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,1</sub>: n·α = 20 defectări; r(800) = 20 ⇒ <span class="rez"><math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,1</sub> = 800 h</span></p>
+<p class="eq"><math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,2</sub>: n·α = 40 defectări, dar până la 1000 h s-au defectat doar 24 ⇒ <span class="rez">nu se poate determina</span></p>
+<p>(2) Graficele <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t) și <math><mover accent="true"><mi mathvariant="normal">z</mi><mo>^</mo></mover></math>(t) sunt pe foaia milimetrică anexată: R scade repede în primele 200 h, apoi încet; z este mare în
+primele 200 h (defectări timpurii) și apoi mică, aproximativ constantă.</p>
+
+<h2 class="pb">Grafice (pe hârtie milimetrică)</h2>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 1 – F(t) și R(t) pe același grafic:</b> axa t de la 0 la 3000 h, scara <b>1 cm = 200 h</b> (15 cm); axa verticală de la 0 la 1,
+<b>1 cm = 0,1</b> (10 cm). Pui punctele (t<sub>i</sub>, F̂) și (t<sub>i</sub>, R̂) din tabel (31 + 31 de puncte) și le unești; cele două curbe sunt simetrice față de 0,5.</div>
+<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L2_F_R.png" style="width:78%"><div class="cap">Model grafic 1 (la scară)</div></div>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 2 – f(t) și z(t) pe același grafic:</b> axa t ca la graficul 1; axa verticală de la 0 la 9·10<sup>−4</sup> h<sup>−1</sup>,
+<b>1 cm = 1·10<sup>−4</sup> h<sup>−1</sup></b> (9 cm). Fiecare valoare e media pe un interval, așa că punctul se pune la <b>mijlocul intervalului</b>
+(50, 150, 250, … 2950 h) și punctele se unesc. Se vede „cada de baie” la z(t).</div>
+<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L2_f_z.png" style="width:78%"><div class="cap">Model grafic 2 (la scară)</div></div>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 3 – problema, R(t):</b> axa t 0…1000 h, <b>1 cm = 100 h</b>; axa R de la 0,86 la 1 (nu de la 0, altfel nu se vede nimic),
+<b>1 cm = 0,02</b> (7 cm). Puncte: (0; 1), (100; 0,975), (200; 0,94), (400; 0,925), (600; 0,915), (800; 0,90), (1000; 0,88).
+<b>Grafic 4 – problema, z(t):</b> axa t la fel; axa z de la 0 la 4·10<sup>−4</sup> h<sup>−1</sup>, <b>1 cm = 0,5·10<sup>−4</sup></b> (8 cm).
+Intervalele au lungimi diferite, deci z se desenează ca <b>trepte</b> (segment orizontal pe fiecare interval) cu valorile din tabelul problemei.</div>
+<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L2P_R.png" style="width:52%"><div class="cap">Model grafic 3</div></div>
+<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L2P_z.png" style="width:52%"><div class="cap">Model grafic 4</div></div>
+
+</body></html>
