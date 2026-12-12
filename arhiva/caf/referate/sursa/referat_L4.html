@@ -5,7 +5,8 @@ body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12p
 h1 { font-size: 15.5pt; text-align: center; margin: 0 0 2px; }
 .sub { text-align: center; margin-bottom: 10px; }
 h2 { font-size: 13.2pt; margin: 13px 0 5px; }
-h3 { font-size: 12.2pt; margin: 9px 0 4px; }
+h3 { font-size: 12.2pt; margin: 9px 0 4px; break-after: avoid; }
+h2 { break-after: avoid; }
 p { margin: 3px 0; }
 ul, ol { margin: 3px 0 3px 0; padding-left: 24px; }
 li { margin: 1px 0; }
@@ -26,8 +27,12 @@ table.f9 td, table.f9 th { font-size: 9.6pt; padding: 0 3px; }
 .model { text-align: center; margin: 4px 0; }
 .model img { max-width: 100%; }
 .model .cap { font-family: Arial, sans-serif; font-size: 9pt; color: #555; }
-math { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 1em; }
 .k { font-weight: bold; }
+.katex { font-size: 1.03em; }
+.katex-display { margin: 4px 0 4px 26px; text-align: left; }
+.katex-display > .katex { text-align: left; }
+.nota .katex { font-size: 1em; }
+td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 4: Modele structurale de fiabilitate</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
@@ -49,18 +54,22 @@ componentelor, arcele sunt legăturile logice; sistemul funcționează dacă exi
 <b>simple</b> (se descompun numai în serie și paralel: serie, paralel, k din N, serie-paralel, paralel-serie) sau <b>complexe / nedecompozabile</b>
 (stea, triunghi, punte, poligon – cer tehnici speciale).</p>
 <ul>
-<li><b>Serie:</b> sistemul funcționează numai dacă funcționează toate componentele: S = 1 ∩ 2 ∩ … ∩ N ⇒ R<sub>s</sub>(t) = ∏ R<sub>i</sub>(t);
-cu λ<sub>i</sub> constante: R<sub>s</sub> = e<sup>−Σλ<sub>i</sub>·t</sup>, λ<sub>s</sub> = Σλ<sub>i</sub>, m<sub>s</sub> = 1/λ<sub>s</sub>.</li>
+<li><b>Serie:</b> sistemul funcționează numai dacă funcționează toate componentele: S = 1 ∩ 2 ∩ … ∩ N ⇒
+$$R_s(t)=\prod_{i=1}^{N}R_i(t)$$
+cu λ<sub>i</sub> constante:
+$$R_s(t)=\exp\Big(-t\sum_{i=1}^{N}\lambda_i\Big),\qquad \lambda_s=\sum_{i=1}^{N}\lambda_i,\qquad m_s=\frac{1}{\lambda_s}$$</li>
 <li><b>Paralel</b> (rezervă caldă): sistemul se defectează doar dacă se defectează toate componentele: S = 1 ∪ 2 ∪ … ∪ N ⇒
-R<sub>s</sub>(t) = 1 − ∏ (1 − R<sub>i</sub>(t)). Rezerva rece (cu comutare) cere în plus modelarea sesizării defectului și a comutării.</li>
-<li><b>k din N:</b> funcționează dacă cel puțin k din N componente funcționează (k = N → serie, k = 1 → paralel); cu componente identice
-R<sub>s</sub> = Σ<sub>j=k</sub><sup>N</sup> C<sub>N</sub><sup>j</sup> R<sup>j</sup>(1 − R)<sup>N−j</sup>.</li>
-<li><b>Serie-paralel</b> (submodule paralel legate în serie): P<sub>S</sub> = ∏<sub>i=1</sub><sup>t</sup> (1 − ∏<sub>j</sub> q<sub>ij</sub>);
-<b>paralel-serie</b> (ramuri serie legate în paralel): P<sub>S</sub> = 1 − ∏<sub>i=1</sub><sup>d</sup> (1 − ∏<sub>j</sub> p<sub>ij</sub>).
+$$R_s(t)=1-\prod_{i=1}^{N}\big(1-R_i(t)\big)$$
+Rezerva rece (cu comutare) cere în plus modelarea sesizării defectului și a comutării.</li>
+<li><b>k din N:</b> funcționează dacă cel puțin k din N componente funcționează (k = N → serie, k = 1 → paralel); cu componente identice:
+$$R_s=\sum_{j=k}^{N}C_N^{\,j}\,R^{j}(1-R)^{N-j}$$</li>
+<li><b>Serie-paralel</b> (submodule paralel legate în serie) și <b>paralel-serie</b> (ramuri serie legate în paralel):
+$$P_S=\prod_{i=1}^{t}\Big(1-\prod_{j}q_{ij}\Big);\qquad P_S=1-\prod_{i=1}^{d}\Big(1-\prod_{j}p_{ij}\Big)$$
 Structurile mixte reductibile se calculează din aproape în aproape.</li>
 <li><b>Nedecompozabil:</b> are arce directe și arce de interconexiune (parcurse în ambele sensuri). Se rezolvă cu formula probabilității
-totale (Bayes) pe un element „cheie”: R<sub>s</sub> = R<sub>X</sub>·P(S | X funcționează) + (1 − R<sub>X</sub>)·P(S | X defect), cu transfigurări
-triunghi–stea, sau cu legăturile minimale: S = L<sub>1</sub> ∪ L<sub>2</sub> ∪ … ∪ L<sub>m</sub>, R(S) = P(L<sub>1</sub> ∪ … ∪ L<sub>m</sub>).</li>
+totale (Bayes) pe un element „cheie” X, cu transfigurări triunghi–stea sau cu legăturile minimale:
+$$R_s=R_X\cdot P(S/X)+(1-R_X)\cdot P(S/\overline{X})$$
+$$S=L_1\cup L_2\cup\dots\cup L_m,\qquad R(S)=P(L_1\cup\dots\cup L_m)$$</li>
 <li><b>Legătura (calea)</b> = mulțime de elemente a căror bună funcționare asigură buna funcționare a sistemului, oricare ar fi starea celorlalte;
 <b>minimală</b> = nu conține o submulțime cu aceeași proprietate. <b>Tăietura</b> = mulțime de elemente a căror defectare duce la defectarea
 sistemului; <b>minimală</b> = nu conține o submulțime cu aceeași proprietate.</li>
@@ -69,66 +78,65 @@ sistemului; <b>minimală</b> = nu conține o submulțime cu aceeași proprietate
 
 <h2>3. Desfășurarea lucrării</h2>
 <h3>1. Sistem serie cu 1000 de componente, λ<sub>i</sub> = 10<sup>−5</sup> h<sup>−1</sup></h3>
-<p class="eq">λ<sub>s</sub> = Σλ<sub>i</sub> = 1000·10<sup>−5</sup> = 10<sup>−2</sup> h<sup>−1</sup>; &nbsp;
-R<sub>s</sub>(50) = e<sup>−λ<sub>s</sub>·t</sup> = e<sup>−10<sup>−2</sup>·50</sup> = e<sup>−0,5</sup> = <span class="rez">0,6065</span></p>
-<p class="eq">m<sub>s</sub> = ∫<sub>0</sub><sup>∞</sup> R<sub>s</sub>(t)dt = <span class="fr"><span>1</span><span>λ<sub>s</sub></span></span> = <span class="rez">100 h</span>
-(o singură componentă ar avea m = 10<sup>5</sup> h: seria de 1000 de componente reduce media de 1000 de ori)</p>
+$$\lambda_s=\sum_{i=1}^{1000}\lambda_i=1000\cdot10^{-5}=10^{-2}\,\mathrm{h}^{-1};\qquad R_s(50)=e^{-\lambda_s t}=e^{-0{,}01\cdot50}=e^{-0{,}5}=\boxed{0{,}6065}$$
+$$m_s=\int_0^{\infty}R_s(t)\,dt=\frac{1}{\lambda_s}=\boxed{100\ \mathrm{h}}$$
+<p class="eq">(o singură componentă ar avea m = 10<sup>5</sup> h: seria de 1000 de componente reduce media de 1000 de ori)</p>
 
 <h3>2. Două componente, λ<sub>1</sub> = 3·10<sup>−5</sup> h<sup>−1</sup>, λ<sub>2</sub> = 5·10<sup>−5</sup> h<sup>−1</sup></h3>
-<p class="eq">R<sub>1</sub>(1000) = e<sup>−0,03</sup> = 0,9704; &nbsp; R<sub>2</sub>(1000) = e<sup>−0,05</sup> = 0,9512</p>
-<p class="eq">Paralel: R<sub>p</sub>(1000) = 1 − (1 − R<sub>1</sub>)(1 − R<sub>2</sub>) = 1 − 0,0296·0,0488 =
-<span class="rez">0,9986</span></p>
-<p class="eq">R<sub>p</sub>(t) = e<sup>−λ<sub>1</sub>t</sup> + e<sup>−λ<sub>2</sub>t</sup> − e<sup>−(λ<sub>1</sub>+λ<sub>2</sub>)t</sup> ⇒
-m<sub>p</sub> = <span class="fr"><span>1</span><span>λ<sub>1</sub></span></span> + <span class="fr"><span>1</span><span>λ<sub>2</sub></span></span> − <span class="fr"><span>1</span><span>λ<sub>1</sub> + λ<sub>2</sub></span></span> = 33333 + 20000 − 12500 =
-<span class="rez">40833 h</span></p>
-<p class="eq">Serie: R<sub>s</sub>(t) = e<sup>−(λ<sub>1</sub>+λ<sub>2</sub>)t</sup>, m<sub>s</sub> = <span class="fr"><span>1</span><span>λ<sub>1</sub> + λ<sub>2</sub></span></span> = <span class="fr"><span>1</span><span>8·10<sup>−5</sup></span></span> =
-<span class="rez">12500 h</span> (R<sub>s</sub>(1000) = e<sup>−0,08</sup> = 0,9231)</p>
-<p><span class="fr"><span>m<sub>p</sub></span><span>m<sub>s</sub></span></span> = <span class="fr"><span>40833</span><span>12500</span></span> ≈ 3,27 ⇒ structura paralel (redundantă) are media timpului de funcționare de peste 3 ori mai mare
-decât aceleași componente legate în serie.</p>
+$$R_1(1000)=e^{-0{,}03}=0{,}9704;\qquad R_2(1000)=e^{-0{,}05}=0{,}9512$$
+$$\text{Paralel: } R_p(1000)=1-(1-R_1)(1-R_2)=1-0{,}0296\cdot0{,}0488=\boxed{0{,}9986}$$
+$$R_p(t)=e^{-\lambda_1 t}+e^{-\lambda_2 t}-e^{-(\lambda_1+\lambda_2)t}$$
+$$\Rightarrow\; m_p=\frac{1}{\lambda_1}+\frac{1}{\lambda_2}-\frac{1}{\lambda_1+\lambda_2}=33333+20000-12500=\boxed{40833\ \mathrm{h}}$$
+$$\text{Serie: } R_s(t)=e^{-(\lambda_1+\lambda_2)t},\quad m_s=\frac{1}{\lambda_1+\lambda_2}=\frac{1}{8\cdot10^{-5}}=\boxed{12500\ \mathrm{h}}$$
+$$R_s(1000)=e^{-0{,}08}=0{,}9231$$
+$$\frac{m_p}{m_s}=\frac{40833}{12500}\approx3{,}27$$
+<p class="eq">⇒ structura paralel (redundantă) are media timpului de funcționare de peste 3 ori mai mare decât aceleași componente legate în serie.</p>
 
 <h3>3. Sistem mixt, R<sub>A</sub> = … = R<sub>H</sub> = R = 0,98</h3>
 <p>Din figură: A în serie cu [(B–C) ∥ (D–E)], totul în paralel cu ramura F–G–H.</p>
-<p class="eq">R<sub>BC</sub> = R<sub>B</sub>R<sub>C</sub> = 0,98<sup>2</sup> = 0,9604 = R<sub>DE</sub></p>
-<p class="eq">R<sub>BC∥DE</sub> = 1 − (1 − 0,9604)<sup>2</sup> = 1 − 0,0396<sup>2</sup> = 0,998432</p>
-<p class="eq">R<sub>sus</sub> = R<sub>A</sub>·R<sub>BC∥DE</sub> = 0,98·0,998432 = 0,978463; &nbsp;
-R<sub>jos</sub> = R<sub>F</sub>R<sub>G</sub>R<sub>H</sub> = 0,98<sup>3</sup> = 0,941192</p>
-<p class="eq">R<sub>sis</sub> = 1 − (1 − R<sub>sus</sub>)(1 − R<sub>jos</sub>) = 1 − 0,021537·0,058808 =
-<span class="rez">0,9987</span></p>
-<p class="eq">Expresia: R<sub>sis</sub> = 1 − {1 − R<sub>A</sub>[1 − (1 − R<sub>B</sub>R<sub>C</sub>)(1 − R<sub>D</sub>R<sub>E</sub>)]}·(1 − R<sub>F</sub>R<sub>G</sub>R<sub>H</sub>)</p>
+$$R_{BC}=R_BR_C=0{,}98^2=0{,}9604=R_{DE}$$
+$$R_{BC\parallel DE}=1-(1-0{,}9604)^2=1-0{,}0396^2=0{,}998432$$
+$$R_{sus}=R_A\cdot R_{BC\parallel DE}=0{,}98\cdot0{,}998432=0{,}978463$$
+$$R_{jos}=R_FR_GR_H=0{,}98^3=0{,}941192$$
+$$R_{sis}=1-(1-R_{sus})(1-R_{jos})=1-0{,}021537\cdot0{,}058808=\boxed{0{,}9987}$$
+$$\text{Expresia: } R_{sis}=1-\Big\{1-R_A\big[1-(1-R_BR_C)(1-R_DR_E)\big]\Big\}\cdot(1-R_FR_GR_H)$$
 
 <h3>4. Modelul nedecompozabil (puntea): A, B sus; C, D jos; E între nodurile din mijloc</h3>
-<p><b>a)</b> Formula probabilității totale cu E element cheie: R<sub>s</sub> = R<sub>E</sub>·P(S/E) + (1 − R<sub>E</sub>)·P(S/<span style="text-decoration: overline">E</span>)</p>
+<p><b>a)</b> Formula probabilității totale cu E element cheie:</p>
+$$R_s=R_E\cdot P(S/E)+(1-R_E)\cdot P(S/\overline{E})$$
 <ul>
 <li>E funcționează ⇒ nodurile din mijloc se unesc: (A ∥ C) în serie cu (B ∥ D):
-P(S/E) = (R<sub>A</sub> + R<sub>C</sub> − R<sub>A</sub>R<sub>C</sub>)(R<sub>B</sub> + R<sub>D</sub> − R<sub>B</sub>R<sub>D</sub>)</li>
+$$P(S/E)=(R_A+R_C-R_AR_C)(R_B+R_D-R_BR_D)$$</li>
 <li>E defect ⇒ rămân două ramuri serie în paralel: (A–B) ∥ (C–D):
-P(S/<span style="text-decoration: overline">E</span>) = R<sub>A</sub>R<sub>B</sub> + R<sub>C</sub>R<sub>D</sub> − R<sub>A</sub>R<sub>B</sub>R<sub>C</sub>R<sub>D</sub></li>
+$$P(S/\overline{E})=R_AR_B+R_CR_D-R_AR_BR_CR_D$$</li>
 </ul>
-<p class="eq"><span class="rez">R<sub>s</sub> = R<sub>E</sub>(R<sub>A</sub> + R<sub>C</sub> − R<sub>A</sub>R<sub>C</sub>)(R<sub>B</sub> + R<sub>D</sub> − R<sub>B</sub>R<sub>D</sub>) +
-(1 − R<sub>E</sub>)(R<sub>A</sub>R<sub>B</sub> + R<sub>C</sub>R<sub>D</sub> − R<sub>A</sub>R<sub>B</sub>R<sub>C</sub>R<sub>D</sub>)</span></p>
-<p><b>b)</b> Legături minimale: <b>AB, CD, AED, CEB</b>. &nbsp; Tăieturi minimale: <b><span style="text-decoration: overline">A</span><span style="text-decoration: overline">C</span>, <span style="text-decoration: overline">B</span><span style="text-decoration: overline">D</span>, <span style="text-decoration: overline">A</span><span style="text-decoration: overline">E</span><span style="text-decoration: overline">D</span>, <span style="text-decoration: overline">C</span><span style="text-decoration: overline">E</span><span style="text-decoration: overline">B</span></b>.</p>
+$$\boxed{\begin{aligned}R_s=\;&R_E(R_A+R_C-R_AR_C)(R_B+R_D-R_BR_D)\;+\\ +\;&(1-R_E)(R_AR_B+R_CR_D-R_AR_BR_CR_D)\end{aligned}}$$
+<p><b>b)</b> Legături minimale: <b>AB, CD, AED, CEB</b>. &nbsp; Tăieturi minimale: $\overline{A}\;\overline{C}$, &nbsp;$\overline{B}\;\overline{D}$, &nbsp;$\overline{A}\;\overline{E}\;\overline{D}$, &nbsp;$\overline{C}\;\overline{E}\;\overline{B}$.</p>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> la tăieturi fiecare literă are bara ei (Ā C̄ = „A defect și C defect”). O singură bară lungă peste „AC” ar însemna altceva („nu A și C”).</div>
 
 <h3>5. Rețele cu 5 noduri, nod de intrare 1, nod de ieșire 5, R<sub>i</sub> = p = 0,7 (q = 0,3)</h3>
 <p><b>(a) Rețea inel</b> (A: 1–2, B: 2–3, C: 3–4, D: 4–5, E: 5–1).</p>
 <p>a) Legături minimale: <b>E</b> (1–5 direct) și <b>ABCD</b> (1–2–3–4–5).</p>
-<p>b) R<sub>a</sub> = 1 − (1 − R<sub>E</sub>)(1 − R<sub>A</sub>R<sub>B</sub>R<sub>C</sub>R<sub>D</sub>) = 1 − 0,3·(1 − 0,7<sup>4</sup>) = 1 − 0,3·0,7599 =
-<span class="rez">0,7720</span></p>
+<p>b)</p>
+$$R_a=1-(1-R_E)(1-R_AR_BR_CR_D)=1-0{,}3\cdot(1-0{,}7^4)=1-0{,}3\cdot0{,}7599=\boxed{0{,}7720}$$
 <p><b>(b) Rețea mesh</b> (în plus diagonalele F: 1–3, G: 2–4, H: 2–5, I: 1–4, J: 3–5; toate cele 10 elemente cu R = 0,7).</p>
 <p>a) Legături minimale (16): <b>E</b>; <b>AH, FJ, ID</b>; <b>ABJ, AGD, FBH, FCD, IGH, ICJ</b>;
 <b>ABCD, AGCJ, FBGD, FCGH, IGBJ, ICBH</b>.</p>
-<p>b) Probabilitatea totală pe E: R<sub>b</sub> = R<sub>E</sub> + (1 − R<sub>E</sub>)·R', unde R' = probabilitatea ca 1 și 5 să fie legate prin nodurile 2, 3, 4.
+<p>b) Probabilitatea totală pe E: $R_b=R_E+(1-R_E)\cdot R'$, unde R' = probabilitatea ca 1 și 5 să fie legate prin nodurile 2, 3, 4.
 Nodul 1 se leagă de 2, 3, 4 prin A, F, I; nodul 5 prin H, J, D; între 2, 3, 4 este triunghiul B, C, G. Aplic din nou probabilitatea totală, după starea triunghiului:</p>
 <ul>
-<li>cel puțin 2 laturi din 3 bune (p<sup>3</sup> + 3p<sup>2</sup>q = 0,784): 2, 3, 4 formează un singur nod ⇒ (1 − q<sup>3</sup>)<sup>2</sup> = 0,973<sup>2</sup> = 0,9467;</li>
-<li>o singură latură bună (3pq<sup>2</sup> = 0,189): o pereche de noduri unite + un nod singur ⇒
-1 − [1 − (1 − q<sup>2</sup>)<sup>2</sup>](1 − p<sup>2</sup>) = 1 − 0,1719·0,51 = 0,9123;</li>
-<li>nicio latură bună (q<sup>3</sup> = 0,027): trei drumuri 1–x–5 ⇒ 1 − (1 − p<sup>2</sup>)<sup>3</sup> = 1 − 0,51<sup>3</sup> = 0,8673.</li>
+<li>cel puțin 2 laturi din 3 bune ($p^3+3p^2q=0{,}784$): 2, 3, 4 formează un singur nod ⇒ $$(1-q^3)^2=0{,}973^2=0{,}9467$$</li>
+<li>o singură latură bună ($3pq^2=0{,}189$): o pereche de noduri unite + un nod singur ⇒
+$$1-\big[1-(1-q^2)^2\big](1-p^2)=1-0{,}1719\cdot0{,}51=0{,}9123$$</li>
+<li>nicio latură bună ($q^3=0{,}027$): trei drumuri 1–x–5 ⇒ $$1-(1-p^2)^3=1-0{,}51^3=0{,}8673$$</li>
 </ul>
-<p class="eq">R' = 0,784·0,9467 + 0,189·0,9123 + 0,027·0,8673 = 0,9381</p>
-<p class="eq">R<sub>b</sub> = 0,7 + 0,3·0,9381 = <span class="rez">0,9814</span></p>
-<p><b>Comparația funcțiilor de repartiție:</b> F<sub>a</sub> = 1 − R<sub>a</sub> = 0,2280; F<sub>b</sub> = 1 − R<sub>b</sub> = 0,0186.
-F<sub>a</sub>/F<sub>b</sub> ≈ 12,3 ⇒ rețeaua mesh (total interconectată) are probabilitatea de defectare de peste 12 ori mai mică decât rețeaua inel,
+$$R'=0{,}784\cdot0{,}9467+0{,}189\cdot0{,}9123+0{,}027\cdot0{,}8673=0{,}9381$$
+$$R_b=0{,}7+0{,}3\cdot0{,}9381=\boxed{0{,}9814}$$
+<p><b>Comparația funcțiilor de repartiție:</b> $F_a=1-R_a=0{,}2280$; $F_b=1-R_b=0{,}0186$;
+$F_a/F_b\approx12{,}3$ ⇒ rețeaua mesh (total interconectată) are probabilitatea de defectare de peste 12 ori mai mică decât rețeaua inel,
 pentru că între intrare și ieșire are 16 legături minimale în loc de 2 (cu prețul a 10 elemente în loc de 5).</p>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Am considerat și diagonalele F…J cu R = 0,7 (enunțul dă 0,7 pentru A…E, iar la mesh nu dă altă valoare). Rezultatul 0,9814 l-am verificat și prin enumerarea tuturor celor 2<sup>10</sup> stări.</div>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Am considerat și diagonalele F…J cu R = 0,7 (enunțul dă 0,7 pentru A…E, iar la mesh nu dă altă valoare). Rezultatul 0,9814 l-am verificat și prin
+enumerarea tuturor celor 2<sup>10</sup> stări. Colegii (Bolbeș, Cioroiu) au 0,9994: au pus cele 16 legături „în paralel” ca și cum ar fi independente,
+dar legăturile au elemente comune, deci 0,9994 e prea mare. Dacă profesorul întreabă, asta e explicația.</div>
 
 </body></html>

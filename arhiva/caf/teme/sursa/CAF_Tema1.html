@@ -4,23 +4,22 @@
 <meta charset="utf-8">
 <title>CAF Tema 1</title>
 <style>
-  @page { size: A4; margin: 16mm 18mm; }
-  body { font-family: "Times New Roman", serif; font-size: 12.5pt; line-height: 1.45; color: #000; }
+  @page { size: A4; margin: 14mm 16mm; }
+  body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.4; color: #000; }
   h1 { font-size: 16pt; text-align: center; margin: 0 0 2px; }
-  .sub { text-align: center; margin-bottom: 12px; }
-  h2 { font-size: 13.5pt; margin: 14px 0 6px; }
-  p { margin: 4px 0; }
-  .eq { margin: 5px 0 5px 28px; }
-  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 2px; }
-  .fr > span:first-child { border-bottom: 1px solid #000; padding: 0 3px; }
-  .fr > span { line-height: 1.25; }
-  .big { font-size: 140%; vertical-align: middle; }
-  table { border-collapse: collapse; margin: 6px 0 6px 28px; }
-  td, th { border: 1px solid #000; padding: 2px 9px; text-align: center; }
-  .rez { border: 1px solid #000; padding: 2px 5px; white-space: nowrap; display: inline-block; vertical-align: middle; }
-  .obs { font-size: 11.5pt; margin-left: 28px; }
+  .sub { text-align: center; margin-bottom: 8px; }
+  h2 { font-size: 13.5pt; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 3px 0; }
+  .katex { font-size: 1.02em; }
+  .katex-display { margin: 5px 0 5px 24px; text-align: left; }
+  .katex-display > .katex { text-align: left; }
+  table { border-collapse: collapse; margin: 4px 0 4px 24px; }
+  td, th { border: 1px solid #000; padding: 1px 9px; text-align: center; }
+  .ind { background: #e6e6e6; border-left: 3px solid #888; font-size: 10.5pt; line-height: 1.3;
+         padding: 3px 8px; margin: 4px 0 6px 24px; }
+  .ind::before { content: "Indicație (nu se copiază): "; font-weight: bold; }
+  .ind .katex { font-size: 1.05em; }
   .pb { page-break-before: always; }
-  math { font-family: "Times New Roman", serif; font-size: 1em; }
 </style>
 </head>
 <body>
@@ -28,77 +27,82 @@
 <div class="sub">File-Mitita Traian, grupa 441A</div>
 
 <h2>1.</h2>
-<p>Se dă: f(t) = a<sub>1</sub>λ<sub>1</sub>e<sup>−λ<sub>1</sub>t</sup> + a<sub>2</sub>λ<sub>2</sub>e<sup>−λ<sub>2</sub>t</sup>, t ≥ 0</p>
-<p>Condiția de normare:
-  ∫<sub>0</sub><sup>∞</sup> f(t)dt = a<sub>1</sub>·[−e<sup>−λ<sub>1</sub>t</sup>]<sub>0</sub><sup>∞</sup> + a<sub>2</sub>·[−e<sup>−λ<sub>2</sub>t</sup>]<sub>0</sub><sup>∞</sup>
-  = a<sub>1</sub> + a<sub>2</sub> = 1</p>
+<p>Se dă: $f(t)=a_1\lambda_1e^{-\lambda_1t}+a_2\lambda_2e^{-\lambda_2t},\; t\ge 0$</p>
+<p>Condiția de normare:</p>
+$$\int_0^{\infty}\! f(t)\,dt=a_1\lambda_1\!\int_0^{\infty}\! e^{-\lambda_1t}dt+a_2\lambda_2\!\int_0^{\infty}\! e^{-\lambda_2t}dt$$
+$$=a_1\left(-e^{-\lambda_1t}\right)\Big|_0^{\infty}+a_2\left(-e^{-\lambda_2t}\right)\Big|_0^{\infty}=a_1\left[\,0-(-1)\,\right]+a_2\left[\,0-(-1)\,\right]$$
+$$\;\Rightarrow\;\boxed{a_1+a_2=1}$$
+<div class="ind">$g(t)\Big|_0^{\infty}$ (în unele cărți $\big[g(t)\big]_0^{\infty}$) înseamnă $g(\infty)-g(0)$: valoarea primitivei sus minus valoarea ei jos.
+Aici $g(t)=-e^{-\lambda t}$: $\;g(\infty)=-e^{-\infty}=0$, $\;g(0)=-e^{0}=-1$, deci $0-(-1)=1$.
+Primitiva folosită peste tot: $\int e^{-\lambda u}du=-\frac{1}{\lambda}e^{-\lambda u}$.
+De mână: bara verticală lungă după paranteză, cu 0 jos și ∞ sus.</div>
 
 <p><b>Funcția de fiabilitate</b> (adimensională):</p>
-<p class="eq">R(t) = ∫<sub>t</sub><sup>∞</sup> f(u)du = a<sub>1</sub>λ<sub>1</sub>∫<sub>t</sub><sup>∞</sup>e<sup>−λ<sub>1</sub>u</sup>du + a<sub>2</sub>λ<sub>2</sub>∫<sub>t</sub><sup>∞</sup>e<sup>−λ<sub>2</sub>u</sup>du
-  = a<sub>1</sub>λ<sub>1</sub>·<span class="fr"><span>e<sup>−λ<sub>1</sub>t</sup></span><span>λ<sub>1</sub></span></span>
-  + a<sub>2</sub>λ<sub>2</sub>·<span class="fr"><span>e<sup>−λ<sub>2</sub>t</sup></span><span>λ<sub>2</sub></span></span></p>
-<p class="eq"><span class="rez">R(t) = a<sub>1</sub>e<sup>−λ<sub>1</sub>t</sup> + a<sub>2</sub>e<sup>−λ<sub>2</sub>t</sup></span></p>
+$$R(t)=\int_t^{\infty}\! f(u)\,du=a_1\lambda_1\!\int_t^{\infty}\! e^{-\lambda_1u}du+a_2\lambda_2\!\int_t^{\infty}\! e^{-\lambda_2u}du$$
+$$=a_1\lambda_1\!\left(-\frac{1}{\lambda_1}e^{-\lambda_1u}\right)\Big|_t^{\infty}+a_2\lambda_2\!\left(-\frac{1}{\lambda_2}e^{-\lambda_2u}\right)\Big|_t^{\infty}$$
+$$=-a_1\left(0-e^{-\lambda_1t}\right)-a_2\left(0-e^{-\lambda_2t}\right)\;\Rightarrow\;\boxed{R(t)=a_1e^{-\lambda_1t}+a_2e^{-\lambda_2t}}$$
+<div class="ind">$u$ e doar variabila de integrare (am scris $u$ pentru că $t$ e deja limita de jos a integralei).</div>
 
 <p><b>Funcția de repartiție</b> (probabilitatea de defectare, adimensională):</p>
-<p class="eq">F(t) = 1 − R(t) &nbsp;⇒&nbsp; <span class="rez">F(t) = 1 − a<sub>1</sub>e<sup>−λ<sub>1</sub>t</sup> − a<sub>2</sub>e<sup>−λ<sub>2</sub>t</sup></span>
-  &nbsp; = a<sub>1</sub>(1 − e<sup>−λ<sub>1</sub>t</sup>) + a<sub>2</sub>(1 − e<sup>−λ<sub>2</sub>t</sup>)</p>
-<p class="eq">(verificare: F(t) = ∫<sub>0</sub><sup>t</sup> f(u)du = a<sub>1</sub>(1 − e<sup>−λ<sub>1</sub>t</sup>) + a<sub>2</sub>(1 − e<sup>−λ<sub>2</sub>t</sup>) ✓)</p>
+$$F(t)=1-R(t)\;\Rightarrow\;\boxed{F(t)=1-a_1e^{-\lambda_1t}-a_2e^{-\lambda_2t}}$$
+$$=a_1\left(1-e^{-\lambda_1t}\right)+a_2\left(1-e^{-\lambda_2t}\right)$$
+<p>(verificare: $F(t)=\int_0^{t} f(u)\,du=a_1\left(-e^{-\lambda_1u}\right)\Big|_0^{t}+a_2\left(-e^{-\lambda_2u}\right)\Big|_0^{t}=a_1\left(1-e^{-\lambda_1t}\right)+a_2\left(1-e^{-\lambda_2t}\right)$ ✓)</p>
 
-<p><b>Rata defectărilor</b> [h<sup>−1</sup>]:</p>
-<p class="eq"><span class="rez">z(t) = <span class="fr"><span>f(t)</span><span>R(t)</span></span> =
-  <span class="fr"><span>a<sub>1</sub>λ<sub>1</sub>e<sup>−λ<sub>1</sub>t</sup> + a<sub>2</sub>λ<sub>2</sub>e<sup>−λ<sub>2</sub>t</sup></span><span>a<sub>1</sub>e<sup>−λ<sub>1</sub>t</sup> + a<sub>2</sub>e<sup>−λ<sub>2</sub>t</sup></span></span></span></p>
+<p><b>Rata defectărilor</b> $[\mathrm{h}^{-1}]$:</p>
+$$\boxed{z(t)=\frac{f(t)}{R(t)}=\frac{a_1\lambda_1e^{-\lambda_1t}+a_2\lambda_2e^{-\lambda_2t}}{a_1e^{-\lambda_1t}+a_2e^{-\lambda_2t}}}$$
 
-<p><b>Media timpului de bună funcționare</b> (MTBF) [h]:</p>
-<p class="eq">m = ∫<sub>0</sub><sup>∞</sup> R(t)dt = a<sub>1</sub>∫<sub>0</sub><sup>∞</sup>e<sup>−λ<sub>1</sub>t</sup>dt + a<sub>2</sub>∫<sub>0</sub><sup>∞</sup>e<sup>−λ<sub>2</sub>t</sup>dt
-  &nbsp;⇒&nbsp; <span class="rez">m = <span class="fr"><span>a<sub>1</sub></span><span>λ<sub>1</sub></span></span> + <span class="fr"><span>a<sub>2</sub></span><span>λ<sub>2</sub></span></span></span></p>
+<p><b>Media timpului de bună funcționare</b> (MTBF) $[\mathrm{h}]$:</p>
+$$m=\int_0^{\infty}\! R(t)\,dt=a_1\!\int_0^{\infty}\! e^{-\lambda_1t}dt+a_2\!\int_0^{\infty}\! e^{-\lambda_2t}dt$$
+$$=a_1\left(-\frac{1}{\lambda_1}e^{-\lambda_1t}\right)\Big|_0^{\infty}+a_2\left(-\frac{1}{\lambda_2}e^{-\lambda_2t}\right)\Big|_0^{\infty}
+\;\Rightarrow\;\boxed{m=\frac{a_1}{\lambda_1}+\frac{a_2}{\lambda_2}}$$
 
 <h2>2.</h2>
-<p>n = 100 circuite integrate, Δt = 100 h, n(t) = n − r (nr. de CI în stare de funcționare la momentul t):</p>
+<p>$n=100$ circuite integrate, $\Delta t=100\,\mathrm{h}$, $n(t)=n-r(t)$ = nr. de CI în funcțiune la momentul $t$:</p>
 <table>
-  <tr><th>t (h)</th><td>0</td><td>100</td><td>200</td><td>300</td><td>400</td><td>500</td><td>600</td></tr>
-  <tr><th>r (cumulat)</th><td>0</td><td>2</td><td>5</td><td>9</td><td>11</td><td>13</td><td>20</td></tr>
-  <tr><th>Δr (pe interval)</th><td>–</td><td>2</td><td>3</td><td>4</td><td>2</td><td>2</td><td>7</td></tr>
-  <tr><th>n(t)</th><td>100</td><td>98</td><td>95</td><td>91</td><td>89</td><td>87</td><td>80</td></tr>
+  <tr><th>$t\,(\mathrm{h})$</th><td>0</td><td>100</td><td>200</td><td>300</td><td>400</td><td>500</td><td>600</td></tr>
+  <tr><th>$r$ (cumulat)</th><td>0</td><td>2</td><td>5</td><td>9</td><td>11</td><td>13</td><td>20</td></tr>
+  <tr><th>$\Delta r$ (pe interval)</th><td>–</td><td>2</td><td>3</td><td>4</td><td>2</td><td>2</td><td>7</td></tr>
+  <tr><th>$n(t)$</th><td>100</td><td>98</td><td>95</td><td>91</td><td>89</td><td>87</td><td>80</td></tr>
 </table>
-<p>Formule (estimare neparametrică):
-  <math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(t) = <span class="fr"><span>r</span><span>n</span></span>;&nbsp;
-  <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(t) = <span class="fr"><span>n − r</span><span>n</span></span>;&nbsp;
-  <math><mover accent="true"><mover accent="true"><mi mathvariant="normal">f</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(t, t+Δt) = <span class="fr"><span>Δr(Δt)</span><span>n·Δt</span></span>;&nbsp;
-  <math><mover accent="true"><mover accent="true"><mi mathvariant="normal">z</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(t, t+Δt) = <span class="fr"><span>Δr(Δt)</span><span>n(t)·Δt</span></span>;&nbsp;
-  <math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> = <span class="fr"><span>Σt<sub>i</sub></span><span>n</span></span>;&nbsp;
-  <math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>α</sub> = momentul la care apar n·α defectări</p>
+<p>Formule (estimare neparametrică):</p>
+$$\hat F(t)=\frac{r(t)}{n};\qquad \hat R(t)=\frac{n-r(t)}{n};\qquad \hat m=\frac{1}{n}\sum_{i=1}^{n}t_i$$
+$$\hat{\bar f}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n\cdot\Delta t};\qquad \hat{\bar z}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n(t)\cdot\Delta t}$$
+<p>$\hat t_{\alpha}$ = momentul la care s-au defectat $n\cdot\alpha$ produse, adică $\hat F(\hat t_{\alpha})=\alpha$.</p>
+<div class="ind">căciula $\hat{\ }$ = „estimat” (calculat din date); bara $\bar{\ }$ de sub căciulă = „valoare medie pe interval”.
+La $\hat{\bar f}$ și $\hat{\bar z}$ scrii întâi bara orizontală deasupra literei, apoi căciula deasupra barei (exact ca în enunț).</div>
 
-<p><b>a)</b> <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(200) – funcția de fiabilitate (probabilitatea de bună funcționare până la 200 h), adimensională:</p>
-<p class="eq"><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(200) = <span class="fr"><span>100 − 5</span><span>100</span></span> = <span class="rez">0,95</span> &nbsp;(95%)</p>
+<p><b>a)</b> $\hat R(200)$ – funcția de fiabilitate (probabilitatea de bună funcționare până la 200 h), adimensională:</p>
+$$\hat R(200)=\frac{100-5}{100}=\boxed{0{,}95}\;(95\%)$$
 
-<p><b>b)</b> <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(800) – funcția de fiabilitate la 800 h, adimensională:</p>
-<p class="eq">Încercarea s-a oprit la 600 h. Valorile estimate neparametric nu pot fi extrapolate pentru durate
-  mai mari decât durata încercării ⇒ <span class="rez"><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(800) nu se poate calcula</span> din aceste date.</p>
-<p class="eq">Se știe doar că <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(800) ≤ <math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(600) = <span class="fr"><span>100 − 20</span><span>100</span></span> = 0,80.</p>
+<p><b>b)</b> $\hat R(800)$ – funcția de fiabilitate la 800 h, adimensională:</p>
+<p style="margin-left:24px">Încercarea s-a oprit la 600 h. Valorile estimate neparametric nu pot fi extrapolate pentru durate mai mari
+decât durata încercării $\Rightarrow$ $\boxed{\hat R(800)\text{ nu se poate calcula}}$ din aceste date.</p>
+$$\text{Se știe doar că }\;\hat R(800)\le\hat R(600)=\frac{100-20}{100}=0{,}80$$
 
-<p><b>c)</b> <math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(400) – funcția de repartiție a timpului de funcționare (probabilitatea de defectare până la 400 h), adimensională:</p>
-<p class="eq"><math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(400) = <span class="fr"><span>11</span><span>100</span></span> = <span class="rez">0,11</span> &nbsp;(11%)</p>
+<p><b>c)</b> $\hat F(400)$ – funcția de repartiție a timpului de funcționare (probabilitatea de defectare până la 400 h), adimensională:</p>
+$$\hat F(400)=\frac{11}{100}=\boxed{0{,}11}\;(11\%)$$
 
-<p><b>d)</b> <math><mover accent="true"><mover accent="true"><mi mathvariant="normal">f</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(200, 300) – densitatea de probabilitate (medie) a timpului de funcționare pe intervalul (200, 300) h, [h<sup>−1</sup>]:</p>
-<p class="eq">Δr = 9 − 5 = 4 defectări, Δt = 300 − 200 = 100 h</p>
-<p class="eq"><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">f</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(200, 300) = <span class="fr"><span>4</span><span>100 · 100</span></span> = <span class="rez">4 · 10<sup>−4</sup> h<sup>−1</sup></span></p>
+<p><b>d)</b> $\hat{\bar f}(200,300)$ – densitatea de probabilitate (medie) a timpului de funcționare pe intervalul (200, 300) h, $[\mathrm{h}^{-1}]$:</p>
+$$\Delta r=9-5=4 \text{ defectări},\quad \Delta t=300-200=100\,\mathrm{h}$$
+$$\hat{\bar f}(200,300)=\frac{4}{100\cdot 100}=\boxed{4\cdot 10^{-4}\,\mathrm{h}^{-1}}$$
 
-<p><b>e)</b> <math><mover accent="true"><mover accent="true"><mi mathvariant="normal">z</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(300, 400) – rata (medie) a defectărilor pe intervalul (300, 400) h, [h<sup>−1</sup>]:</p>
-<p class="eq">Δr = 11 − 9 = 2 defectări, n(300) = 100 − 9 = 91, Δt = 100 h</p>
-<p class="eq"><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">z</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(300, 400) = <span class="fr"><span>2</span><span>91 · 100</span></span> = <span class="rez">2,2 · 10<sup>−4</sup> h<sup>−1</sup></span>
-  &nbsp;(= <span class="fr"><span><math><mover accent="true"><mover accent="true"><mi mathvariant="normal">f</mi><mo>¯</mo></mover><mo>^</mo></mover></math>(300,400)</span><span><math><mover accent="true"><mi mathvariant="normal">R</mi><mo>^</mo></mover></math>(300)</span></span> = <span class="fr"><span>2·10<sup>−4</sup></span><span>0,91</span></span> = 2,198·10<sup>−4</sup> h<sup>−1</sup>)</p>
+<p><b>e)</b> $\hat{\bar z}(300,400)$ – rata (medie) a defectărilor pe intervalul (300, 400) h, $[\mathrm{h}^{-1}]$:</p>
+$$\Delta r=11-9=2 \text{ defectări},\quad n(300)=100-9=91,\quad \Delta t=100\,\mathrm{h}$$
+$$\hat{\bar z}(300,400)=\frac{2}{91\cdot 100}=\boxed{2{,}2\cdot 10^{-4}\,\mathrm{h}^{-1}}$$
+$$\left(\hat{\bar z}(300,400)=\frac{\hat{\bar f}(300,400)}{\hat R(300)}=\frac{2\cdot 10^{-4}}{0{,}91}\approx 2{,}198\cdot 10^{-4}\,\mathrm{h}^{-1}\right)$$
 
-<p><b>f)</b> <math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> – media timpului de (bună) funcționare (MTBF), [h]:</p>
-<p class="eq">Estimarea neparametrică: <math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> = <span class="fr"><span>Σt<sub>i</sub></span><span>n</span></span>, suma fiind făcută pe momentele de defectare ale <b>tuturor</b> celor n = 100 CI.</p>
-<p class="eq">Încercarea este trunchiată la 600 h: s-au defectat doar r = 20 CI, iar celelalte 80 funcționau încă
-  ⇒ momentele lor de defectare nu se cunosc ⇒ <span class="rez"><math><mover accent="true"><mi mathvariant="normal">m</mi><mo>^</mo></mover></math> nu se poate estima neparametric</span> din aceste date
-  (la fel nici D̂ și σ̂; pentru m ar trebui o estimare parametrică, cu legea de repartiție cunoscută).</p>
-<p class="obs">Obs.: se poate da doar o margine inferioară. Cu defectările la mijlocul intervalelor
-  (Σt<sub>i</sub> = 2·50 + 3·150 + 4·250 + 2·350 + 2·450 + 7·550 = 7000 h) și cele 80 de CI rămase socotite la 600 h:
-  m &gt; (7000 + 80·600)/100 = 550 h.</p>
+<p><b>f)</b> $\hat m$ – media timpului de (bună) funcționare (MTBF), $[\mathrm{h}]$:</p>
+<p style="margin-left:24px">Estimarea neparametrică $\hat m=\frac{1}{n}\sum_{i=1}^{n}t_i$ cere momentele de defectare ale <b>tuturor</b> celor $n=100$ CI.
+Încercarea este trunchiată la 600 h: s-au defectat doar $r=20$ CI, iar celelalte 80 funcționau încă $\Rightarrow$ momentele lor
+de defectare nu se cunosc $\Rightarrow$ $\boxed{\hat m\text{ nu se poate estima neparametric}}$ din aceste date
+(pentru $m$ ar trebui o estimare parametrică, cu legea de repartiție cunoscută).</p>
+<p style="margin-left:24px">Obs.: cu defectările la mijlocul intervalelor și cu cele 80 CI rămase socotite la 600 h (deși ele încă funcționau):</p>
+$$\sum t_i=2\cdot50+3\cdot150+4\cdot250+2\cdot350+2\cdot450+7\cdot550=7000\,\mathrm{h}$$
+$$\frac{7000+80\cdot600}{100}=550\,\mathrm{h}$$
+<p style="margin-left:24px">deci 550 h este o valoare subestimată: $m$ real este mai mare.</p>
 
-<p><b>g)</b> <math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,2</sub> – cuantila de ordinul 0,2 a timpului de funcționare, [h]:</p>
-<p class="eq">n·α = 100 · 0,2 = 20 defectări; r = 20 la t = 600 h &nbsp;(<math><mover accent="true"><mi mathvariant="normal">F</mi><mo>^</mo></mover></math>(600) = 20/100 = 0,2)
-  &nbsp;⇒&nbsp; <span class="rez"><math><mover accent="true"><mi mathvariant="normal">t</mi><mo>^</mo></mover></math><sub>0,2</sub> = 600 h</span></p>
+<p><b>g)</b> $\hat t_{0,2}$ – cuantila de ordinul 0,2 a timpului de funcționare, $[\mathrm{h}]$:</p>
+$$n\cdot\alpha=100\cdot0{,}2=20 \text{ defectări};\quad r=20 \text{ la } t=600\,\mathrm{h}\;\left(\hat F(600)=\frac{20}{100}=0{,}2\right)$$
+$$\Rightarrow\;\boxed{\hat t_{0,2}=600\,\mathrm{h}}$$
 </body>
 </html>

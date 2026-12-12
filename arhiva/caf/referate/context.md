@@ -24,3 +24,16 @@
     triunghiul B-C-G, verificat prin enumerarea celor 2^10 stări (R = 0,9814).
   - L5: valorile sqconline din `arhiva/caf/Lucrarea 5/context.md`; bonusul RDF 2000 marcat opțional.
 - **Status:** gata de copiat (12 dec 2026). Nimic încărcat.
+
+## Verificare și notație (12 dec 2026, chat PC)
+- Re-verificate toate 5 (valori recalculate, comparate cu referatele colegilor Bolbeș 441A și Cioroiu 443A din Drive-ul anului,
+  `CAF/Laborator 1…5`): nicio greșeală de calcul. La L2 colegul are cuantile fără interpolare (200 h e greșit, r(200) = 90 < 100)
+  și ẑ împărțit la n de la capătul intervalului; noi am rămas pe varianta noastră (relația (8) din fișă).
+- Corecturi: L3 σ = 205,08 h marcat „valoarea corectată dată de aplicație; √41143,13 ≈ 202,8 h” (înainte părea o greșeală);
+  L4 tăieturile cu bară separată pe fiecare literă (Ā C̄, nu o bară peste „AC”); L4 5b: notă gri că 0,9814 e corect, iar 0,9994 al
+  colegilor tratează legăturile ca independente; L2 „m > …” reformulat ca valoare subestimată.
+- Formulele trecute pe TeX + KaTeX (ca la teme): `genereaza_referate.py` scrie `$...$` / `$$...$$` (helperii M, D, H, BH, neg, tn),
+  PDF prin `instrumente/katex_pdf.js` (Python ≥ 3.12 și NODE_PATH către un node_modules cu katex). Căciula centrată, f̄̂ / z̄̂ cu
+  bara sub căciulă, integrale/Σ/∏ cu limite sus-jos, exp(…) în loc de exponent pe mai multe niveluri.
+- Atenție la build: o formulă mai lată decât foaia face ca Edge să micșoreze toată pagina (verificare: titlul trebuie să iasă la
+  15,5 pt; `KATEX_RAPORT=1` pune în titlul PDF-ului formulele prea late, care se rup apoi pe două rânduri).

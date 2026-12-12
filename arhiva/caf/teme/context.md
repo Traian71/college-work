@@ -50,6 +50,18 @@ legătură/tăietură și că e minimală. `sursa/tema1_calcule.py`: calculele T
 ## Status
 Rezolvări gata de copiat de mână; nu sunt încărcate.
 
+## Verificare și notație (12 dec 2026, chat PC)
+- Traian nu înțelegea notația din foile vechi (ex. `[−e^(−λt)]₀^∞`, integrale „inline”). Toate 4 temele au fost re-verificate:
+  calculele sunt corecte și coincid cu ale colegilor din Drive (folderul „Tema”, Bolbeș 441A = aceeași variantă,
+  Cioroiu 443A = altă variantă; la m̂ Bolbeș scrie „nu se poate estima”, Cioroiu calculează ≈551 h cu mijloacele
+  intervalelor; foaia noastră le are pe amândouă). T2: aceeași citire a desenului ca la colegi. T3: colegii aleg întâi
+  blocul G–H, noi întâi P; e echivalent. Notația P(S/P), R_NED e cea din Curs 5.
+- T1–T3 refăcute cu formule reale (KaTeX): integrale cu limitele sus/jos, `g(t)|₀^∞` explicat, f̄̂ / z̄̂ cu bara sub
+  căciulă ca în enunț, unități drepte (h), bare separate pe fiecare literă la tăieturi. Casetele gri = indicații, nu se
+  copiază. T4 neschimbată (nu are formule). Obs. de la m̂ reformulată: 550 h e o valoare subestimată (nu „m > 550 h” strict).
+- Build: `node instrumente/katex_pdf.js sursa/CAF_TemaN.html caf/teme/CAF_TemaN_de_copiat.pdf` (NODE_PATH către un `node_modules` cu `katex`,
+  PDF prin Edge/Chrome headless). Formulele lungi sunt rupte pe mai multe rânduri ca pagina să nu fie micșorată (titlul trebuie să iasă 16 pt).
+
 ## Tema 4 (adăugată 3 dec 2026)
 - Moodle assignid 8586, termen 17 dec 2026 08:59, scris de mână → PDF scanat. Enunț (`materiale/CAF - Tema 4.pdf`): pentru AMDEC
   (FMEA/FMECA) sau arbori de defectare, să se găsească online și să se comenteze un exemplu, altul decât cele de la curs; etapele

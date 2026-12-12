@@ -5,7 +5,8 @@ body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12p
 h1 { font-size: 15.5pt; text-align: center; margin: 0 0 2px; }
 .sub { text-align: center; margin-bottom: 10px; }
 h2 { font-size: 13.2pt; margin: 13px 0 5px; }
-h3 { font-size: 12.2pt; margin: 9px 0 4px; }
+h3 { font-size: 12.2pt; margin: 9px 0 4px; break-after: avoid; }
+h2 { break-after: avoid; }
 p { margin: 3px 0; }
 ul, ol { margin: 3px 0 3px 0; padding-left: 24px; }
 li { margin: 1px 0; }
@@ -26,8 +27,12 @@ table.f9 td, table.f9 th { font-size: 9.6pt; padding: 0 3px; }
 .model { text-align: center; margin: 4px 0; }
 .model img { max-width: 100%; }
 .model .cap { font-family: Arial, sans-serif; font-size: 9pt; color: #555; }
-math { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 1em; }
 .k { font-weight: bold; }
+.katex { font-size: 1.03em; }
+.katex-display { margin: 4px 0 4px 26px; text-align: left; }
+.katex-display > .katex { text-align: left; }
+.nota .katex { font-size: 1em; }
+td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 1: Controlul statistic de recepție al componentelor electronice</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
@@ -148,7 +153,7 @@ operativă se deplasează spre stânga și devine mai abruptă ⇒ beneficiarul 
 (14 cm); axa verticală P<sub>acc</sub> de la 0 la 1, scara <b>1 cm = 0,1</b> (10 cm). Pentru fiecare AQL pui cele 9 puncte (p; P<sub>acc</sub>) din
 tabelul de mai sus și le unești cu o curbă netedă. Notezi lângă fiecare curbă AQL-ul. Curbele 0,15 și 0,65 sunt înghesuite lângă 0,
 e normal: acolo planurile sunt cele mai severe. Modelul de mai jos e desenat exact la scara asta.</div>
-<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L1_OC.png" style="width:92%"><div class="cap">Model: așa trebuie să arate graficul (nu se copiază, se desenează de mână pe milimetric)</div></div>
+<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L1_OC.png" style="width:92%"><div class="cap">Model: așa trebuie să arate graficul (nu se copiază, se desenează de mână pe milimetric)</div></div>
 
 <h2>4. Răspunsuri la întrebări</h2>
 <p><b>1) Planuri pe bază de atribute vs. pe bază de măsurare.</b> La atribute fiecare produs este doar clasificat bun / defect (decizie binară):

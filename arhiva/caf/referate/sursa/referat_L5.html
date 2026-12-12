@@ -5,7 +5,8 @@ body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12p
 h1 { font-size: 15.5pt; text-align: center; margin: 0 0 2px; }
 .sub { text-align: center; margin-bottom: 10px; }
 h2 { font-size: 13.2pt; margin: 13px 0 5px; }
-h3 { font-size: 12.2pt; margin: 9px 0 4px; }
+h3 { font-size: 12.2pt; margin: 9px 0 4px; break-after: avoid; }
+h2 { break-after: avoid; }
 p { margin: 3px 0; }
 ul, ol { margin: 3px 0 3px 0; padding-left: 24px; }
 li { margin: 1px 0; }
@@ -26,8 +27,12 @@ table.f9 td, table.f9 th { font-size: 9.6pt; padding: 0 3px; }
 .model { text-align: center; margin: 4px 0; }
 .model img { max-width: 100%; }
 .model .cap { font-family: Arial, sans-serif; font-size: 9pt; color: #555; }
-math { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 1em; }
 .k { font-weight: bold; }
+.katex { font-size: 1.03em; }
+.katex-display { margin: 4px 0 4px 26px; text-align: left; }
+.katex-display > .katex { text-align: left; }
+.nota .katex { font-size: 1em; }
+td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 5: Influența solicitărilor și a mediului ambiant asupra ratei defectărilor</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
@@ -38,14 +43,15 @@ Valorile λ<sub>p</sub> sunt cele luate de pe sqconline.com pe 3 decembrie (spec
 
 <h2>2. Noțiuni teoretice</h2>
 <p>Rata defectărilor depinde de solicitările <b>electrice</b>, <b>mecanice</b> și <b>termice</b> și se modelează cu legea lui <b>Arrhenius</b>:</p>
-<p class="eq">λ = λ<sub>r</sub> + (Σ A<sub>i</sub>)·exp(−B/T), &nbsp; cu Σ A<sub>i</sub> = λ<sub>0</sub> + λ<sub>1</sub>K + λ<sub>2</sub>K<sup>n</sup> ⇒
-λ = λ<sub>r</sub> + (λ<sub>0</sub> + λ<sub>1</sub>K + λ<sub>2</sub>K<sup>n</sup>)·exp(−B/T), &nbsp; B = Q<sub>a</sub>/k</p>
+$$\lambda=\lambda_r+\Big(\sum A_i\Big)\cdot\exp\left(-\frac{B}{T}\right),\qquad \sum A_i=\lambda_0+\lambda_1K+\lambda_2K^n$$
+$$\Rightarrow\;\lambda=\lambda_r+(\lambda_0+\lambda_1K+\lambda_2K^n)\cdot\exp\left(-\frac{B}{T}\right),\qquad B=\frac{Q_a}{k}$$
 <p>λ<sub>r</sub> = rata nesensibilă la temperatură și solicitări; λ<sub>0</sub> = sensibilă la temperatură, dar nu și la alte solicitări; λ<sub>1</sub>, λ<sub>2</sub> =
 contribuția solicitărilor electrice; K = solicitarea electrică de lucru / solicitarea maximă prescrisă (factor de încărcare); n ≥ 1;
 Q<sub>a</sub> = energia de activare a mecanismului de defectare; k = 1,38·10<sup>−23</sup> J/K (constanta Boltzmann).</p>
 <p><b>Rezistoare:</b> se folosește o aproximare log-liniară a legii Arrhenius: rata se <b>dublează</b> la fiecare creștere a temperaturii ambiante cu
 Δθ<sub>R</sub> (pentru peliculă de carbon Δθ<sub>R</sub> = 27,5 °C, λ<sub>r</sub> = 0,2·10<sup>−9</sup> h<sup>−1</sup>, λ<sub>2</sub> = 4,8·10<sup>−9</sup> h<sup>−1</sup>, n = 2):</p>
-<p class="eq">λ<sub>R</sub> = (0,2 + 4,8·K<sup>2</sup>·2<sup>(θ−30)/27,5</sup>)·10<sup>−9</sup> h<sup>−1</sup>, &nbsp; K = P<sub>d</sub>/P<sub>max</sub></p>
+$$\lambda_R=\left(0{,}2+4{,}8\cdot K^2\cdot 2^{(\theta-30)/27{,}5}\right)\cdot10^{-9}\ \mathrm{h}^{-1},\qquad K=\frac{P_d}{P_{max}}$$
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> exponentul lui 2 este toată fracția (θ − 30)/27,5: o scrii mică, sus, după 2.</div>
 <p>Familia de curbe λ<sub>R</sub>(θ) pentru diferite P<sub>d</sub>/P<sub>max</sub> este limitată de condițiile maxime de funcționare: la P<sub>d</sub> = P<sub>max</sub>
 temperatura de lucru trebuie redusă la 70 °C, iar la solicitare nulă se poate merge până la 165 °C.</p>
 <p><b>MIL-HDBK-217</b> (predicția fiabilității componentelor electronice) dă modele obținute din colectarea pe scară largă a datelor de defectare:</p>
@@ -54,21 +60,22 @@ temperatura de lucru trebuie redusă la 70 °C, iar la solicitare nulă se poate
 <li>condensatoare: λ<sub>p</sub> = λ<sub>b</sub>·π<sub>T</sub>·π<sub>C</sub>·π<sub>V</sub>·π<sub>SR</sub>·π<sub>Q</sub>·π<sub>E</sub> [defectări/10<sup>6</sup> h];</li>
 <li>tranzistoare bipolare (f &lt; 200 MHz): λ<sub>p</sub> = λ<sub>b</sub>·π<sub>T</sub>·π<sub>A</sub>·π<sub>R</sub>·π<sub>S</sub>·π<sub>Q</sub>·π<sub>E</sub> [defectări/10<sup>6</sup> h];</li>
 </ul>
-<p>λ<sub>b</sub> = rata de bază; π<sub>T</sub> = factorul de temperatură, π<sub>T</sub> = exp[−<span class="fr"><span>E<sub>a</sub></span><span>8,617·10<sup>−5</sup></span></span>(<span class="fr"><span>1</span><span>T + 273</span></span> − <span class="fr"><span>1</span><span>298</span></span>)];
-π<sub>P</sub> = factorul de putere; π<sub>S</sub> = factorul de stres (solicitare electrică); π<sub>V</sub> = factorul de solicitare în tensiune; π<sub>C</sub> = factorul de capacitate;
+<p>λ<sub>b</sub> = rata de bază; π<sub>T</sub> = factorul de temperatură:</p>
+$$\pi_T=\exp\left[-\frac{E_a}{8{,}617\cdot10^{-5}}\left(\frac{1}{T+273}-\frac{1}{298}\right)\right]$$
+<p>π<sub>P</sub> = factorul de putere; π<sub>S</sub> = factorul de stres (solicitare electrică); π<sub>V</sub> = factorul de solicitare în tensiune; π<sub>C</sub> = factorul de capacitate;
 π<sub>SR</sub> = rezistența serie (= 1); π<sub>A</sub> = aplicația tranzistorului; π<sub>R</sub> = puterea nominală; π<sub>Q</sub> = factorul de calitate (gradul de control al
 fabricației); π<sub>E</sub> = factorul de mediu (vibrații, umiditate etc., altele decât temperatura). Și la condensatoare rata se dublează la fiecare creștere
 cu Δθ<sub>C</sub> a temperaturii.</p>
 <p>Coeficientul de corecție K<sub>m</sub> după condițiile de utilizare: laborator 1; instalații la sol 16; nave (compartimente protejate) 28; cale ferată 50;
 aparatură alpină 90; avioane 120; rachete 500.</p>
-<p class="eq">R(t) = e<sup>−λ<sub>p</sub>·t</sup>; &nbsp;&nbsp; MTBF = <span class="fr"><span>1</span><span>λ<sub>p</sub></span></span></p>
+$$R(t)=e^{-\lambda_p t};\qquad \mathrm{MTBF}=\frac{1}{\lambda_p}$$
 
 <h2>3. Desfășurarea lucrării</h2>
 <p>Sistemul: 4 rezistoare cu peliculă de carbon (R<sub>1</sub>…R<sub>4</sub>), 3 condensatoare ceramice (C<sub>1</sub>…C<sub>3</sub>), un tranzistor cu siliciu (T);
 3 medii: laborator 20 °C, aerian 40 °C, naval 60 °C; K = 0,5; legături unidirecționale.</p>
 <h3>1. Modelul structural și graful</h3>
-<p>Sistemul se defectează la defectarea oricărei componente ⇒ <b>model serie</b>: R<sub>s</sub>(t) = ∏ R<sub>i</sub>(t) = e<sup>−λ<sub>s</sub>t</sup>, cu
-λ<sub>s</sub> = Σλ<sub>i</sub> = 4λ<sub>R</sub> + 3λ<sub>C</sub> + λ<sub>T</sub>.</p>
+<p>Sistemul se defectează la defectarea oricărei componente ⇒ <b>model serie</b>:</p>
+$$R_s(t)=\prod_{i=1}^{8}R_i(t)=e^{-\lambda_s t},\qquad \lambda_s=\sum_{i=1}^{8}\lambda_i=4\lambda_R+3\lambda_C+\lambda_T$$
 <p class="eq">Graful: &nbsp; I → [R<sub>1</sub>] → [R<sub>2</sub>] → [R<sub>3</sub>] → [R<sub>4</sub>] → [C<sub>1</sub>] → [C<sub>2</sub>] → [C<sub>3</sub>] → [T] → E</p>
 <h3>2. Rata de defectare previzională λ<sub>p</sub> (sqconline.com, MIL-HDBK-217)</h3>
 <p>Rezistor: fixed, film, calitate R, P<sub>d</sub> = 0,5 W, P<sub>nominal</sub> = 1 W. Condensator: fixed, ceramic, 1 µF, calitate R, tensiune nominală 1 V,
@@ -81,8 +88,9 @@ aplicată 5 V, rezistență serie 100 Ω. Medii: GB (Ground, Benign) / AIF (Airb
 <tr><td>Naval</td><td>60</td><td>0,005785</td><td>1,683068</td></tr>
 </table>
 <p>Mediul are efectul cel mai mare: la condensator λ<sub>p</sub> crește de ≈ 36 de ori din laborator în mediul aerian.</p>
-<h3>3. Funcția de fiabilitate R(t) = e<sup>−λ<sub>p</sub>t</sup>, 0…1000 h (λ<sub>p</sub> în 10<sup>−6</sup> h<sup>−1</sup>)</h3>
-<p>Exemplu: condensator, aerian, t = 1000 h: R = e<sup>−1,654289·10<sup>−6</sup>·1000</sup> = e<sup>−0,001654</sup> = 0,998347.</p>
+<h3>3. Funcția de fiabilitate $R(t)=e^{-\lambda_p t}$, 0…1000 h (λ<sub>p</sub> în 10<sup>−6</sup> h<sup>−1</sup>)</h3>
+<p>Exemplu: condensator, aerian, t = 1000 h:</p>
+$$R=\exp\left(-1{,}654289\cdot10^{-6}\cdot1000\right)=e^{-0{,}001654}=0{,}998347$$
 <table class="mic">
 <tr><th rowspan="2">t (h)</th><th colspan="3">Rezistor</th><th colspan="3">Condensator</th></tr>
 <tr><th>Laborator</th><th>Aerian</th><th>Naval</th><th>Laborator</th><th>Aerian</th><th>Naval</th></tr>
@@ -130,7 +138,7 @@ putere mai mare, pornit/oprit de 2 ori pe zi (730 cicluri/an), interfață pe ca
 (laborator, aerian, naval) pleacă toate din (0; 1).<br>
 <b>Condensator:</b> axa t la fel; axa R de la 0,9982 la 1,0000, <b>1 cm = 0,0002</b> (9 cm). Fiecare mediu: 11 puncte din tabel, unite (ies
 practic drepte, pentru că e<sup>−λt</sup> ≈ 1 − λt). Laboratorul e aproape orizontal, aerianul și navalul aproape suprapuse.</div>
-<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L5_R_rezistor.png" style="width:62%"><div class="cap">Model grafic rezistor (la scară)</div></div>
-<div class="model"><img src="file:///home/user/college-work/arhiva/caf/referate/sursa/grafice/L5_R_condensator.png" style="width:62%"><div class="cap">Model grafic condensator (la scară)</div></div>
+<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L5_R_rezistor.png" style="width:62%"><div class="cap">Model grafic rezistor (la scară)</div></div>
+<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L5_R_condensator.png" style="width:62%"><div class="cap">Model grafic condensator (la scară)</div></div>
 
 </body></html>

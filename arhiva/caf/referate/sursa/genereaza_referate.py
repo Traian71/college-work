@@ -1,10 +1,11 @@
-"""Genereaza foile de copiat de mana pentru referatele CAF L1-L5 (HTML -> PDF cu Chrome headless).
+"""Genereaza foile de copiat de mana pentru referatele CAF L1-L5 (HTML cu formule TeX -> KaTeX -> PDF).
 
-Ruleaza: python3 genereaza_referate.py  (din folderul sursa). Scrie PDF-urile in caf/Lucrarea N/.
-Casetele gri din PDF sunt indicatii pentru Traian (nu se copiaza).
+Ruleaza: python genereaza_referate.py  (din folderul sursa; Python >= 3.12, NODE_PATH catre un node_modules cu katex).
+Scrie PDF-urile in caf/Lucrarea N/. Casetele gri din PDF sunt indicatii pentru Traian (nu se copiaza).
 """
 import math
 import os
+import pathlib
 import subprocess
 
 import calcule as C
@@ -12,7 +13,6 @@ import calcule as C
 AICI = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(AICI, "..", "..", "..", ".."))
 GRAF = os.path.join(AICI, "grafice")
-CHROME = os.environ.get("CHROME", "google-chrome")
 
 CSS = """
 @page { size: A4; margin: 14mm 16mm; }
@@ -20,7 +20,8 @@ body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12p
 h1 { font-size: 15.5pt; text-align: center; margin: 0 0 2px; }
 .sub { text-align: center; margin-bottom: 10px; }
 h2 { font-size: 13.2pt; margin: 13px 0 5px; }
-h3 { font-size: 12.2pt; margin: 9px 0 4px; }
+h3 { font-size: 12.2pt; margin: 9px 0 4px; break-after: avoid; }
+h2 { break-after: avoid; }
 p { margin: 3px 0; }
 ul, ol { margin: 3px 0 3px 0; padding-left: 24px; }
 li { margin: 1px 0; }
@@ -41,27 +42,45 @@ table.f9 td, table.f9 th { font-size: 9.6pt; padding: 0 3px; }
 .model { text-align: center; margin: 4px 0; }
 .model img { max-width: 100%; }
 .model .cap { font-family: Arial, sans-serif; font-size: 9pt; color: #555; }
-math { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 1em; }
 .k { font-weight: bold; }
+.katex { font-size: 1.03em; }
+.katex-display { margin: 4px 0 4px 26px; text-align: left; }
+.katex-display > .katex { text-align: left; }
+.nota .katex { font-size: 1em; }
+td .katex, th .katex { font-size: 1em; }
 """
 
 
 # ------------------------------------------------------------------ mici ajutoare
+# Formulele se scriu în TeX: $...$ în text, $$...$$ pe rând separat; le randează KaTeX (instrumente/katex_pdf.js).
+GREC = {"σ": r"\sigma", "β": r"\beta", "α": r"\alpha"}
+
+
 def H(s):
-    return f'<math><mover accent="true"><mi mathvariant="normal">{s}</mi><mo>^</mo></mover></math>'
+    return f"$\\hat{{{GREC.get(s, s)}}}$"
 
 
 def BH(s):
-    return (f'<math><mover accent="true"><mover accent="true"><mi mathvariant="normal">{s}</mi><mo>¯</mo></mover>'
-            f'<mo>^</mo></mover></math>')
+    return f"$\\hat{{\\bar{{{GREC.get(s, s)}}}}}$"
 
 
-def fr(a, b):
-    return f'<span class="fr"><span>{a}</span><span>{b}</span></span>'
+def M(tex):
+    """formulă în text (TeX)"""
+    return f"${tex}$"
+
+
+def D(tex):
+    """formulă pe rând separat (TeX), aliniată la stânga"""
+    return f"$${tex}$$"
 
 
 def nr(x, nd=3):
     return f"{x:.{nd}f}".replace(".", ",")
+
+
+def tn(x, nd=3):
+    """număr cu virgulă zecimală, pentru TeX"""
+    return nr(x, nd).replace(",", "{,}")
 
 
 def sci(x, nd=2, exp=None):
@@ -75,8 +94,9 @@ def mii(x):
     return f"{int(round(x)):,}".replace(",", " ")
 
 
-def neg(s):
-    return f'<span style="text-decoration: overline">{s}</span>'
+def neg(*litere):
+    """tăietură: bară separată peste fiecare literă (elementul e defect)"""
+    return M(r"\;".join(rf"\overline{{{x}}}" for x in litere))
 
 
 def nota(html):
@@ -84,7 +104,7 @@ def nota(html):
 
 
 def img(nume, cap, latime="100%"):
-    cale = "file://" + os.path.join(GRAF, nume)
+    cale = pathlib.Path(GRAF, nume).as_uri()
     return f'<div class="model"><img src="{cale}" style="width:{latime}"><div class="cap">{cap}</div></div>'
 
 
@@ -285,62 +305,70 @@ probabilitatea 1 − α = nivel de încredere). Bilateral simetric: P(θ &lt; θ
 Valorile obținute <b>nu pot fi extrapolate</b> pentru intervale de timp diferite de durata încercării.</p>
 <p>Notații: n = numărul inițial de produse; r = numărul cumulat de defecte la momentul t; n(t) = n − r = produse în funcționare la t;
 Δr(Δt) = defectări în intervalul (t, t+Δt).</p>
-<p class="eq">{H('F')}(t) = {fr('r', 'n')} &nbsp;&nbsp; {H('R')}(t) = 1 − {H('F')}(t) = {fr('n − r', 'n')} &nbsp;&nbsp;
-(dacă ultima defectare coincide cu t: {H('R')} = {fr('n − r + 1', 'n + 1')})</p>
-<p class="eq">{H('f')}(t, t+Δt) = {fr('n(t) − n(t+Δt)', 'n·Δt')} = {fr('Δr(Δt)', 'n·Δt')} [h<sup>−1</sup>] &nbsp;&nbsp;
-{H('z')}(t, t+Δt) = {fr('n(t) − n(t+Δt)', 'n(t)·Δt')} = {fr(H('f') + '(t, t+Δt)', H('R') + '(t)')} [h<sup>−1</sup>]</p>
-<p>f(t) și z(t) nu se pot estima ca valori instantanee, ci doar ca valori medii, considerate constante pe un interval suficient de mic (t, t+Δt).</p>
-<p class="eq">{H('t')}<sub>α</sub>: {H('F')}({H('t')}<sub>α</sub>) = α (momentul la care apar n·α defectări) &nbsp;&nbsp;
-{H('R')}(t<sub>1</sub>, t<sub>2</sub>) = {fr(H('R') + '(t<sub>2</sub>)', H('R') + '(t<sub>1</sub>)')}</p>
-<p class="eq">{H('m')} = {fr('Σ t<sub>i</sub>', 'n')} &nbsp;&nbsp; {H('D')} = {fr('Σ (t<sub>i</sub> − ' + H('m') + ')<sup>2</sup>', 'n')} &nbsp;&nbsp;
-{H('σ')} = √{H('D')} &nbsp;&nbsp; (sumele se fac pe <b>toate</b> cele n produse ⇒ e nevoie de o încercare completă)</p>
+{D(r"\hat F(t)=\frac{r}{n};\qquad \hat R(t)=1-\hat F(t)=\frac{n-r}{n}")}
+<p class="eq">(dacă ultima defectare coincide cu t: {M(r"\hat R=\dfrac{n-r+1}{n+1}")})</p>
+{D(r"\hat{\bar f}(t,t+\Delta t)=\frac{n(t)-n(t+\Delta t)}{n\cdot\Delta t}=\frac{\Delta r(\Delta t)}{n\cdot\Delta t}\quad[\mathrm{h}^{-1}]")}
+{D(r"\hat{\bar z}(t,t+\Delta t)=\frac{n(t)-n(t+\Delta t)}{n(t)\cdot\Delta t}=\frac{\hat{\bar f}(t,t+\Delta t)}{\hat R(t)}\quad[\mathrm{h}^{-1}]")}
+<p>f(t) și z(t) nu se pot estima ca valori instantanee, ci doar ca valori medii, considerate constante pe un interval suficient de mic (t, t+Δt)
+(de aici bara: {BH('f')}, {BH('z')} = valoare medie estimată).</p>
+{D(r"\hat t_\alpha:\ \hat F(\hat t_\alpha)=\alpha\ \ (\text{momentul la care apar } n\cdot\alpha \text{ defectări});\qquad \hat R(t_1,t_2)=\frac{\hat R(t_2)}{\hat R(t_1)}")}
+{D(r"\hat m=\frac{1}{n}\sum_{i=1}^{n}t_i;\qquad \hat D=\frac{1}{n}\sum_{i=1}^{n}(t_i-\hat m)^2;\qquad \hat\sigma=\sqrt{\hat D}")}
+<p class="eq">(sumele se fac pe <b>toate</b> cele n produse ⇒ e nevoie de o încercare completă)</p>
+{nota('''căciula ^ = „estimat” (calculat din date). La f și z scrii întâi o bară orizontală peste literă și apoi căciula deasupra barei
+(nu două căciule). Σ se scrie cu i = 1 dedesubt și n deasupra.''')}
 
 <h2>3. Desfășurarea lucrării</h2>
 <h3>(1) Încercare pe n = 1000 de tranzistoare, măsurate din 100 în 100 de ore (Δt = 100 h)</h3>
-<p>1. Indicatorii estimați ({H('f')} și {H('z')} sunt pe intervalul (t<sub>i</sub>, t<sub>i</sub> + 100 h), în 10<sup>−4</sup> h<sup>−1</sup>):</p>
+<p>1. Indicatorii estimați ({BH('f')} și {BH('z')} sunt pe intervalul (t<sub>i</sub>, t<sub>i</sub> + 100 h), în 10<sup>−4</sup> h<sup>−1</sup>):</p>
 <table class="mic">
-<tr><th>t<sub>i</sub> (h)</th><th>r</th><th>Δr(Δt<sub>i</sub>)</th><th>n(t<sub>i</sub>)</th><th>{H('F')}(t<sub>i</sub>)</th><th>{H('R')}(t<sub>i</sub>)</th>
-<th>{H('f')}(t<sub>i</sub>, t<sub>i</sub>+Δt)<br>[10<sup>−4</sup> h<sup>−1</sup>]</th><th>{H('z')}(t<sub>i</sub>, t<sub>i</sub>+Δt)<br>[10<sup>−4</sup> h<sup>−1</sup>]</th></tr>
+<tr><th>{M("t_i")} (h)</th><th>{M("r")}</th><th>{M(r"\Delta r(\Delta t_i)")}</th><th>{M("n(t_i)")}</th><th>{M(r"\hat F(t_i)")}</th><th>{M(r"\hat R(t_i)")}</th>
+<th>{M(r"\hat{\bar f}(t_i,t_i+\Delta t)")}<br>{M(r"[10^{-4}\,\mathrm{h}^{-1}]")}</th><th>{M(r"\hat{\bar z}(t_i,t_i+\Delta t)")}<br>{M(r"[10^{-4}\,\mathrm{h}^{-1}]")}</th></tr>
 {rows}
 </table>
-<p>Exemplu de calcul (t = 500 h): {H('F')}(500) = 167/1000 = 0,167; {H('R')}(500) = 833/1000 = 0,833;
-{H('f')}(500, 600) = (833 − 816)/(1000·100) = 1,7·10<sup>−4</sup> h<sup>−1</sup>; {H('z')}(500, 600) = 17/(833·100) = 2,04·10<sup>−4</sup> h<sup>−1</sup>.</p>
+{nota('în coloanele lui f și z numerele sunt deja înmulțite cu 10<sup>4</sup>: scrii unitatea [10<sup>−4</sup> h<sup>−1</sup>] în capul coloanei, ca aici, nu la fiecare valoare.')}
+<p>Exemplu de calcul (t = 500 h):</p>
+{D(r"\hat F(500)=\frac{167}{1000}=0{,}167;\qquad \hat R(500)=\frac{833}{1000}=0{,}833")}
+{D(r"\hat{\bar f}(500,600)=\frac{833-816}{1000\cdot100}=1{,}7\cdot10^{-4}\,\mathrm{h}^{-1};\qquad \hat{\bar z}(500,600)=\frac{17}{833\cdot100}=2{,}04\cdot10^{-4}\,\mathrm{h}^{-1}")}
 <p>2., 3. Graficele F(t), R(t) și f(t), z(t) sunt pe foile milimetrice anexate. Rata defectărilor are forma de „cadă de baie”: scade la
 început (defectări timpurii, până la ≈ 500 h), este aproximativ constantă ≈ 2·10<sup>−4</sup> h<sup>−1</sup> între 500 și 2400 h (defectări
 aleatoare, perioada de viață utilă) și crește după 2500 h (defectări de uzură).</p>
 <p>4. Cuantilele ({H('t')}<sub>α</sub> = momentul la care s-au defectat n·α tranzistoare):</p>
 <ul>
-<li>α = 0,1: n·α = 100; r(200) = 90 &lt; 100 &lt; r(300) = 122 ⇒ {H('t')}<sub>0,1</sub> ∈ (200, 300) h; prin interpolare liniară
-{H('t')}<sub>0,1</sub> ≈ 200 + {fr('100 − 90', '122 − 90')}·100 = <span class="rez">{nr(q1[4], 0)} h</span></li>
-<li>α = 0,5: n·α = 500; r(2700) = 480 &lt; 500 &lt; r(2800) = 505 ⇒ {H('t')}<sub>0,5</sub> ≈ 2700 + {fr('500 − 480', '505 − 480')}·100 = <span class="rez">{nr(q5[4], 0)} h</span></li>
-<li>α = 0,9: n·α = 900, dar până la 3000 h s-au defectat doar 575 ⇒ <span class="rez">{H('t')}<sub>0,9</sub> nu se poate determina</span> (nu se extrapolează).</li>
+<li>α = 0,1: n·α = 100; r(200) = 90 &lt; 100 &lt; r(300) = 122 ⇒ {M(r"\hat t_{0{,}1}\in(200,\,300)\ \mathrm{h}")}; prin interpolare liniară
+{D(r"\hat t_{0{,}1}\approx 200+\frac{100-90}{122-90}\cdot100=\boxed{" + nr(q1[4], 0) + r"\ \mathrm{h}}")}</li>
+<li>α = 0,5: n·α = 500; r(2700) = 480 &lt; 500 &lt; r(2800) = 505 ⇒
+{D(r"\hat t_{0{,}5}\approx 2700+\frac{500-480}{505-480}\cdot100=\boxed{" + nr(q5[4], 0) + r"\ \mathrm{h}}")}</li>
+<li>α = 0,9: n·α = 900, dar până la 3000 h s-au defectat doar 575 ⇒ <span class="rez">{M(r"\hat t_{0{,}9}")} nu se poate determina</span> (nu se extrapolează).</li>
 </ul>
-<p>5. {H('R')}(500, 1500) = {fr(H('R') + '(1500)', H('R') + '(500)')} = {fr('0,685', '0,833')} = <span class="rez">{nr(C.L2_R500_1500, 3)}</span>
-(probabilitatea ca un tranzistor care funcționa la 500 h să funcționeze și la 1500 h).</p>
+<p>5.</p>
+{D(r"\hat R(500,\,1500)=\frac{\hat R(1500)}{\hat R(500)}=\frac{0{,}685}{0{,}833}=\boxed{" + tn(C.L2_R500_1500, 3) + "}")}
+<p class="eq">(probabilitatea ca un tranzistor care funcționa la 500 h să funcționeze și la 1500 h).</p>
 <p>6. {H('m')}, {H('D')}, {H('σ')}: încercarea s-a oprit la 3000 h, când doar r = 575 din cele 1000 de tranzistoare se defectaseră;
 momentele de defectare ale celorlalte 425 nu se cunosc ⇒ <span class="rez">{H('m')}, {H('D')}, {H('σ')} nu se pot estima neparametric</span>
-(formulele cer toate cele n momente). Orientativ, luând defectările la mijlocul intervalelor (50, 150, …, 2950 h):
-Σ Δr·t<sub>mijloc</sub> = {mii(C.L2_SUM_TMID)} h; media celor 575 defectate = {mii(C.L2_SUM_TMID)}/575 ≈ {nr(C.L2_M_DEFECTATE, 0)} h, iar pentru
-tot lotul m &gt; ({mii(C.L2_SUM_TMID)} + 425·3000)/1000 ≈ {nr(C.L2_M_MIN, 0)} h.</p>
+(formulele cer toate cele n momente). Orientativ, luând defectările la mijlocul intervalelor (50, 150, …, 2950 h):</p>
+{D(r"\sum \Delta r\cdot t_{\text{mijloc}}=" + mii(C.L2_SUM_TMID).replace(" ", r"\,") + r"\ \mathrm{h};\quad \text{media celor 575 defectate}=\frac{" + mii(C.L2_SUM_TMID).replace(" ", r"\,") + r"}{575}\approx " + nr(C.L2_M_DEFECTATE, 0) + r"\ \mathrm{h}")}
+{D(r"\text{pentru tot lotul: } \frac{" + mii(C.L2_SUM_TMID).replace(" ", r"\,") + r"+425\cdot3000}{1000}\approx " + nr(C.L2_M_MIN, 0) + r"\ \mathrm{h}")}
+<p class="eq">(valoare subestimată: cele 425 de tranzistoare rămase au fost socotite la 3000 h, deși încă funcționau, deci m real e mai mare).</p>
 {nota('''La punctul 6 răspunsul corect pentru profesor este „nu se poate estima neparametric (încercare trunchiată)”: exact asta scrie el în feedback-ul
 de la grila finală din 2021 (din Drive). Rândul „Orientativ…” arată că știi și ce ar da calculul.''')}
 <h3>(2) Problemă: n = 200 tranzistoare, încercare trunchiată fără înlocuire, 1000 h</h3>
 <table class="mic">
-<tr><th>Interval (h)</th><th>Δt</th><th>Δr</th><th>n(t)</th><th>n(t+Δt)</th><th>r cumulat</th><th>{H('R')}(t+Δt)</th><th>{BH('z')}(t, t+Δt) [h<sup>−1</sup>]</th></tr>
+<tr><th>Interval (h)</th><th>{M(r"\Delta t")}</th><th>{M(r"\Delta r")}</th><th>{M("n(t)")}</th><th>{M(r"n(t+\Delta t)")}</th><th>r cumulat</th><th>{M(r"\hat R(t+\Delta t)")}</th><th>{M(r"\hat{\bar z}(t,t+\Delta t)\ [\mathrm{h}^{-1}]")}</th></tr>
 {prow}
 </table>
-<p class="eq">{H('F')}(200) = {fr('r(200)', 'n')} = {fr('12', '200')} = <span class="rez">0,06</span> (funcția de repartiție, adimensional)</p>
-<p class="eq">{H('R')}(600) = {fr('n − r(600)', 'n')} = {fr('200 − 17', '200')} = <span class="rez">0,915</span> (funcția de fiabilitate, adimensional)</p>
+{D(r"\hat F(200)=\frac{r(200)}{n}=\frac{12}{200}=\boxed{0{,}06}\quad\text{(funcția de repartiție, adimensională)}")}
+{D(r"\hat R(600)=\frac{n-r(600)}{n}=\frac{200-17}{200}=\boxed{0{,}915}\quad\text{(funcția de fiabilitate, adimensională)}")}
 <p class="eq">{H('F')}(1500): încercarea s-a oprit la 1000 h ⇒ <span class="rez">nu se poate estima</span> (nu se extrapolează)</p>
-<p class="eq">{BH('f')}(200, 400) = {fr('Δr', 'n·Δt')} = {fr('3', '200·200')} = <span class="rez">7,5·10<sup>−5</sup> h<sup>−1</sup></span> (densitatea de probabilitate medie)</p>
-<p class="eq">{BH('z')}(100, 600) = {fr('n(100) − n(600)', 'n(100)·Δt')} = {fr('195 − 183', '195·500')} = <span class="rez">1,23·10<sup>−4</sup> h<sup>−1</sup></span> (rata medie a defectărilor)</p>
-<p class="eq">{BH('z')}(200, 600) = {fr('n(200) − n(600)', 'n(200)·Δt')} = {fr('188 − 183', '188·400')} = <span class="rez">6,65·10<sup>−5</sup> h<sup>−1</sup></span></p>
+{D(r"\hat{\bar f}(200,\,400)=\frac{\Delta r}{n\cdot\Delta t}=\frac{3}{200\cdot200}=\boxed{7{,}5\cdot10^{-5}\,\mathrm{h}^{-1}}\quad\text{(densitatea de probabilitate medie)}")}
+{D(r"\hat{\bar z}(100,\,600)=\frac{n(100)-n(600)}{n(100)\cdot\Delta t}=\frac{195-183}{195\cdot500}=\boxed{1{,}23\cdot10^{-4}\,\mathrm{h}^{-1}}")}
+<p class="eq">(rata medie a defectărilor)</p>
+{D(r"\hat{\bar z}(200,\,600)=\frac{n(200)-n(600)}{n(200)\cdot\Delta t}=\frac{188-183}{188\cdot400}=\boxed{6{,}65\cdot10^{-5}\,\mathrm{h}^{-1}}")}
 <p class="eq">{H('m')}, {H('σ')}: la 1000 h funcționau încă 176 din 200 de tranzistoare ⇒ <span class="rez">nu se pot estima neparametric</span></p>
-<p class="eq">{H('t')}<sub>0,05</sub>: n·α = 10 defectări; r(100) = 5 &lt; 10 &lt; r(200) = 12 ⇒ {H('t')}<sub>0,05</sub> ∈ (100, 200) h,
-prin interpolare ≈ 100 + {fr('10 − 5', '12 − 5')}·100 ≈ <span class="rez">171 h</span></p>
-<p class="eq">{H('t')}<sub>0,1</sub>: n·α = 20 defectări; r(800) = 20 ⇒ <span class="rez">{H('t')}<sub>0,1</sub> = 800 h</span></p>
-<p class="eq">{H('t')}<sub>0,2</sub>: n·α = 40 defectări, dar până la 1000 h s-au defectat doar 24 ⇒ <span class="rez">nu se poate determina</span></p>
-<p>(2) Graficele {H('R')}(t) și {H('z')}(t) sunt pe foaia milimetrică anexată: R scade repede în primele 200 h, apoi încet; z este mare în
+<p class="eq">{M(r"\hat t_{0{,}05}")}: n·α = 10 defectări; r(100) = 5 &lt; 10 &lt; r(200) = 12 ⇒ {M(r"\hat t_{0{,}05}\in(100,\,200)\ \mathrm{h}")}, prin interpolare:</p>
+{D(r"\hat t_{0{,}05}\approx 100+\frac{10-5}{12-5}\cdot100\approx\boxed{171\ \mathrm{h}}")}
+<p class="eq">{M(r"\hat t_{0{,}1}")}: n·α = 20 defectări; r(800) = 20 ⇒ {M(r"\boxed{\hat t_{0{,}1}=800\ \mathrm{h}}")}</p>
+<p class="eq">{M(r"\hat t_{0{,}2}")}: n·α = 40 defectări, dar până la 1000 h s-au defectat doar 24 ⇒ <span class="rez">nu se poate determina</span></p>
+<p>(2) Graficele {H('R')}(t) și {BH('z')}(t) sunt pe foaia milimetrică anexată: R scade repede în primele 200 h, apoi încet; z este mare în
 primele 200 h (defectări timpurii) și apoi mică, aproximativ constantă.</p>
 
 <h2 class="pb">Grafice (pe hârtie milimetrică)</h2>
@@ -387,10 +415,12 @@ contra ipotezei alternative H<sub>1</sub> („este de alt tip”). Sunt posibile
 (probabilitatea α = riscul de ordinul I); de ordinul II – se acceptă H<sub>0</sub> deși este falsă (β).</p>
 <p>Pentru testul <b>Kolmogorov–Smirnov</b> rezultatele se reprezintă pe <b>hârtia probabilistică</b> a legii testate. Scările ei sunt alese astfel
 încât, dacă legea este cea presupusă, punctele să se așeze aproximativ pe o dreaptă. Pentru Weibull:</p>
-<p class="eq">F(t) = 1 − exp[−({fr('t − γ', 'η')})<sup>β</sup>], t ≥ γ; γ = parametru de poziție, β &gt; 0 = parametru de formă, η &gt; 0 = parametru de scară;</p>
-<p class="eq">cu γ = 0 și α = η<sup>β</sup>, notând y = −ln(ln {fr('1', '1 − F')}): &nbsp; y = −β·ln t + ln α &nbsp; (1) &nbsp; – dreaptă în coordonatele (ln t, y)</p>
-<p>Punctele sunt estimațiile neparametrice ale lui F: {H('F')}(t<sub>i</sub>) = {fr('i', 'n + 1')} dacă se cunosc momentele de defectare,
-respectiv {H('F')}(t<sub>j</sub>) = {fr('n − n(t<sub>j</sub>)', 'n')} la măsurători periodice. Se trasează dreapta care aproximează cel mai bine punctele
+{D(r"F(t)=1-\exp\left[-\left(\frac{t-\gamma}{\eta}\right)^{\beta}\right],\quad t\ge\gamma")}
+<p class="eq">γ = parametru de poziție, β &gt; 0 = parametru de formă, η &gt; 0 = parametru de scară. Cu γ = 0 și α = η<sup>β</sup>, notând</p>
+{D(r"y=-\ln\left[\ln\frac{1}{1-F}\right]:\qquad y=-\beta\ln t+\ln\alpha\qquad(1)")}
+<p class="eq">– o dreaptă în coordonatele (ln t, y).</p>
+<p>Punctele sunt estimațiile neparametrice ale lui F: {M(r"\hat F(t_i)=\dfrac{i}{n+1}")} dacă se cunosc momentele de defectare,
+respectiv {M(r"\hat F(t_j)=\dfrac{n-n(t_j)}{n}")} la măsurători periodice. Se trasează dreapta care aproximează cel mai bine punctele
 (de ex. metoda celor mai mici pătrate).</p>
 <p><b>Teorema Kolmogorov–Smirnov:</b> dacă ipoteza e adevărată, ecartul maxim e<sub>max</sub> dintre punctele înscrise și dreaptă este o variabilă
 aleatoare cu aceeași distribuție, oricare ar fi legea verificată. Se alege valoarea limită e<sub>0</sub> (din tabel, în funcție de numărul de defectări
@@ -399,16 +429,17 @@ Dezavantaj: metoda nu precizează riscul β de a accepta o ipoteză falsă. Se �
 respinse; dacă se acceptă mai multe, decizia finală se ia din alte considerente decât cele statistice.</p>
 <p><b>b) Parametrii</b> rezultă din (1) ca panta, respectiv ordonata la origine ale dreptei: prin punctul de coordonate (1, 0) se trasează
 o paralelă la dreapta trasată inițial, care intersectează verticala ln t = 0 în punctul {H('β')}; dreapta inițială intersectează verticala
-ln t = 0 în punctul ln {H('α')}<sub>1</sub>; dacă scara ln t a fost multiplicată cu 10<sup>k</sup>: {H('α')} = {H('α')}<sub>1</sub>·10<sup>k{H('β')}</sup>.
+ln t = 0 în punctul {M(r"\ln\hat\alpha_1")}; dacă scara ln t a fost multiplicată cu 10<sup>k</sup>: {M(r"\hat\alpha=\hat\alpha_1\cdot10^{k\hat\beta}")}.
 Pe hârtiile Weibull uzuale η se citește la F = 63,2%, iar β pe scara de pante.</p>
-<p><b>c) Indicatorii</b> (Weibull, γ = 0): &nbsp; R(t) = e<sup>−t<sup>β</sup>/α</sup>; &nbsp; z(t) = {fr('β', 'α')}·t<sup>β−1</sup>; &nbsp;
-m = ∫<sub>0</sub><sup>∞</sup> R(t)dt = {fr('η', 'β')}·Γ({fr('1', 'β')})</p>
+<p><b>c) Indicatorii</b> (Weibull, γ = 0):</p>
+{D(r"R(t)=\exp\left(-\frac{t^{\beta}}{\alpha}\right);\qquad z(t)=\frac{\beta}{\alpha}\,t^{\beta-1};\qquad m=\int_0^{\infty}R(t)\,dt=\frac{\eta}{\beta}\,\Gamma\!\left(\frac{1}{\beta}\right)")}
+{nota('„exp(x)” e același lucru cu e<sup>x</sup>; îl folosești ca să nu ai exponent în exponent (e la puterea −t<sup>β</sup>/α se scrie greu de mână). Integrala se scrie cu 0 jos și ∞ sus.')}
 
 <h2>3. Desfășurarea lucrării</h2>
 <p>Încercare exhaustivă (toate se defectează) pe n = 24 de fotodiode. {H('F')}(t<sub>i</sub>) = i/(n+1) = i/25:</p>
 <table class="mic">
-<tr><th>i</th><th>t<sub>i</sub> (h)</th><th>{H('F')} (%)</th><th>{H('R')} = 1 − {H('F')} (%)</th>
-<th>−ln {H('R')}</th><th>ln t<sub>i</sub></th><th>ln(−ln {H('R')})</th><th>z = Φ<sup>−1</sup>({H('F')})</th></tr>
+<tr><th>{M("i")}</th><th>{M("t_i")} (h)</th><th>{M(r"\hat F")} (%)</th><th>{M(r"\hat R=1-\hat F")} (%)</th>
+<th>{M(r"-\ln\hat R")}</th><th>{M(r"\ln t_i")}</th><th>{M(r"\ln(-\ln\hat R)")}</th><th>{M(r"z=\Phi^{-1}(\hat F)")}</th></tr>
 {rows}
 </table>
 <p>(coloanele 3–4 se folosesc pe hârtiile probabilistice, coloanele 5–8 pentru trasarea pe hârtie milimetrică obișnuită)</p>
@@ -434,9 +465,9 @@ Cu β ≈ 3 &gt; 1 rata defectărilor crește în timp (defectări de uzură); p
 <h3>II. Parametrii legilor (aplicația EMI)</h3>
 <ul>
 <li>exponențială: λ = 0,001821 h<sup>−1</sup> (m = 1/λ ≈ 549 h);</li>
-<li><b>Weibull</b>: <span class="rez">β = 2,974</span>, <span class="rez">α = 1,953·10<sup>8</sup></span> (în F(t) = 1 − e<sup>−t<sup>β</sup>/α</sup>),
-deci η = α<sup>1/β</sup> ≈ <b>613 h</b>;</li>
-<li>normală: μ = 549 h, σ<sup>2</sup> = 41143,13 h<sup>2</sup>, σ = 205,08 h.</li>
+<li><b>Weibull</b>: <span class="rez">β = 2,974</span>, <span class="rez">α = 1,953·10<sup>8</sup></span> (în {M(r"F(t)=1-\exp(-t^{\beta}/\alpha)")}),
+deci {M(r"\eta=\alpha^{1/\beta}\approx")} <b>613 h</b>;</li>
+<li>normală: μ = 549 h, σ<sup>2</sup> = 41143,13 h<sup>2</sup>, σ = 205,08 h (valoarea corectată dată de aplicație; {M(r"\sqrt{41143{,}13}\approx 202{,}8")} h).</li>
 </ul>
 <p>Pe hârtia Weibull se citesc aproximativ aceleași valori: dreapta taie F = 63,2% la t ≈ 610 h (η), iar panta ei este β ≈ 3.</p>
 
@@ -501,18 +532,22 @@ componentelor, arcele sunt legăturile logice; sistemul funcționează dacă exi
 <b>simple</b> (se descompun numai în serie și paralel: serie, paralel, k din N, serie-paralel, paralel-serie) sau <b>complexe / nedecompozabile</b>
 (stea, triunghi, punte, poligon – cer tehnici speciale).</p>
 <ul>
-<li><b>Serie:</b> sistemul funcționează numai dacă funcționează toate componentele: S = 1 ∩ 2 ∩ … ∩ N ⇒ R<sub>s</sub>(t) = ∏ R<sub>i</sub>(t);
-cu λ<sub>i</sub> constante: R<sub>s</sub> = e<sup>−Σλ<sub>i</sub>·t</sup>, λ<sub>s</sub> = Σλ<sub>i</sub>, m<sub>s</sub> = 1/λ<sub>s</sub>.</li>
+<li><b>Serie:</b> sistemul funcționează numai dacă funcționează toate componentele: S = 1 ∩ 2 ∩ … ∩ N ⇒
+{D(r"R_s(t)=\prod_{i=1}^{N}R_i(t)")}
+cu λ<sub>i</sub> constante:
+{D(r"R_s(t)=\exp\Big(-t\sum_{i=1}^{N}\lambda_i\Big),\qquad \lambda_s=\sum_{i=1}^{N}\lambda_i,\qquad m_s=\frac{1}{\lambda_s}")}</li>
 <li><b>Paralel</b> (rezervă caldă): sistemul se defectează doar dacă se defectează toate componentele: S = 1 ∪ 2 ∪ … ∪ N ⇒
-R<sub>s</sub>(t) = 1 − ∏ (1 − R<sub>i</sub>(t)). Rezerva rece (cu comutare) cere în plus modelarea sesizării defectului și a comutării.</li>
-<li><b>k din N:</b> funcționează dacă cel puțin k din N componente funcționează (k = N → serie, k = 1 → paralel); cu componente identice
-R<sub>s</sub> = Σ<sub>j=k</sub><sup>N</sup> C<sub>N</sub><sup>j</sup> R<sup>j</sup>(1 − R)<sup>N−j</sup>.</li>
-<li><b>Serie-paralel</b> (submodule paralel legate în serie): P<sub>S</sub> = ∏<sub>i=1</sub><sup>t</sup> (1 − ∏<sub>j</sub> q<sub>ij</sub>);
-<b>paralel-serie</b> (ramuri serie legate în paralel): P<sub>S</sub> = 1 − ∏<sub>i=1</sub><sup>d</sup> (1 − ∏<sub>j</sub> p<sub>ij</sub>).
+{D(r"R_s(t)=1-\prod_{i=1}^{N}\big(1-R_i(t)\big)")}
+Rezerva rece (cu comutare) cere în plus modelarea sesizării defectului și a comutării.</li>
+<li><b>k din N:</b> funcționează dacă cel puțin k din N componente funcționează (k = N → serie, k = 1 → paralel); cu componente identice:
+{D(r"R_s=\sum_{j=k}^{N}C_N^{\,j}\,R^{j}(1-R)^{N-j}")}</li>
+<li><b>Serie-paralel</b> (submodule paralel legate în serie) și <b>paralel-serie</b> (ramuri serie legate în paralel):
+{D(r"P_S=\prod_{i=1}^{t}\Big(1-\prod_{j}q_{ij}\Big);\qquad P_S=1-\prod_{i=1}^{d}\Big(1-\prod_{j}p_{ij}\Big)")}
 Structurile mixte reductibile se calculează din aproape în aproape.</li>
 <li><b>Nedecompozabil:</b> are arce directe și arce de interconexiune (parcurse în ambele sensuri). Se rezolvă cu formula probabilității
-totale (Bayes) pe un element „cheie”: R<sub>s</sub> = R<sub>X</sub>·P(S | X funcționează) + (1 − R<sub>X</sub>)·P(S | X defect), cu transfigurări
-triunghi–stea, sau cu legăturile minimale: S = L<sub>1</sub> ∪ L<sub>2</sub> ∪ … ∪ L<sub>m</sub>, R(S) = P(L<sub>1</sub> ∪ … ∪ L<sub>m</sub>).</li>
+totale (Bayes) pe un element „cheie” X, cu transfigurări triunghi–stea sau cu legăturile minimale:
+{D(r"R_s=R_X\cdot P(S/X)+(1-R_X)\cdot P(S/\overline{X})")}
+{D(r"S=L_1\cup L_2\cup\dots\cup L_m,\qquad R(S)=P(L_1\cup\dots\cup L_m)")}</li>
 <li><b>Legătura (calea)</b> = mulțime de elemente a căror bună funcționare asigură buna funcționare a sistemului, oricare ar fi starea celorlalte;
 <b>minimală</b> = nu conține o submulțime cu aceeași proprietate. <b>Tăietura</b> = mulțime de elemente a căror defectare duce la defectarea
 sistemului; <b>minimală</b> = nu conține o submulțime cu aceeași proprietate.</li>
@@ -521,67 +556,66 @@ sistemului; <b>minimală</b> = nu conține o submulțime cu aceeași proprietate
 
 <h2>3. Desfășurarea lucrării</h2>
 <h3>1. Sistem serie cu 1000 de componente, λ<sub>i</sub> = 10<sup>−5</sup> h<sup>−1</sup></h3>
-<p class="eq">λ<sub>s</sub> = Σλ<sub>i</sub> = 1000·10<sup>−5</sup> = 10<sup>−2</sup> h<sup>−1</sup>; &nbsp;
-R<sub>s</sub>(50) = e<sup>−λ<sub>s</sub>·t</sup> = e<sup>−10<sup>−2</sup>·50</sup> = e<sup>−0,5</sup> = <span class="rez">{nr(C.L4_EX1_R, 4)}</span></p>
-<p class="eq">m<sub>s</sub> = ∫<sub>0</sub><sup>∞</sup> R<sub>s</sub>(t)dt = {fr('1', 'λ<sub>s</sub>')} = <span class="rez">100 h</span>
-(o singură componentă ar avea m = 10<sup>5</sup> h: seria de 1000 de componente reduce media de 1000 de ori)</p>
+{D(r"\lambda_s=\sum_{i=1}^{1000}\lambda_i=1000\cdot10^{-5}=10^{-2}\,\mathrm{h}^{-1};\qquad R_s(50)=e^{-\lambda_s t}=e^{-0{,}01\cdot50}=e^{-0{,}5}=\boxed{" + tn(C.L4_EX1_R, 4) + "}")}
+{D(r"m_s=\int_0^{\infty}R_s(t)\,dt=\frac{1}{\lambda_s}=\boxed{100\ \mathrm{h}}")}
+<p class="eq">(o singură componentă ar avea m = 10<sup>5</sup> h: seria de 1000 de componente reduce media de 1000 de ori)</p>
 
 <h3>2. Două componente, λ<sub>1</sub> = 3·10<sup>−5</sup> h<sup>−1</sup>, λ<sub>2</sub> = 5·10<sup>−5</sup> h<sup>−1</sup></h3>
-<p class="eq">R<sub>1</sub>(1000) = e<sup>−0,03</sup> = {nr(e2['R1'], 4)}; &nbsp; R<sub>2</sub>(1000) = e<sup>−0,05</sup> = {nr(e2['R2'], 4)}</p>
-<p class="eq">Paralel: R<sub>p</sub>(1000) = 1 − (1 − R<sub>1</sub>)(1 − R<sub>2</sub>) = 1 − {nr(1 - e2['R1'], 4)}·{nr(1 - e2['R2'], 4)} =
-<span class="rez">{nr(e2['Rp'], 4)}</span></p>
-<p class="eq">R<sub>p</sub>(t) = e<sup>−λ<sub>1</sub>t</sup> + e<sup>−λ<sub>2</sub>t</sup> − e<sup>−(λ<sub>1</sub>+λ<sub>2</sub>)t</sup> ⇒
-m<sub>p</sub> = {fr('1', 'λ<sub>1</sub>')} + {fr('1', 'λ<sub>2</sub>')} − {fr('1', 'λ<sub>1</sub> + λ<sub>2</sub>')} = 33333 + 20000 − 12500 =
-<span class="rez">40833 h</span></p>
-<p class="eq">Serie: R<sub>s</sub>(t) = e<sup>−(λ<sub>1</sub>+λ<sub>2</sub>)t</sup>, m<sub>s</sub> = {fr('1', 'λ<sub>1</sub> + λ<sub>2</sub>')} = {fr('1', '8·10<sup>−5</sup>')} =
-<span class="rez">12500 h</span> (R<sub>s</sub>(1000) = e<sup>−0,08</sup> = {nr(e2['Rs'], 4)})</p>
-<p>{fr('m<sub>p</sub>', 'm<sub>s</sub>')} = {fr('40833', '12500')} ≈ 3,27 ⇒ structura paralel (redundantă) are media timpului de funcționare de peste 3 ori mai mare
-decât aceleași componente legate în serie.</p>
+{D(r"R_1(1000)=e^{-0{,}03}=" + tn(e2['R1'], 4) + r";\qquad R_2(1000)=e^{-0{,}05}=" + tn(e2['R2'], 4))}
+{D(r"\text{Paralel: } R_p(1000)=1-(1-R_1)(1-R_2)=1-" + tn(1 - e2['R1'], 4) + r"\cdot" + tn(1 - e2['R2'], 4) + r"=\boxed{" + tn(e2['Rp'], 4) + "}")}
+{D(r"R_p(t)=e^{-\lambda_1 t}+e^{-\lambda_2 t}-e^{-(\lambda_1+\lambda_2)t}")}
+{D(r"\Rightarrow\; m_p=\frac{1}{\lambda_1}+\frac{1}{\lambda_2}-\frac{1}{\lambda_1+\lambda_2}=33333+20000-12500=\boxed{40833\ \mathrm{h}}")}
+{D(r"\text{Serie: } R_s(t)=e^{-(\lambda_1+\lambda_2)t},\quad m_s=\frac{1}{\lambda_1+\lambda_2}=\frac{1}{8\cdot10^{-5}}=\boxed{12500\ \mathrm{h}}")}
+{D(r"R_s(1000)=e^{-0{,}08}=" + tn(e2['Rs'], 4))}
+{D(r"\frac{m_p}{m_s}=\frac{40833}{12500}\approx3{,}27")}
+<p class="eq">⇒ structura paralel (redundantă) are media timpului de funcționare de peste 3 ori mai mare decât aceleași componente legate în serie.</p>
 
 <h3>3. Sistem mixt, R<sub>A</sub> = … = R<sub>H</sub> = R = 0,98</h3>
 <p>Din figură: A în serie cu [(B–C) ∥ (D–E)], totul în paralel cu ramura F–G–H.</p>
-<p class="eq">R<sub>BC</sub> = R<sub>B</sub>R<sub>C</sub> = 0,98<sup>2</sup> = 0,9604 = R<sub>DE</sub></p>
-<p class="eq">R<sub>BC∥DE</sub> = 1 − (1 − 0,9604)<sup>2</sup> = 1 − 0,0396<sup>2</sup> = {nr(e3['Rpar'], 6)}</p>
-<p class="eq">R<sub>sus</sub> = R<sub>A</sub>·R<sub>BC∥DE</sub> = 0,98·{nr(e3['Rpar'], 6)} = {nr(e3['Rsus'], 6)}; &nbsp;
-R<sub>jos</sub> = R<sub>F</sub>R<sub>G</sub>R<sub>H</sub> = 0,98<sup>3</sup> = {nr(e3['Rjos'], 6)}</p>
-<p class="eq">R<sub>sis</sub> = 1 − (1 − R<sub>sus</sub>)(1 − R<sub>jos</sub>) = 1 − {nr(1 - e3['Rsus'], 6)}·{nr(1 - e3['Rjos'], 6)} =
-<span class="rez">{nr(e3['R'], 4)}</span></p>
-<p class="eq">Expresia: R<sub>sis</sub> = 1 − {{1 − R<sub>A</sub>[1 − (1 − R<sub>B</sub>R<sub>C</sub>)(1 − R<sub>D</sub>R<sub>E</sub>)]}}·(1 − R<sub>F</sub>R<sub>G</sub>R<sub>H</sub>)</p>
+{D(r"R_{BC}=R_BR_C=0{,}98^2=0{,}9604=R_{DE}")}
+{D(r"R_{BC\parallel DE}=1-(1-0{,}9604)^2=1-0{,}0396^2=" + tn(e3['Rpar'], 6))}
+{D(r"R_{sus}=R_A\cdot R_{BC\parallel DE}=0{,}98\cdot" + tn(e3['Rpar'], 6) + "=" + tn(e3['Rsus'], 6))}
+{D(r"R_{jos}=R_FR_GR_H=0{,}98^3=" + tn(e3['Rjos'], 6))}
+{D(r"R_{sis}=1-(1-R_{sus})(1-R_{jos})=1-" + tn(1 - e3['Rsus'], 6) + r"\cdot" + tn(1 - e3['Rjos'], 6) + r"=\boxed{" + tn(e3['R'], 4) + "}")}
+{D(r"\text{Expresia: } R_{sis}=1-\Big\{1-R_A\big[1-(1-R_BR_C)(1-R_DR_E)\big]\Big\}\cdot(1-R_FR_GR_H)")}
 
 <h3>4. Modelul nedecompozabil (puntea): A, B sus; C, D jos; E între nodurile din mijloc</h3>
-<p><b>a)</b> Formula probabilității totale cu E element cheie: R<sub>s</sub> = R<sub>E</sub>·P(S/E) + (1 − R<sub>E</sub>)·P(S/{neg('E')})</p>
+<p><b>a)</b> Formula probabilității totale cu E element cheie:</p>
+{D(r"R_s=R_E\cdot P(S/E)+(1-R_E)\cdot P(S/\overline{E})")}
 <ul>
 <li>E funcționează ⇒ nodurile din mijloc se unesc: (A ∥ C) în serie cu (B ∥ D):
-P(S/E) = (R<sub>A</sub> + R<sub>C</sub> − R<sub>A</sub>R<sub>C</sub>)(R<sub>B</sub> + R<sub>D</sub> − R<sub>B</sub>R<sub>D</sub>)</li>
+{D(r"P(S/E)=(R_A+R_C-R_AR_C)(R_B+R_D-R_BR_D)")}</li>
 <li>E defect ⇒ rămân două ramuri serie în paralel: (A–B) ∥ (C–D):
-P(S/{neg('E')}) = R<sub>A</sub>R<sub>B</sub> + R<sub>C</sub>R<sub>D</sub> − R<sub>A</sub>R<sub>B</sub>R<sub>C</sub>R<sub>D</sub></li>
+{D(r"P(S/\overline{E})=R_AR_B+R_CR_D-R_AR_BR_CR_D")}</li>
 </ul>
-<p class="eq"><span class="rez">R<sub>s</sub> = R<sub>E</sub>(R<sub>A</sub> + R<sub>C</sub> − R<sub>A</sub>R<sub>C</sub>)(R<sub>B</sub> + R<sub>D</sub> − R<sub>B</sub>R<sub>D</sub>) +
-(1 − R<sub>E</sub>)(R<sub>A</sub>R<sub>B</sub> + R<sub>C</sub>R<sub>D</sub> − R<sub>A</sub>R<sub>B</sub>R<sub>C</sub>R<sub>D</sub>)</span></p>
-<p><b>b)</b> Legături minimale: <b>AB, CD, AED, CEB</b>. &nbsp; Tăieturi minimale: <b>{neg('A')}{neg('C')}, {neg('B')}{neg('D')}, {neg('A')}{neg('E')}{neg('D')}, {neg('C')}{neg('E')}{neg('B')}</b>.</p>
+{D(r"\boxed{\begin{aligned}R_s=\;&R_E(R_A+R_C-R_AR_C)(R_B+R_D-R_BR_D)\;+\\ +\;&(1-R_E)(R_AR_B+R_CR_D-R_AR_BR_CR_D)\end{aligned}}")}
+<p><b>b)</b> Legături minimale: <b>AB, CD, AED, CEB</b>. &nbsp; Tăieturi minimale: {neg('A', 'C')}, &nbsp;{neg('B', 'D')}, &nbsp;{neg('A', 'E', 'D')}, &nbsp;{neg('C', 'E', 'B')}.</p>
+{nota('la tăieturi fiecare literă are bara ei (Ā C̄ = „A defect și C defect”). O singură bară lungă peste „AC” ar însemna altceva („nu A și C”).')}
 
 <h3>5. Rețele cu 5 noduri, nod de intrare 1, nod de ieșire 5, R<sub>i</sub> = p = 0,7 (q = 0,3)</h3>
 <p><b>(a) Rețea inel</b> (A: 1–2, B: 2–3, C: 3–4, D: 4–5, E: 5–1).</p>
 <p>a) Legături minimale: <b>E</b> (1–5 direct) și <b>ABCD</b> (1–2–3–4–5).</p>
-<p>b) R<sub>a</sub> = 1 − (1 − R<sub>E</sub>)(1 − R<sub>A</sub>R<sub>B</sub>R<sub>C</sub>R<sub>D</sub>) = 1 − 0,3·(1 − 0,7<sup>4</sup>) = 1 − 0,3·0,7599 =
-<span class="rez">{nr(e5['Ra'], 4)}</span></p>
+<p>b)</p>
+{D(r"R_a=1-(1-R_E)(1-R_AR_BR_CR_D)=1-0{,}3\cdot(1-0{,}7^4)=1-0{,}3\cdot0{,}7599=\boxed{" + tn(e5['Ra'], 4) + "}")}
 <p><b>(b) Rețea mesh</b> (în plus diagonalele F: 1–3, G: 2–4, H: 2–5, I: 1–4, J: 3–5; toate cele 10 elemente cu R = 0,7).</p>
 <p>a) Legături minimale (16): <b>E</b>; <b>AH, FJ, ID</b>; <b>ABJ, AGD, FBH, FCD, IGH, ICJ</b>;
 <b>ABCD, AGCJ, FBGD, FCGH, IGBJ, ICBH</b>.</p>
-<p>b) Probabilitatea totală pe E: R<sub>b</sub> = R<sub>E</sub> + (1 − R<sub>E</sub>)·R', unde R' = probabilitatea ca 1 și 5 să fie legate prin nodurile 2, 3, 4.
+<p>b) Probabilitatea totală pe E: {M(r"R_b=R_E+(1-R_E)\cdot R'")}, unde R' = probabilitatea ca 1 și 5 să fie legate prin nodurile 2, 3, 4.
 Nodul 1 se leagă de 2, 3, 4 prin A, F, I; nodul 5 prin H, J, D; între 2, 3, 4 este triunghiul B, C, G. Aplic din nou probabilitatea totală, după starea triunghiului:</p>
 <ul>
-<li>cel puțin 2 laturi din 3 bune (p<sup>3</sup> + 3p<sup>2</sup>q = {nr(e5['P3'], 3)}): 2, 3, 4 formează un singur nod ⇒ (1 − q<sup>3</sup>)<sup>2</sup> = 0,973<sup>2</sup> = {nr(e5['c3'], 4)};</li>
-<li>o singură latură bună (3pq<sup>2</sup> = {nr(e5['P1'], 3)}): o pereche de noduri unite + un nod singur ⇒
-1 − [1 − (1 − q<sup>2</sup>)<sup>2</sup>](1 − p<sup>2</sup>) = 1 − 0,1719·0,51 = {nr(e5['c1'], 4)};</li>
-<li>nicio latură bună (q<sup>3</sup> = {nr(e5['P0'], 3)}): trei drumuri 1–x–5 ⇒ 1 − (1 − p<sup>2</sup>)<sup>3</sup> = 1 − 0,51<sup>3</sup> = {nr(e5['c0'], 4)}.</li>
+<li>cel puțin 2 laturi din 3 bune ({M(r"p^3+3p^2q=" + tn(e5['P3'], 3))}): 2, 3, 4 formează un singur nod ⇒ {D(r"(1-q^3)^2=0{,}973^2=" + tn(e5['c3'], 4))}</li>
+<li>o singură latură bună ({M(r"3pq^2=" + tn(e5['P1'], 3))}): o pereche de noduri unite + un nod singur ⇒
+{D(r"1-\big[1-(1-q^2)^2\big](1-p^2)=1-0{,}1719\cdot0{,}51=" + tn(e5['c1'], 4))}</li>
+<li>nicio latură bună ({M(r"q^3=" + tn(e5['P0'], 3))}): trei drumuri 1–x–5 ⇒ {D(r"1-(1-p^2)^3=1-0{,}51^3=" + tn(e5['c0'], 4))}</li>
 </ul>
-<p class="eq">R' = {nr(e5['P3'], 3)}·{nr(e5['c3'], 4)} + {nr(e5['P1'], 3)}·{nr(e5['c1'], 4)} + {nr(e5['P0'], 3)}·{nr(e5['c0'], 4)} = {nr(e5['Rp'], 4)}</p>
-<p class="eq">R<sub>b</sub> = 0,7 + 0,3·{nr(e5['Rp'], 4)} = <span class="rez">{nr(e5['Rb'], 4)}</span></p>
-<p><b>Comparația funcțiilor de repartiție:</b> F<sub>a</sub> = 1 − R<sub>a</sub> = {nr(Fa, 4)}; F<sub>b</sub> = 1 − R<sub>b</sub> = {nr(Fb, 4)}.
-F<sub>a</sub>/F<sub>b</sub> ≈ {nr(Fa / Fb, 1)} ⇒ rețeaua mesh (total interconectată) are probabilitatea de defectare de peste 12 ori mai mică decât rețeaua inel,
+{D(r"R'=" + tn(e5['P3'], 3) + r"\cdot" + tn(e5['c3'], 4) + "+" + tn(e5['P1'], 3) + r"\cdot" + tn(e5['c1'], 4) + "+" + tn(e5['P0'], 3) + r"\cdot" + tn(e5['c0'], 4) + "=" + tn(e5['Rp'], 4))}
+{D(r"R_b=0{,}7+0{,}3\cdot" + tn(e5['Rp'], 4) + r"=\boxed{" + tn(e5['Rb'], 4) + "}")}
+<p><b>Comparația funcțiilor de repartiție:</b> {M(r"F_a=1-R_a=" + tn(Fa, 4))}; {M(r"F_b=1-R_b=" + tn(Fb, 4))};
+{M(r"F_a/F_b\approx" + tn(Fa / Fb, 1))} ⇒ rețeaua mesh (total interconectată) are probabilitatea de defectare de peste 12 ori mai mică decât rețeaua inel,
 pentru că între intrare și ieșire are 16 legături minimale în loc de 2 (cu prețul a 10 elemente în loc de 5).</p>
-{nota('Am considerat și diagonalele F…J cu R = 0,7 (enunțul dă 0,7 pentru A…E, iar la mesh nu dă altă valoare). Rezultatul 0,9814 l-am verificat și prin enumerarea tuturor celor 2<sup>10</sup> stări.')}
+{nota('''Am considerat și diagonalele F…J cu R = 0,7 (enunțul dă 0,7 pentru A…E, iar la mesh nu dă altă valoare). Rezultatul 0,9814 l-am verificat și prin
+enumerarea tuturor celor 2<sup>10</sup> stări. Colegii (Bolbeș, Cioroiu) au 0,9994: au pus cele 16 legături „în paralel” ca și cum ar fi independente,
+dar legăturile au elemente comune, deci 0,9994 e prea mare. Dacă profesorul întreabă, asta e explicația.''')}
 """
     return pagina("CAF – Lucrarea 4: Modele structurale de fiabilitate", corp)
 
@@ -602,14 +636,15 @@ Valorile λ<sub>p</sub> sunt cele luate de pe sqconline.com pe 3 decembrie (spec
 
 <h2>2. Noțiuni teoretice</h2>
 <p>Rata defectărilor depinde de solicitările <b>electrice</b>, <b>mecanice</b> și <b>termice</b> și se modelează cu legea lui <b>Arrhenius</b>:</p>
-<p class="eq">λ = λ<sub>r</sub> + (Σ A<sub>i</sub>)·exp(−B/T), &nbsp; cu Σ A<sub>i</sub> = λ<sub>0</sub> + λ<sub>1</sub>K + λ<sub>2</sub>K<sup>n</sup> ⇒
-λ = λ<sub>r</sub> + (λ<sub>0</sub> + λ<sub>1</sub>K + λ<sub>2</sub>K<sup>n</sup>)·exp(−B/T), &nbsp; B = Q<sub>a</sub>/k</p>
+{D(r"\lambda=\lambda_r+\Big(\sum A_i\Big)\cdot\exp\left(-\frac{B}{T}\right),\qquad \sum A_i=\lambda_0+\lambda_1K+\lambda_2K^n")}
+{D(r"\Rightarrow\;\lambda=\lambda_r+(\lambda_0+\lambda_1K+\lambda_2K^n)\cdot\exp\left(-\frac{B}{T}\right),\qquad B=\frac{Q_a}{k}")}
 <p>λ<sub>r</sub> = rata nesensibilă la temperatură și solicitări; λ<sub>0</sub> = sensibilă la temperatură, dar nu și la alte solicitări; λ<sub>1</sub>, λ<sub>2</sub> =
 contribuția solicitărilor electrice; K = solicitarea electrică de lucru / solicitarea maximă prescrisă (factor de încărcare); n ≥ 1;
 Q<sub>a</sub> = energia de activare a mecanismului de defectare; k = 1,38·10<sup>−23</sup> J/K (constanta Boltzmann).</p>
 <p><b>Rezistoare:</b> se folosește o aproximare log-liniară a legii Arrhenius: rata se <b>dublează</b> la fiecare creștere a temperaturii ambiante cu
 Δθ<sub>R</sub> (pentru peliculă de carbon Δθ<sub>R</sub> = 27,5 °C, λ<sub>r</sub> = 0,2·10<sup>−9</sup> h<sup>−1</sup>, λ<sub>2</sub> = 4,8·10<sup>−9</sup> h<sup>−1</sup>, n = 2):</p>
-<p class="eq">λ<sub>R</sub> = (0,2 + 4,8·K<sup>2</sup>·2<sup>(θ−30)/27,5</sup>)·10<sup>−9</sup> h<sup>−1</sup>, &nbsp; K = P<sub>d</sub>/P<sub>max</sub></p>
+{D(r"\lambda_R=\left(0{,}2+4{,}8\cdot K^2\cdot 2^{(\theta-30)/27{,}5}\right)\cdot10^{-9}\ \mathrm{h}^{-1},\qquad K=\frac{P_d}{P_{max}}")}
+{nota('exponentul lui 2 este toată fracția (θ − 30)/27,5: o scrii mică, sus, după 2.')}
 <p>Familia de curbe λ<sub>R</sub>(θ) pentru diferite P<sub>d</sub>/P<sub>max</sub> este limitată de condițiile maxime de funcționare: la P<sub>d</sub> = P<sub>max</sub>
 temperatura de lucru trebuie redusă la 70 °C, iar la solicitare nulă se poate merge până la 165 °C.</p>
 <p><b>MIL-HDBK-217</b> (predicția fiabilității componentelor electronice) dă modele obținute din colectarea pe scară largă a datelor de defectare:</p>
@@ -618,21 +653,22 @@ temperatura de lucru trebuie redusă la 70 °C, iar la solicitare nulă se poate
 <li>condensatoare: λ<sub>p</sub> = λ<sub>b</sub>·π<sub>T</sub>·π<sub>C</sub>·π<sub>V</sub>·π<sub>SR</sub>·π<sub>Q</sub>·π<sub>E</sub> [defectări/10<sup>6</sup> h];</li>
 <li>tranzistoare bipolare (f &lt; 200 MHz): λ<sub>p</sub> = λ<sub>b</sub>·π<sub>T</sub>·π<sub>A</sub>·π<sub>R</sub>·π<sub>S</sub>·π<sub>Q</sub>·π<sub>E</sub> [defectări/10<sup>6</sup> h];</li>
 </ul>
-<p>λ<sub>b</sub> = rata de bază; π<sub>T</sub> = factorul de temperatură, π<sub>T</sub> = exp[−{fr('E<sub>a</sub>', '8,617·10<sup>−5</sup>')}({fr('1', 'T + 273')} − {fr('1', '298')})];
-π<sub>P</sub> = factorul de putere; π<sub>S</sub> = factorul de stres (solicitare electrică); π<sub>V</sub> = factorul de solicitare în tensiune; π<sub>C</sub> = factorul de capacitate;
+<p>λ<sub>b</sub> = rata de bază; π<sub>T</sub> = factorul de temperatură:</p>
+{D(r"\pi_T=\exp\left[-\frac{E_a}{8{,}617\cdot10^{-5}}\left(\frac{1}{T+273}-\frac{1}{298}\right)\right]")}
+<p>π<sub>P</sub> = factorul de putere; π<sub>S</sub> = factorul de stres (solicitare electrică); π<sub>V</sub> = factorul de solicitare în tensiune; π<sub>C</sub> = factorul de capacitate;
 π<sub>SR</sub> = rezistența serie (= 1); π<sub>A</sub> = aplicația tranzistorului; π<sub>R</sub> = puterea nominală; π<sub>Q</sub> = factorul de calitate (gradul de control al
 fabricației); π<sub>E</sub> = factorul de mediu (vibrații, umiditate etc., altele decât temperatura). Și la condensatoare rata se dublează la fiecare creștere
 cu Δθ<sub>C</sub> a temperaturii.</p>
 <p>Coeficientul de corecție K<sub>m</sub> după condițiile de utilizare: laborator 1; instalații la sol 16; nave (compartimente protejate) 28; cale ferată 50;
 aparatură alpină 90; avioane 120; rachete 500.</p>
-<p class="eq">R(t) = e<sup>−λ<sub>p</sub>·t</sup>; &nbsp;&nbsp; MTBF = {fr('1', 'λ<sub>p</sub>')}</p>
+{D(r"R(t)=e^{-\lambda_p t};\qquad \mathrm{MTBF}=\frac{1}{\lambda_p}")}
 
 <h2>3. Desfășurarea lucrării</h2>
 <p>Sistemul: 4 rezistoare cu peliculă de carbon (R<sub>1</sub>…R<sub>4</sub>), 3 condensatoare ceramice (C<sub>1</sub>…C<sub>3</sub>), un tranzistor cu siliciu (T);
 3 medii: laborator 20 °C, aerian 40 °C, naval 60 °C; K = 0,5; legături unidirecționale.</p>
 <h3>1. Modelul structural și graful</h3>
-<p>Sistemul se defectează la defectarea oricărei componente ⇒ <b>model serie</b>: R<sub>s</sub>(t) = ∏ R<sub>i</sub>(t) = e<sup>−λ<sub>s</sub>t</sup>, cu
-λ<sub>s</sub> = Σλ<sub>i</sub> = 4λ<sub>R</sub> + 3λ<sub>C</sub> + λ<sub>T</sub>.</p>
+<p>Sistemul se defectează la defectarea oricărei componente ⇒ <b>model serie</b>:</p>
+{D(r"R_s(t)=\prod_{i=1}^{8}R_i(t)=e^{-\lambda_s t},\qquad \lambda_s=\sum_{i=1}^{8}\lambda_i=4\lambda_R+3\lambda_C+\lambda_T")}
 <p class="eq">Graful: &nbsp; I → [R<sub>1</sub>] → [R<sub>2</sub>] → [R<sub>3</sub>] → [R<sub>4</sub>] → [C<sub>1</sub>] → [C<sub>2</sub>] → [C<sub>3</sub>] → [T] → E</p>
 <h3>2. Rata de defectare previzională λ<sub>p</sub> (sqconline.com, MIL-HDBK-217)</h3>
 <p>Rezistor: fixed, film, calitate R, P<sub>d</sub> = 0,5 W, P<sub>nominal</sub> = 1 W. Condensator: fixed, ceramic, 1 µF, calitate R, tensiune nominală 1 V,
@@ -645,8 +681,9 @@ aplicată 5 V, rezistență serie 100 Ω. Medii: GB (Ground, Benign) / AIF (Airb
 <tr><td>Naval</td><td>60</td><td>{nr(lam['R']['Naval'], 6)}</td><td>{nr(lam['C']['Naval'], 6)}</td></tr>
 </table>
 <p>Mediul are efectul cel mai mare: la condensator λ<sub>p</sub> crește de ≈ 36 de ori din laborator în mediul aerian.</p>
-<h3>3. Funcția de fiabilitate R(t) = e<sup>−λ<sub>p</sub>t</sup>, 0…1000 h (λ<sub>p</sub> în 10<sup>−6</sup> h<sup>−1</sup>)</h3>
-<p>Exemplu: condensator, aerian, t = 1000 h: R = e<sup>−1,654289·10<sup>−6</sup>·1000</sup> = e<sup>−0,001654</sup> = 0,998347.</p>
+<h3>3. Funcția de fiabilitate {M(r"R(t)=e^{-\lambda_p t}")}, 0…1000 h (λ<sub>p</sub> în 10<sup>−6</sup> h<sup>−1</sup>)</h3>
+<p>Exemplu: condensator, aerian, t = 1000 h:</p>
+{D(r"R=\exp\left(-1{,}654289\cdot10^{-6}\cdot1000\right)=e^{-0{,}001654}=0{,}998347")}
 <table class="mic">
 <tr><th rowspan="2">t (h)</th><th colspan="3">Rezistor</th><th colspan="3">Condensator</th></tr>
 <tr><th>Laborator</th><th>Aerian</th><th>Naval</th><th>Laborator</th><th>Aerian</th><th>Naval</th></tr>
@@ -704,10 +741,8 @@ def construieste(nume_html, html, pdf):
     cale_html = os.path.join(AICI, nume_html)
     with open(cale_html, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                    "--allow-file-access-from-files", f"--print-to-pdf={pdf}", "file://" + cale_html],
-                   check=True, capture_output=True)
-    print("scris", pdf)
+    # KaTeX + PDF: node instrumente/katex_pdf.js (cere NODE_PATH către un node_modules cu katex)
+    subprocess.run(["node", os.path.join(REPO, "instrumente", "katex_pdf.js"), cale_html, pdf], check=True)
 
 
 if __name__ == "__main__":

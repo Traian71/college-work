@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <title>CAF Tema 2</title>
 <style>
-  @page { size: A4; margin: 16mm 18mm; }
-  body { font-family: "Times New Roman", serif; font-size: 12.5pt; line-height: 1.45; color: #000; }
+  @page { size: A4; margin: 14mm 16mm; }
+  body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.4; color: #000; }
   h1 { font-size: 16pt; text-align: center; margin: 0 0 2px; }
-  .sub { text-align: center; margin-bottom: 12px; }
-  h2 { font-size: 13.5pt; margin: 14px 0 6px; }
-  p { margin: 4px 0; }
-  ul { margin: 2px 0 6px; padding-left: 26px; }
-  .eq { margin: 5px 0 5px 28px; }
-  .rez { border: 1px solid #000; padding: 1px 5px; }
-  .ov { border-top: 1px solid #000; padding-top: 1px; display: inline-block; line-height: 1.1; }
-  .sec { break-inside: avoid; }
-  svg { display: block; margin: 6px 0 6px 28px; }
+  .sub { text-align: center; margin-bottom: 8px; }
+  h2 { font-size: 13.5pt; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 3px 0; }
+  ul { margin: 2px 0; }
+  .katex { font-size: 1.02em; }
+  .katex-display { margin: 4px 0 4px 24px; text-align: left; }
+  .katex-display > .katex { text-align: left; }
+  .ind { background: #e6e6e6; border-left: 3px solid #888; font-size: 10.5pt; line-height: 1.3;
+         padding: 3px 8px; margin: 4px 0 6px 24px; }
+  .ind::before { content: "Indicație (nu se copiază): "; font-weight: bold; }
+  .ind .katex { font-size: 1.05em; }
   svg text { font-family: "Times New Roman", serif; font-size: 15px; }
 </style>
 </head>
@@ -27,29 +29,24 @@
 <p>Din diagramă, sistemul este format din 3 blocuri legate în <b>serie</b>:</p>
 <ul>
   <li>blocul 1: A, B, C, D, E în paralel;</li>
-  <li>blocul din mijloc: 3 ramuri în paralel:
-    F–G (serie); &nbsp;[(H–I) ∥ (J–K)] în serie cu L; &nbsp;[M ∥ (N–O)] în serie cu (P ∥ R);</li>
+  <li>blocul din mijloc (8): 3 ramuri în paralel: F–G (serie); &nbsp;[(H–I) ∥ (J–K)] în serie cu L; &nbsp;[M ∥ (N–O)] în serie cu (P ∥ R);</li>
   <li>blocul 9: S ∥ (T–V) ∥ U.</li>
 </ul>
-<p>Relații folosite: serie R<sub>A∩B</sub> = R<sub>A</sub>·R<sub>B</sub>; paralel R<sub>A∪B</sub> = R<sub>A</sub> + R<sub>B</sub> − R<sub>A</sub>R<sub>B</sub>,
-  respectiv 1 − R = (1 − R<sub>A</sub>)(1 − R<sub>B</sub>)…</p>
-
-<p class="eq">R<sub>1</sub> = 1 − (1 − R<sub>A</sub>)(1 − R<sub>B</sub>)(1 − R<sub>C</sub>)(1 − R<sub>D</sub>)(1 − R<sub>E</sub>)</p>
-<p class="eq">R<sub>2</sub> = R<sub>F</sub>R<sub>G</sub></p>
-<p class="eq">R<sub>3</sub> = R<sub>H</sub>R<sub>I</sub> + R<sub>J</sub>R<sub>K</sub> − R<sub>H</sub>R<sub>I</sub>R<sub>J</sub>R<sub>K</sub>
-  &nbsp;&nbsp;(H–I ∥ J–K)</p>
-<p class="eq">R<sub>4</sub> = R<sub>3</sub>·R<sub>L</sub></p>
-<p class="eq">R<sub>5</sub> = R<sub>M</sub> + R<sub>N</sub>R<sub>O</sub> − R<sub>M</sub>R<sub>N</sub>R<sub>O</sub>
-  &nbsp;&nbsp;(M ∥ N–O)</p>
-<p class="eq">R<sub>6</sub> = R<sub>P</sub> + R<sub>R</sub> − R<sub>P</sub>R<sub>R</sub>
-  &nbsp;&nbsp;(P ∥ R)</p>
-<p class="eq">R<sub>7</sub> = R<sub>5</sub>·R<sub>6</sub></p>
-<p class="eq">R<sub>8</sub> = 1 − (1 − R<sub>2</sub>)(1 − R<sub>4</sub>)(1 − R<sub>7</sub>)
-  &nbsp;&nbsp;(cele 3 ramuri din mijloc în paralel)</p>
-<p class="eq">R<sub>9</sub> = 1 − (1 − R<sub>S</sub>)(1 − R<sub>T</sub>R<sub>V</sub>)(1 − R<sub>U</sub>)</p>
+<div class="ind">desenează întâi diagrama din enunț și încercuiește pe ea blocurile 1, 2, …, 9 (ca în calculele de mai jos).
+Literele cu bară, $\overline{A}$, înseamnă „A defect”; $\cap$ = și (serie), $\cup$ = sau (paralel).</div>
+<p>Relații folosite: &nbsp;serie $R_{A\cap B}=R_A\cdot R_B$; &nbsp;paralel $R_{A\cup B}=R_A+R_B-R_AR_B=1-(1-R_A)(1-R_B)$</p>
+$$R_1=1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)$$
+$$R_2=R_FR_G$$
+$$R_3=R_HR_I+R_JR_K-R_HR_IR_JR_K \qquad (\mathrm{H\!-\!I}\parallel \mathrm{J\!-\!K})$$
+$$R_4=R_3\cdot R_L$$
+$$R_5=R_M+R_NR_O-R_MR_NR_O \qquad (\mathrm{M}\parallel \mathrm{N\!-\!O})$$
+$$R_6=R_P+R_R-R_PR_R \qquad (\mathrm{P}\parallel \mathrm{R})$$
+$$R_7=R_5\cdot R_6$$
+$$R_8=1-(1-R_2)(1-R_4)(1-R_7) \qquad \text{(cele 3 ramuri din mijloc în paralel)}$$
+$$R_9=1-(1-R_S)(1-R_TR_V)(1-R_U)$$
 
 <p>Schema echivalentă:</p>
-<svg width="520" height="150" viewBox="0 0 520 150">
+<svg width="520" height="150" viewBox="0 0 520 150" style="margin-left:24px">
   <g stroke="#000" stroke-width="1.4" fill="none">
     <circle cx="14" cy="75" r="4"/>
     <line x1="18" y1="75" x2="60" y2="75"/>
@@ -72,28 +69,23 @@
     <text x="318" y="20" font-size="14">(8)</text>
   </g>
 </svg>
-
-<p class="eq"><span class="rez">R<sub>SIST</sub> = R<sub>1</sub> · R<sub>8</sub> · R<sub>9</sub></span></p>
+$$\boxed{R_{\mathrm{SIST}}=R_1\cdot R_8\cdot R_9}$$
 <p>Înlocuind:</p>
-<p class="eq">R<sub>SIST</sub> = [1 − (1 − R<sub>A</sub>)(1 − R<sub>B</sub>)(1 − R<sub>C</sub>)(1 − R<sub>D</sub>)(1 − R<sub>E</sub>)] ·</p>
-<p class="eq">· {1 − (1 − R<sub>F</sub>R<sub>G</sub>)[1 − (R<sub>H</sub>R<sub>I</sub> + R<sub>J</sub>R<sub>K</sub> − R<sub>H</sub>R<sub>I</sub>R<sub>J</sub>R<sub>K</sub>)R<sub>L</sub>]
-  [1 − (R<sub>M</sub> + R<sub>N</sub>R<sub>O</sub> − R<sub>M</sub>R<sub>N</sub>R<sub>O</sub>)(R<sub>P</sub> + R<sub>R</sub> − R<sub>P</sub>R<sub>R</sub>)]} ·</p>
-<p class="eq">· [1 − (1 − R<sub>S</sub>)(1 − R<sub>T</sub>R<sub>V</sub>)(1 − R<sub>U</sub>)]</p>
+$$R_{\mathrm{SIST}}=\big[1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)\big]\;\cdot$$
+$$\cdot\;\Big\{1-(1-R_FR_G)\big[1-(R_HR_I+R_JR_K-R_HR_IR_JR_K)R_L\big]\;\cdot$$
+$$\cdot\;\big[1-(R_M+R_NR_O-R_MR_NR_O)(R_P+R_R-R_PR_R)\big]\Big\}\;\cdot$$
+$$\cdot\;\big[1-(1-R_S)(1-R_TR_V)(1-R_U)\big]$$
+<div class="ind">în enunț scrie $R_A\dots R_U$, dar în desen nu există Q și există V; am folosit literele din desen.</div>
 
-<div class="sec">
 <h2>2.</h2>
-<p>Sistemul paralel funcționează dacă funcționează cel puțin un element:
-  S = E<sub>1</sub> ∪ E<sub>2</sub> ∪ … ∪ E<sub>n</sub></p>
+<p>Sistemul paralel funcționează dacă funcționează cel puțin un element: &nbsp;$S=E_1\cup E_2\cup\dots\cup E_n$</p>
 <p>Cu relațiile lui de Morgan (sistemul se defectează numai dacă se defectează toate elementele):</p>
-<p class="eq"><span class="ov">S</span> = <span class="ov">E<sub>1</sub> ∪ E<sub>2</sub> ∪ … ∪ E<sub>n</sub></span>
-  = <span class="ov">E</span><sub>1</sub> ∩ <span class="ov">E</span><sub>2</sub> ∩ … ∩ <span class="ov">E</span><sub>n</sub></p>
+$$\overline{S}=\overline{E_1\cup E_2\cup\dots\cup E_n}=\overline{E_1}\cap\overline{E_2}\cap\dots\cap\overline{E_n}$$
 <p>Pentru defectări independente:</p>
-<p class="eq">F<sub>P(n)</sub> = P(<span class="ov">S</span>) = P(<span class="ov">E</span><sub>1</sub>)·P(<span class="ov">E</span><sub>2</sub>)·…·P(<span class="ov">E</span><sub>n</sub>)
-  = F<sub>1</sub>F<sub>2</sub>…F<sub>n</sub> = ∏<sub>i=1</sub><sup>n</sup> F<sub>i</sub> = ∏<sub>i=1</sub><sup>n</sup> (1 − R<sub>i</sub>)</p>
-<p class="eq"><span class="rez">R<sub>SIST</sub> = R<sub>P(n)</sub> = 1 − F<sub>P(n)</sub> = 1 − ∏<sub>i=1</sub><sup>n</sup> (1 − R<sub>i</sub>)
-  = 1 − (1 − R<sub>1</sub>)(1 − R<sub>2</sub>)…(1 − R<sub>n</sub>)</span></p>
-<p class="eq">ex.: n = 2 ⇒ R<sub>SIST</sub> = R<sub>1</sub> + R<sub>2</sub> − R<sub>1</sub>R<sub>2</sub>; &nbsp;
-  elemente identice (R<sub>i</sub> = R) ⇒ R<sub>SIST</sub> = 1 − (1 − R)<sup>n</sup></p>
-</div>
+$$F_{P(n)}=P(\overline{S})=P(\overline{E_1})\cdot P(\overline{E_2})\cdot\ldots\cdot P(\overline{E_n})=F_1F_2\dots F_n=\prod_{i=1}^{n}F_i=\prod_{i=1}^{n}(1-R_i)$$
+$$\boxed{R_{\mathrm{SIST}}=R_{P(n)}=1-F_{P(n)}=1-\prod_{i=1}^{n}(1-R_i)=1-(1-R_1)(1-R_2)\dots(1-R_n)}$$
+<p>ex.: $n=2\Rightarrow R_{\mathrm{SIST}}=R_1+R_2-R_1R_2$; &nbsp; elemente identice ($R_i=R$) $\Rightarrow R_{\mathrm{SIST}}=1-(1-R)^n$</p>
+<div class="ind">$\prod_{i=1}^{n}$ = produs (ca $\sum$, dar se înmulțește): $\prod_{i=1}^{n}F_i=F_1\cdot F_2\cdot\ldots\cdot F_n$.
+Bara lungă de deasupra lui $E_1\cup\dots\cup E_n$ acoperă toată reuniunea; în dreapta, fiecare $\overline{E_i}$ are bara lui.</div>
 </body>
 </html>
