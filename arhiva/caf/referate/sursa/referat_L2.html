@@ -36,7 +36,7 @@ td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 2: Calculul indicatorilor de fiabilitate prin metoda neparametrică</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Scrii de mână doar partea teoretică. Tabelele, calculele și graficele (punctele 1–6 și problema) sunt în <i>CAF L2 rezolvare.xlsx</i>.</div>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Scrii de mână doar partea teoretică și cele două observații de la final. Tabelele, calculele și graficele (punctele 1–6 și problema) sunt în <i>CAF L2 rezolvare.xlsx</i>.</div>
 <h2>Noțiuni teoretice</h2>
 <p>Estimarea <b>neparametrică</b> se folosește când nu se cunoaște legea de distribuție a timpului de funcționare; valorile obținute nu se
 pot extrapola în afara duratei încercării. n = numărul inițial de produse, r = numărul cumulat de defecte la momentul t,
@@ -44,5 +44,11 @@ n(t) = n − r, Δr(Δt) = defectările din intervalul (t, t+Δt).</p>
 $$\hat F(t)=\frac{r}{n};\qquad \hat R(t)=\frac{n-r}{n};\qquad \hat R(t_1,t_2)=\frac{\hat R(t_2)}{\hat R(t_1)}$$
 $$\hat{\bar f}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n\cdot\Delta t};\qquad \hat{\bar z}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n(t)\cdot\Delta t}\qquad[\mathrm{h}^{-1}]$$
 $$\hat t_\alpha:\ \hat F(\hat t_\alpha)=\alpha;\qquad \hat m=\frac{1}{n}\sum_{i=1}^{n}t_i;\qquad \hat D=\frac{1}{n}\sum_{i=1}^{n}(t_i-\hat m)^2;\qquad \hat\sigma=\sqrt{\hat D}$$
+
+<h2>Observații</h2>
+<p>• Cuantila $\hat t_\alpha$ = momentul la care apar n·α defecte; între două măsurători se interpolează liniar
+(ex. $\hat t_{0{,}1}$: 100 de defecte apar între 200 h, cu 90, și 300 h, cu 122 ⇒ ≈ 231 h).</p>
+<p>• $\hat{m}$, $\hat{D}$, $\hat{\sigma}$ nu se pot estima neparametric: încercările sunt trunchiate (la 3000 h mai funcționau 425 de tranzistoare,
+la problemă 176 la 1000 h), deci nu se cunosc toate momentele de defectare.</p>
 
 </body></html>

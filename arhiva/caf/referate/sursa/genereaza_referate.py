@@ -170,7 +170,7 @@ redus n = 80, Ac = 2, Re = 5. Graficul OC al planului simplu: {M(r"P_{acc}\appro
 # ------------------------------------------------------------------ L2
 def l2():
     corp = f"""
-{nota('Scrii de mână doar partea teoretică. Tabelele, calculele și graficele (punctele 1–6 și problema) sunt în <i>CAF L2 rezolvare.xlsx</i>.')}
+{nota('Scrii de mână doar partea teoretică și cele două observații de la final. Tabelele, calculele și graficele (punctele 1–6 și problema) sunt în <i>CAF L2 rezolvare.xlsx</i>.')}
 <h2>Noțiuni teoretice</h2>
 <p>Estimarea <b>neparametrică</b> se folosește când nu se cunoaște legea de distribuție a timpului de funcționare; valorile obținute nu se
 pot extrapola în afara duratei încercării. n = numărul inițial de produse, r = numărul cumulat de defecte la momentul t,
@@ -178,6 +178,12 @@ n(t) = n − r, Δr(Δt) = defectările din intervalul (t, t+Δt).</p>
 {D(r"\hat F(t)=\frac{r}{n};\qquad \hat R(t)=\frac{n-r}{n};\qquad \hat R(t_1,t_2)=\frac{\hat R(t_2)}{\hat R(t_1)}")}
 {D(r"\hat{\bar f}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n\cdot\Delta t};\qquad \hat{\bar z}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n(t)\cdot\Delta t}\qquad[\mathrm{h}^{-1}]")}
 {D(r"\hat t_\alpha:\ \hat F(\hat t_\alpha)=\alpha;\qquad \hat m=\frac{1}{n}\sum_{i=1}^{n}t_i;\qquad \hat D=\frac{1}{n}\sum_{i=1}^{n}(t_i-\hat m)^2;\qquad \hat\sigma=\sqrt{\hat D}")}
+
+<h2>Observații</h2>
+<p>• Cuantila {M(r"\hat t_\alpha")} = momentul la care apar n·α defecte; între două măsurători se interpolează liniar
+(ex. {M(r"\hat t_{0{,}1}")}: 100 de defecte apar între 200 h, cu 90, și 300 h, cu 122 ⇒ ≈ 231 h).</p>
+<p>• {H('m')}, {H('D')}, {H('σ')} nu se pot estima neparametric: încercările sunt trunchiate (la 3000 h mai funcționau 425 de tranzistoare,
+la problemă 176 la 1000 h), deci nu se cunosc toate momentele de defectare.</p>
 """
     return pagina("CAF – Lucrarea 2: Calculul indicatorilor de fiabilitate prin metoda neparametrică", corp)
 

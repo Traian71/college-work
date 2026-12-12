@@ -64,3 +64,7 @@
   căuta în Excel = expresii matematice / teorie scrise ca text în celule. Șterse prin Excel (graficele și formulele păstrate):
   L2 Aplicatie J7, J12, J21–J22 și J15 scurtat la „^R(500, 1500) =”; L2 Problema I14:I21 (coloana cu formulele scrise ca text) și G28;
   L3 Aplicatie C20 (formula Weibull); L4 antetul „F = 1 − R” → „F sistem”. Cuantilele și m̂ din L2 au rămas ca înainte.
+- **L2 corectat (12 dec, seara, „Da, corectează”):** în `CAF L2 rezolvare.xlsx` cuantilele cu interpolare, după definiția din fișă
+  („momentul la care apar n·α defecte”): t0,1 = 231 h (`=A8+(K9-B8)/(B9-B8)*$B$4`), t0,5 = 2780 h, t0,9 nu se poate determina; la
+  problemă t0,05 = 171 h (era 100), t0,1 = 800 h, t0,2 nu se poate determina. m̂, D̂, σ̂ (și m̂, σ̂ la problemă) = „nu se poate estima”
+  (încercări trunchiate). Fișa de mână L2 are acum și două observații (interpolarea și motivul pentru m̂, D̂, σ̂).
