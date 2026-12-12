@@ -60,3 +60,7 @@
 - **Neschimbat, de discutat:** `CAF L2 rezolvare.xlsx` (2 nov) are formule lungi (IF/INDEX/MATCH, SUMPRODUCT) și rânduri de observații,
   cuantilele fără interpolare (t0,1 = 200 h, t0,5 = 2700 h; cu interpolare 231 h și 2780 h) și calculează m̂, D̂, σ̂ (feedback-ul
   profesorului din grila 2021: la încercare trunchiată nu se pot estima neparametric).
+- **Clarificare (12 dec, seara):** formulele Excel (IF/INDEX/MATCH, SUMPRODUCT etc.) sunt OK, le-a arătat profesorul, rămân. Ce nu are ce
+  căuta în Excel = expresii matematice / teorie scrise ca text în celule. Șterse prin Excel (graficele și formulele păstrate):
+  L2 Aplicatie J7, J12, J21–J22 și J15 scurtat la „^R(500, 1500) =”; L2 Problema I14:I21 (coloana cu formulele scrise ca text) și G28;
+  L3 Aplicatie C20 (formula Weibull); L4 antetul „F = 1 − R” → „F sistem”. Cuantilele și m̂ din L2 au rămas ca înainte.
