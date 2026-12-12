@@ -36,6 +36,7 @@ td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 5: Influența solicitărilor și a mediului ambiant asupra ratei defectărilor</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Scrii de mână doar partea teoretică și cele două concluzii. Modelul, tabelele și graficele sunt în <i>CAF L5 rezolvare.xlsx</i>.</div>
 <h2>1. Noțiuni teoretice</h2>
 <p>Rata defectărilor depinde de solicitările electrice, mecanice și termice; dependența de temperatură e dată de legea lui <b>Arrhenius</b>:</p>
 $$\lambda=\lambda_r+(\lambda_0+\lambda_1K+\lambda_2K^n)\cdot\exp\left(-\frac{B}{T}\right),\qquad B=\frac{Q_a}{k}$$
@@ -45,51 +46,11 @@ $$\lambda_R=\left(0{,}2+4{,}8\cdot K^2\cdot 2^{(\theta-30)/27{,}5}\right)\cdot10
 <p><b>MIL-HDBK-217</b> [defectări/10<sup>6</sup> h], pentru rezistoare și condensatoare (λ<sub>b</sub> = rata de bază, π = factori de
 temperatură, putere, solicitare, capacitate, tensiune, rezistență serie, calitate, mediu):</p>
 $$\lambda_p=\lambda_b\pi_T\pi_P\pi_S\pi_Q\pi_E;\qquad \lambda_p=\lambda_b\pi_T\pi_C\pi_V\pi_{SR}\pi_Q\pi_E$$
-$$R(t)=e^{-\lambda_p t}$$
+<p>Model serie (sistemul se defectează la defectarea oricărei componente):</p>
+$$R_s(t)=\prod_{i=1}^{8}R_i(t)=e^{-\lambda_s t},\qquad \lambda_s=4\lambda_R+3\lambda_C+\lambda_T;\qquad R(t)=e^{-\lambda_p t}$$
 
-<h2>2. Desfășurarea lucrării</h2>
-<h3>1. Modelul structural</h3>
-<p>Sistemul (4 rezistoare, 3 condensatoare, 1 tranzistor) se defectează la defectarea oricărei componente ⇒ <b>model serie</b>:</p>
-$$R_s(t)=\prod_{i=1}^{8}R_i(t)=e^{-\lambda_s t},\qquad \lambda_s=4\lambda_R+3\lambda_C+\lambda_T$$
-<p class="eq">Graful: &nbsp; I → [R<sub>1</sub>] → [R<sub>2</sub>] → [R<sub>3</sub>] → [R<sub>4</sub>] → [C<sub>1</sub>] → [C<sub>2</sub>] → [C<sub>3</sub>] → [T] → E</p>
-<h3>2. Rata de defectare previzională λ<sub>p</sub> (sqconline.com, MIL-HDBK-217)</h3>
-<p>Rezistor: fixed, film, calitate R, 0,5 W / 1 W. Condensator: fixed, ceramic, 1 µF, calitate R, 1 V nominal, 5 V aplicat, 100 Ω.</p>
-<table>
-<tr><th rowspan="2">Mediul de funcționare</th><th rowspan="2">Temperatura (°C)</th><th colspan="2">λ<sub>p</sub> [defectări/10<sup>6</sup> h]</th></tr>
-<tr><th>Rezistor</th><th>Condensator</th></tr>
-<tr><td>Laborator (GB)</td><td>20</td><td>0,000329</td><td>0,045481</td></tr>
-<tr><td>Aerian (AIF)</td><td>40</td><td>0,009279</td><td>1,654289</td></tr>
-<tr><td>Naval (NS)</td><td>60</td><td>0,005785</td><td>1,683068</td></tr>
-</table>
-<h3>3. Funcția de fiabilitate, 0…1000 h</h3>
-<table class="mic">
-<tr><th rowspan="2">t (h)</th><th colspan="3">Rezistor</th><th colspan="3">Condensator</th></tr>
-<tr><th>Laborator</th><th>Aerian</th><th>Naval</th><th>Laborator</th><th>Aerian</th><th>Naval</th></tr>
-<tr><td>0</td><td>1,00000000</td><td>1,00000000</td><td>1,00000000</td><td>1,000000</td><td>1,000000</td><td>1,000000</td></tr><tr><td>100</td><td>0,99999997</td><td>0,99999907</td><td>0,99999942</td><td>0,999995</td><td>0,999835</td><td>0,999832</td></tr><tr><td>200</td><td>0,99999993</td><td>0,99999814</td><td>0,99999884</td><td>0,999991</td><td>0,999669</td><td>0,999663</td></tr><tr><td>300</td><td>0,99999990</td><td>0,99999722</td><td>0,99999826</td><td>0,999986</td><td>0,999504</td><td>0,999495</td></tr><tr><td>400</td><td>0,99999987</td><td>0,99999629</td><td>0,99999769</td><td>0,999982</td><td>0,999339</td><td>0,999327</td></tr><tr><td>500</td><td>0,99999984</td><td>0,99999536</td><td>0,99999711</td><td>0,999977</td><td>0,999173</td><td>0,999159</td></tr><tr><td>600</td><td>0,99999980</td><td>0,99999443</td><td>0,99999653</td><td>0,999973</td><td>0,999008</td><td>0,998991</td></tr><tr><td>700</td><td>0,99999977</td><td>0,99999350</td><td>0,99999595</td><td>0,999968</td><td>0,998843</td><td>0,998823</td></tr><tr><td>800</td><td>0,99999974</td><td>0,99999258</td><td>0,99999537</td><td>0,999964</td><td>0,998677</td><td>0,998654</td></tr><tr><td>900</td><td>0,99999970</td><td>0,99999165</td><td>0,99999479</td><td>0,999959</td><td>0,998512</td><td>0,998486</td></tr><tr><td>1000</td><td>0,99999967</td><td>0,99999072</td><td>0,99999422</td><td>0,999955</td><td>0,998347</td><td>0,998318</td></tr>
-</table>
-<p>Graficele (rezistor și condensator) sunt pe hârtia milimetrică.</p>
-<h3>4. Modificarea unor parametri (λ<sub>p</sub> în 10<sup>−6</sup> h<sup>−1</sup>)</h3>
-<table>
-<tr><th>Modificare</th><th>Rezistor</th><th>Condensator</th></tr>
-<tr><td>Aerian 40 °C → 30 °C</td><td>0,009279 → 0,008413</td><td>1,654289 → 1,077985</td></tr>
-<tr><td>Naval 60 °C → 30 °C</td><td>0,005785 → 0,004390</td><td>1,683068 → 0,503060</td></tr>
-<tr><td>Aerian, calitate R → S</td><td>0,009279 → 0,002784</td><td>1,654289 → 0,496287</td></tr>
-</table>
-<p>Temperatura mai mică și calitatea mai bună scad rata defectărilor.</p>
-<h3>5. Micșorarea solicitărilor electrice (λ<sub>p</sub> în 10<sup>−6</sup> h<sup>−1</sup>)</h3>
-<table>
-<tr><th rowspan="2">Mediul</th><th colspan="2">Rezistor (P<sub>d</sub>)</th><th colspan="2">Condensator (tensiunea aplicată)</th></tr>
-<tr><th>0,5 W</th><th>0,25 W</th><th>5 V</th><th>0,5 V</th></tr>
-<tr><td>Laborator</td><td>0,000329</td><td>0,000191</td><td>0,045481</td><td>0,000124</td></tr>
-<tr><td>Aerian</td><td>0,009279</td><td>0,005378</td><td>1,654289</td><td>0,004505</td></tr>
-<tr><td>Naval</td><td>0,005785</td><td>0,003353</td><td>1,683068</td><td>0,004583</td></tr>
-</table>
-<p>Rezistor: λ scade cu ≈ 42% la jumătate din putere. Condensator: la 0,5 V în loc de 5 V, λ scade de ≈ 370 de ori.</p>
-
-<h2 class="pb">Grafice (pe hârtie milimetrică)</h2>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Axa verticală <b>nu pornește de la 0</b>. <b>Rezistor:</b> t 0…1000 h, <b>1 cm = 100 h</b>; R de la 0,999990 la 1, <b>1 cm = 0,000001</b>.
-<b>Condensator:</b> t la fel; R de la 0,9982 la 1, <b>1 cm = 0,0002</b>. Câte 11 puncte pentru fiecare mediu, din tabel.</div>
-<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L5_R_rezistor.png" style="width:58%"><div class="cap">Model grafic rezistor (la scară)</div></div>
-<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L5_R_condensator.png" style="width:58%"><div class="cap">Model grafic condensator (la scară)</div></div>
+<h2>2. Concluzii</h2>
+<p><b>4.</b> Temperatura mai mică și calitatea mai bună (S în loc de R) scad rata defectărilor, mai ales la condensator.</p>
+<p><b>5.</b> Rezistor: la jumătate din putere (0,25 W) λ scade cu ≈ 42%. Condensator: la 0,5 V în loc de 5 V, λ scade de ≈ 370 de ori.</p>
 
 </body></html>

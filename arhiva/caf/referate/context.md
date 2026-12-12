@@ -44,3 +44,19 @@
   de 1–3 rânduri. L2: m̂/D̂/σ̂ doar „nu se pot estima” (fără valorile orientative). L3: tabelul copiat are doar i, t, F̂, R̂;
   coordonatele transformate sunt în caseta gri (doar dacă nu printează hârtiile). L5: **bonusul RDF 2000 (6, 7) a fost scos**
   (e în istoricul git, commit 9273f0b, dacă îl vrea). Casete gri doar pentru scările graficelor și explicația 0,9814 de la L4.
+
+## Doar partea de mână + Excel (12 dec 2026, seara)
+- Traian: ce s-a lucrat la laborator rămâne în Excel (i-a spus profesorul); referatul final = scanul a ce scrie de mână + paginile din
+  Excel, într-un PDF (îl asamblez eu când îmi trimite scanurile). Cerința Moodle (secțiunea „Colocviu laborator”): partea teoretică
+  „preferabil scrisă de mână”, partea practică (grafice, tabele, calcule), răspunsuri la întrebări.
+- `CAF LN referat de copiat.pdf` conține acum **doar ce se scrie de mână** (ce nu e în Excel): L1 teoria, defectele, explicația literei
+  de cod, algoritmii d = 0, 1, 2, comparația normal/sever, întrebările (2 pag.); L2 doar teoria (1 pag.); L3 teoria + cele 3 grafice pe
+  **milimetric** (coordonate liniarizate −ln R̂, ln(−ln R̂), z; scări, tabel de coordonate și modele la scară în casete gri), cu câte un
+  rând de observație (3 pag., cu ajutoarele); L4 teoria, concluzia de la 2, Ex4, legăturile de la 5, formula mesh, concluzia (2 pag.);
+  L5 teoria + concluziile de la 4 și 5 (1 pag.). Graficele L1, L2, L5 sunt în Excel.
+- Excel-uri noi: `caf/Lucrarea 1/CAF L1 rezolvare.xlsx` (șablonul profesorului completat) și `caf/Lucrarea 4/CAF L4 rezolvare.xlsx`
+  (vezi `arhiva/caf/Lucrarea 1|4/context.md`). Cerința lui Traian: Excel foarte simplu, tabele cu titluri, calcule simple, grafice din
+  Excel, fără enunțuri, text sau formule „hieroglifice”.
+- **Neschimbat, de discutat:** `CAF L2 rezolvare.xlsx` (2 nov) are formule lungi (IF/INDEX/MATCH, SUMPRODUCT) și rânduri de observații,
+  cuantilele fără interpolare (t0,1 = 200 h, t0,5 = 2700 h; cu interpolare 231 h și 2780 h) și calculează m̂, D̂, σ̂ (feedback-ul
+  profesorului din grila 2021: la încercare trunchiată nu se pot estima neparametric).

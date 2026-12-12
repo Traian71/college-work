@@ -36,6 +36,7 @@ td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 4: Modele structurale de fiabilitate</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Scrii de mână doar ce e mai jos. Calculele de la exercițiile 1, 2, 3 și 5 sunt în <i>CAF L4 rezolvare.xlsx</i>.</div>
 <h2>1. Noțiuni teoretice</h2>
 <p><b>Modelul structural de fiabilitate</b> este un graf al stărilor de succes: sistemul funcționează dacă există cel puțin o cale între
 intrare și ieșire. Modele simple (serie, paralel, k din N, mixte) și nedecompozabile (punte, stea, triunghi).</p>
@@ -48,43 +49,22 @@ cu aceeași proprietate. <b>Tăietura minimală</b> = mulțime de elemente a că
 o submulțime cu aceeași proprietate.</p>
 
 <h2>2. Desfășurarea lucrării</h2>
-<h3>1. Serie, 1000 de componente, λ<sub>i</sub> = 10<sup>−5</sup> h<sup>−1</sup></h3>
-$$\lambda_s=1000\cdot10^{-5}=10^{-2}\,\mathrm{h}^{-1};\qquad R_s(50)=e^{-0{,}01\cdot50}=e^{-0{,}5}=\boxed{0{,}6065}$$
-$$m_s=\frac{1}{\lambda_s}=\boxed{100\ \mathrm{h}}$$
-
-<h3>2. Două componente, λ<sub>1</sub> = 3·10<sup>−5</sup> h<sup>−1</sup>, λ<sub>2</sub> = 5·10<sup>−5</sup> h<sup>−1</sup></h3>
-$$R_1(1000)=e^{-0{,}03}=0{,}9704;\qquad R_2(1000)=e^{-0{,}05}=0{,}9512$$
-$$\text{Paralel: } R_p(1000)=1-(1-R_1)(1-R_2)=1-0{,}0296\cdot0{,}0488=\boxed{0{,}9986}$$
-$$m_p=\frac{1}{\lambda_1}+\frac{1}{\lambda_2}-\frac{1}{\lambda_1+\lambda_2}=33333+20000-12500=\boxed{40833\ \mathrm{h}}$$
-$$\text{Serie: } m_s=\frac{1}{\lambda_1+\lambda_2}=\frac{1}{8\cdot10^{-5}}=\boxed{12500\ \mathrm{h}};\qquad \frac{m_p}{m_s}\approx3{,}27$$
-<p class="eq">⇒ media timpului de funcționare la paralel este de ≈ 3,3 ori mai mare decât la serie.</p>
-
-<h3>3. Sistem mixt, R<sub>A</sub> = … = R<sub>H</sub> = 0,98</h3>
-<p>A în serie cu [(B–C) ∥ (D–E)], totul în paralel cu F–G–H:</p>
-$$R_{BC}=R_{DE}=0{,}98^2=0{,}9604;\qquad R_{BC\parallel DE}=1-0{,}0396^2=0{,}998432$$
-$$R_{sus}=0{,}98\cdot0{,}998432=0{,}978463;\qquad R_{jos}=0{,}98^3=0{,}941192$$
-$$R_{sis}=1-(1-R_{sus})(1-R_{jos})=1-0{,}021537\cdot0{,}058808=\boxed{0{,}9987}$$
-
-<h3>4. Puntea: A, B sus; C, D jos; E între nodurile din mijloc</h3>
-<p><b>a)</b> E element cheie:</p>
+<p><b>2.</b> $m_p/m_s\approx3{,}3$ ⇒ media timpului de funcționare la paralel este de ≈ 3,3 ori mai mare decât la serie.</p>
+<h3>4. a) E element cheie:</h3>
 $$R_s=R_E\cdot P(S/E)+(1-R_E)\cdot P(S/\overline{E})$$
 $$P(S/E)=(R_A+R_C-R_AR_C)(R_B+R_D-R_BR_D)$$
 $$P(S/\overline{E})=R_AR_B+R_CR_D-R_AR_BR_CR_D$$
 $$\boxed{\begin{aligned}R_s=\;&R_E(R_A+R_C-R_AR_C)(R_B+R_D-R_BR_D)\;+\\ +\;&(1-R_E)(R_AR_B+R_CR_D-R_AR_BR_CR_D)\end{aligned}}$$
 <p><b>b)</b> Legături minimale: <b>AB, CD, AED, CEB</b>. &nbsp; Tăieturi minimale: $\overline{A}\;\overline{C}$, &nbsp;$\overline{B}\;\overline{D}$, &nbsp;$\overline{A}\;\overline{E}\;\overline{D}$, &nbsp;$\overline{C}\;\overline{E}\;\overline{B}$.</p>
-
-<h3>5. Rețele cu 5 noduri (1 = intrare, 5 = ieșire), R<sub>i</sub> = p = 0,7, q = 0,3</h3>
-<p><b>(a) Inel:</b> a) legături minimale: <b>E</b>, <b>ABCD</b>.</p>
-$$\text{b) } R_a=1-(1-R_E)(1-R_AR_BR_CR_D)=1-0{,}3\cdot(1-0{,}7^4)=\boxed{0{,}7720}$$
-<p><b>(b) Mesh:</b> a) legături minimale (16): <b>E</b>; <b>AH, FJ, ID</b>; <b>ABJ, AGD, FBH, FCD, IGH, ICJ</b>;
-<b>ABCD, AGCJ, FBGD, FCGH, IGBJ, ICBH</b>.</p>
-<p>b) Probabilitatea totală pe E, apoi după starea triunghiului B, C, G (dintre nodurile 2, 3, 4):</p>
+<h3>5. a) Legături minimale</h3>
+<p>(a) inel: <b>E</b>, <b>ABCD</b>.</p>
+<p>(b) mesh (16): <b>E</b>; <b>AH, FJ, ID</b>; <b>ABJ, AGD, FBH, FCD, IGH, ICJ</b>; <b>ABCD, AGCJ, FBGD, FCGH, IGBJ, ICBH</b>.</p>
+<h3>b) Funcția de fiabilitate (p = 0,7, q = 0,3)</h3>
+$$R_a=1-(1-R_E)(1-R_AR_BR_CR_D)$$
+<p>Mesh: probabilitatea totală pe E, apoi după starea triunghiului B, C, G:</p>
 $$R_b=R_E+(1-R_E)\cdot R'$$
 $$R'=(p^3+3p^2q)(1-q^3)^2+3pq^2\Big\{1-\big[1-(1-q^2)^2\big](1-p^2)\Big\}+q^3\big[1-(1-p^2)^3\big]$$
-$$R'=0{,}784\cdot0{,}9467+0{,}189\cdot0{,}9123+0{,}027\cdot0{,}8673=0{,}9381$$
-$$R_b=0{,}7+0{,}3\cdot0{,}9381=\boxed{0{,}9814}$$
-$$F_a=1-R_a=0{,}2280;\qquad F_b=1-R_b=0{,}0186;\qquad \frac{F_a}{F_b}\approx12{,}3$$
-<p class="eq">⇒ rețeaua mesh are probabilitatea de defectare de ≈ 12 ori mai mică decât rețeaua inel.</p>
+<p>$F_a/F_b\approx12$ ⇒ rețeaua mesh are probabilitatea de defectare de ≈ 12 ori mai mică decât rețeaua inel.</p>
 <div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Diagonalele F…J sunt luate tot cu R = 0,7. 0,9814 e verificat prin enumerarea celor 2<sup>10</sup> stări. Colegii au 0,9994 pentru că au tratat
 cele 16 legături ca independente (dar au elemente comune) – dacă te întreabă profesorul, asta e explicația.</div>
 

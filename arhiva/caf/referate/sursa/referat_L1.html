@@ -36,6 +36,7 @@ td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 1: Controlul statistic de recepție al componentelor electronice</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Scrii de mână doar ce e mai jos. Tabelele de la punctele 2)–5) și graficul OC sunt în <i>CAF L1 rezolvare.xlsx</i>.</div>
 <h2>1. Noțiuni teoretice</h2>
 <p><b>Controlul de recepție prin atribute</b> (MIL-STD-105E): din lotul de N produse se extrage un eșantion de n produse și se numără
 defectele d. Dacă d ≤ A lotul se acceptă, dacă d ≥ R lotul se respinge (A = număr de acceptare, R = număr de respingere).</p>
@@ -54,32 +55,9 @@ $d_1+d_2$ cu $A_2$, $R_2$; multiplu – cel mult 7 eșantioane, cu numărul cumu
 <li><b>minore tip A:</b> 1–2 pixeli morți; butoanele de meniu se apasă greu;</li>
 <li><b>minore tip B:</b> zgârieturi pe carcasă; ambalaj deteriorat.</li>
 </ul>
-
-<h3>2) N = 5000, N<sub>c</sub> = II, control normal → litera de cod L</h3>
-<table class="f9">
-<tr><th rowspan="2">Defecte</th><th rowspan="2">AQL<br>%</th><th colspan="3">Sondaj simplu</th><th colspan="5">Sondaj dublu</th><th colspan="15">Sondaj multiplu</th></tr>
-<tr><th>n</th><th>A</th><th>R</th><th>n</th><th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>n</th>
-<th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>A3</th><th>R3</th><th>A4</th><th>R4</th><th>A5</th><th>R5</th><th>A6</th><th>R6</th><th>A7</th><th>R7</th></tr>
-<tr><td>critice</td><td>0,15</td><td>315</td><td>1</td><td>2</td><td>200</td><td>0</td><td>2</td><td>1</td><td>2</td><td>80</td>
-<td>#</td><td>2</td><td>#</td><td>2</td><td>0</td><td>2</td><td>0</td><td>3</td><td>1</td><td>3</td><td>1</td><td>3</td><td>2</td><td>3</td></tr>
-<tr><td>majore</td><td>0,65</td><td>200</td><td>3</td><td>4</td><td>125</td><td>1</td><td>4</td><td>4</td><td>5</td><td>50</td>
-<td>#</td><td>3</td><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td><td>5</td><td>3</td><td>6</td><td>4</td><td>6</td><td>6</td><td>7</td></tr>
-<tr><td>minore A</td><td>2,5</td><td>200</td><td>10</td><td>11</td><td>125</td><td>5</td><td>9</td><td>12</td><td>13</td><td>50</td>
-<td>0</td><td>5</td><td>3</td><td>8</td><td>6</td><td>10</td><td>8</td><td>13</td><td>11</td><td>15</td><td>14</td><td>17</td><td>18</td><td>19</td></tr>
-<tr><td>minore B</td><td>10</td><td>125</td><td>21</td><td>22</td><td>80</td><td>11</td><td>16</td><td>26</td><td>27</td><td>32</td>
-<td>2</td><td>9</td><td>7</td><td>14</td><td>13</td><td>19</td><td>19</td><td>25</td><td>25</td><td>29</td><td>31</td><td>33</td><td>37</td><td>38</td></tr>
-</table>
-<p>(la AQL 0,15% litera L are săgeată în jos → planul literei M; la AQL 10% săgeată în sus → planul literei K)</p>
-
-<h3>3) N = 5000 (litera L), AQL = 0,65%</h3>
-<table class="f9">
-<tr><th rowspan="2">N</th><th rowspan="2">AQL<br>%</th><th colspan="3">Sondaj simplu</th><th colspan="5">Sondaj dublu</th><th colspan="15">Sondaj multiplu</th></tr>
-<tr><th>n</th><th>A</th><th>R</th><th>n</th><th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>n</th>
-<th>A1</th><th>R1</th><th>A2</th><th>R2</th><th>A3</th><th>R3</th><th>A4</th><th>R4</th><th>A5</th><th>R5</th><th>A6</th><th>R6</th><th>A7</th><th>R7</th></tr>
-<tr><td>5000</td><td>0,65</td><td>200</td><td>3</td><td>4</td><td>125</td><td>1</td><td>4</td><td>4</td><td>5</td><td>50</td>
-<td>#</td><td>3</td><td>0</td><td>3</td><td>1</td><td>4</td><td>2</td><td>5</td><td>3</td><td>6</td><td>4</td><td>6</td><td>6</td><td>7</td></tr>
-</table>
-<p>Mărimea eșantionului: simplu n = 200; dublu $n_1=n_2=125$; multiplu 7 × 50.</p>
+<p><b>2)</b> N = 5000, N<sub>c</sub> = II, control normal ⇒ litera de cod L. La AQL = 0,15% litera L are săgeată în jos ⇒ planul literei M;
+la AQL = 10% săgeată în sus ⇒ planul literei K.</p>
+<p><b>3)</b> N = 5000, AQL = 0,65%, algoritmii pentru d = 0, 1 sau 2 defecte:</p>
 <ul>
 <li><b>Simplu</b> (200 produse): d = 0, 1, 2 ≤ A = 3 ⇒ lotul se acceptă.</li>
 <li><b>Dublu</b> (125 produse): d = 0, 1 ≤ $A_1=1$ ⇒ acceptare. d = 2: $A_1<2<R_1=4$ ⇒ al doilea eșantion de 125:
@@ -88,25 +66,7 @@ $d_1+d_2\le A_2=4$ ⇒ acceptare; $d_1+d_2\ge R_2=5$ ⇒ respingere.</li>
 pas 3: $A_3=1$ ⇒ d = 1 se acceptă; pas 4: $A_4=2$ ⇒ d = 2 se acceptă (dacă nu mai apar defecte).</li>
 </ul>
 <p>Numărul minim de pași la sondajul multiplu: <span class="rez">2 pași</span>.</p>
-
-<h3>4) N = 20000, AQL = 1% → litera de cod M</h3>
-<table>
-<tr><th rowspan="2">N</th><th rowspan="2">AQL %</th><th colspan="3">normal</th><th colspan="3">sever</th></tr>
-<tr><th>n</th><th>A</th><th>R</th><th>n</th><th>A</th><th>R</th></tr>
-<tr><td>20000</td><td>1</td><td>315</td><td>7</td><td>8</td><td>315</td><td>5</td><td>6</td></tr>
-</table>
-<p>La controlul sever n rămâne 315, iar A și R scad cu 2 (7/8 → 5/6): lotul se respinge mai ușor.</p>
-
-<h3>5) Caracteristicile operative, N = 5000 (litera L)</h3>
-<table class="mic">
-<tr><th rowspan="2">Defecte</th><th>$P_{acc}$</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th><th>P9</th></tr>
-<tr><th>AQL %</th><th>0,99</th><th>0,95</th><th>0,90</th><th>0,75</th><th>0,50</th><th>0,25</th><th>0,10</th><th>0,05</th><th>0,01</th></tr>
-<tr><td>critice</td><td>0,15</td><td>0,047</td><td>0,113</td><td>0,169</td><td>0,305</td><td>0,533</td><td>0,855</td><td>1,235</td><td>1,506</td><td>2,107</td></tr><tr><td>majore</td><td>0,65</td><td>0,412</td><td>0,683</td><td>0,872</td><td>1,268</td><td>1,836</td><td>2,555</td><td>3,340</td><td>3,877</td><td>5,023</td></tr><tr><td>minore A</td><td>2,5</td><td>2,386</td><td>3,085</td><td>3,510</td><td>4,310</td><td>5,334</td><td>6,510</td><td>7,703</td><td>8,481</td><td>10,07</td></tr><tr><td>minore B</td><td>10,0</td><td>10,06</td><td>11,91</td><td>12,99</td><td>14,95</td><td>17,33</td><td>19,97</td><td>22,55</td><td>24,19</td><td>27,48</td></tr>
-</table>
-<p>(valorile lui p sunt în %; graficul $P_{acc}(p)$ pentru cele 4 AQL este pe hârtia milimetrică)</p>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Graficul pe milimetric</b> (toate 4 curbele pe aceeași foaie): axa p [%] 0…28, <b>1 cm = 2%</b>; axa P<sub>acc</sub> 0…1,
-<b>1 cm = 0,1</b>. Pentru fiecare AQL pui cele 9 puncte din tabel și le unești; notezi AQL-ul lângă curbă. Modelul de mai jos e la scara asta.</div>
-<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L1_OC.png" style="width:80%"><div class="cap">Model (nu se copiază, se desenează pe milimetric)</div></div>
+<p><b>4)</b> N = 20000 ⇒ litera de cod M. La controlul sever n rămâne 315, iar A și R scad cu 2 (7/8 → 5/6): lotul se respinge mai ușor.</p>
 
 <h2>3. Răspunsuri la întrebări</h2>
 <p><b>1)</b> La atribute produsul e doar bun / defect: control ieftin și rapid, dar cu puțină informație, deci eșantioane mai mari.

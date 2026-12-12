@@ -182,6 +182,40 @@ def l3():
     salveaza(fig, "L3_normal.png")
 
 
+# ------------------------------------------------------------------ L3 pe milimetric simplu (coordonatele liniarizate)
+def l3_mm():
+    t = C.L3_T
+    co = C.L3_COORD  # i, t, F, ln t, -ln R, ln(-ln R), z
+
+    fig, ax = hartie_mm((0, 1000), (0, 3.5), 100, 0.25, list(range(0, 1001, 100)), [k * 0.5 for k in range(8)],
+                        "t [h]", "y = −ln R̂(t)", fmt_y=lambda v: virgula(v))
+    ax.plot(t, [c[4] for c in co], "ko", ms=3)
+    ax.plot([0, 1000], [0, C.L3_LAMBDA * 1000], "k-", lw=1, label="dreapta y = λt, λ = 0,001821 h⁻¹")
+    ax.legend(loc="upper left", fontsize=7.5, framealpha=1)
+    salveaza(fig, "L3_mm_exp.png")
+
+    def fx(v):
+        return virgula(v)
+
+    fig, ax = hartie_mm((4.6, 7.0), (-3.5, 1.5), 0.2, 0.5, [4.6 + 0.2 * k for k in range(13)],
+                        [-3.5 + 0.5 * k for k in range(11)], "x = ln t", "y = ln(−ln R̂(t))", fmt_y=fx, fmt_x=fx)
+    ax.plot([c[3] for c in co], [c[5] for c in co], "ko", ms=3)
+    ln_eta = math.log(C.L3_ETA)
+    x0, x1 = ln_eta - 3.5 / C.L3_BETA, ln_eta + 1.5 / C.L3_BETA
+    ax.plot([x0, x1], [-3.5, 1.5], "k-", lw=1, label=f"dreapta: panta β ≈ {virgula(C.L3_BETA, 2)}")
+    ax.legend(loc="upper left", fontsize=7.5, framealpha=1)
+    salveaza(fig, "L3_mm_weibull.png")
+
+    fig, ax = hartie_mm((0, 1000), (-2.5, 2.5), 100, 0.5, list(range(0, 1001, 100)), [-2.5 + 0.5 * k for k in range(11)],
+                        "t [h]", "z = Φ⁻¹(F̂(t))", fmt_y=fx)
+    ax.plot(t, [c[6] for c in co], "ko", ms=3)
+    ta, tb = C.L3_MU - 2.5 * C.L3_SIGMA, C.L3_MU + 2.5 * C.L3_SIGMA
+    ax.plot([max(ta, 0), min(tb, 1000)], [(max(ta, 0) - C.L3_MU) / C.L3_SIGMA, (min(tb, 1000) - C.L3_MU) / C.L3_SIGMA],
+            "k-", lw=1, label="dreapta: μ = 549 h, σ ≈ 205 h")
+    ax.legend(loc="upper left", fontsize=7.5, framealpha=1)
+    salveaza(fig, "L3_mm_normal.png")
+
+
 # ------------------------------------------------------------------ L5
 def l5():
     stil = {"Laborator": "o-", "Aerian": "s-", "Naval": "^-"}
@@ -207,5 +241,6 @@ if __name__ == "__main__":
     l1_oc()
     l2()
     l3()
+    l3_mm()
     l5()
     print(sorted(os.listdir(OUT)))
