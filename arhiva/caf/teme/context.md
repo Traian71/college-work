@@ -71,3 +71,10 @@ Rezolvări gata de copiat de mână; nu sunt încărcate.
   mine și spuse ca atare. Etape (7), tabel cu 6 rânduri, RPN 200/192/160/126/84/84, acțiuni corective cu RPN recalculat, avantaje + o
   limită (nu tratează combinații → arbori de defectare).
 - Foaie de copiat: `caf/teme/CAF_Tema4_de_copiat.pdf` (2 pagini), sursa `sursa/CAF_Tema4.html`, copiată și în `~/Desktop/CAF teme de copiat/`.
+
+## Varianta scurtă (12 dec 2026, cererea lui Traian)
+- „Exact ce a cerut profesorul, fără explicații și formule goale.” Tema 1 a rămas neschimbată (o scria deja). T2: doar R1…R9 cu
+  blocul în paranteză, R_SIST și expresia finală; partea 2 în 3 rânduri (fără de Morgan/exemplu/schemă echivalentă). T3: tabelul de
+  blocuri + schema redusă (definesc N1…N6), cazurile Bayes, rezultatul, „altă metodă” într-o frază, definițiile și cele 8+8.
+  T4: aceleași etape/tabel/RPN, comentariul și avantajele scurtate. Fără casete gri.
+- La T1 ex. 2, Traian scrie doar: notația, numele indicatorului + unitatea (cerute de enunț) și calculul pe un rând.

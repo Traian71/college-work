@@ -10,15 +10,9 @@
   .sub { text-align: center; margin-bottom: 8px; }
   h2 { font-size: 13.5pt; margin: 10px 0 4px; break-after: avoid; }
   p { margin: 3px 0; }
-  ul { margin: 2px 0; }
   .katex { font-size: 1.02em; }
   .katex-display { margin: 4px 0 4px 24px; text-align: left; }
   .katex-display > .katex { text-align: left; }
-  .ind { background: #e6e6e6; border-left: 3px solid #888; font-size: 10.5pt; line-height: 1.3;
-         padding: 3px 8px; margin: 4px 0 6px 24px; }
-  .ind::before { content: "Indicație (nu se copiază): "; font-weight: bold; }
-  .ind .katex { font-size: 1.05em; }
-  svg text { font-family: "Times New Roman", serif; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -26,66 +20,24 @@
 <div class="sub">File-Mitita Traian, grupa 441A</div>
 
 <h2>1.</h2>
-<p>Din diagramă, sistemul este format din 3 blocuri legate în <b>serie</b>:</p>
-<ul>
-  <li>blocul 1: A, B, C, D, E în paralel;</li>
-  <li>blocul din mijloc (8): 3 ramuri în paralel: F–G (serie); &nbsp;[(H–I) ∥ (J–K)] în serie cu L; &nbsp;[M ∥ (N–O)] în serie cu (P ∥ R);</li>
-  <li>blocul 9: S ∥ (T–V) ∥ U.</li>
-</ul>
-<div class="ind">desenează întâi diagrama din enunț și încercuiește pe ea blocurile 1, 2, …, 9 (ca în calculele de mai jos).
-Literele cu bară, $\overline{A}$, înseamnă „A defect”; $\cap$ = și (serie), $\cup$ = sau (paralel).</div>
-<p>Relații folosite: &nbsp;serie $R_{A\cap B}=R_A\cdot R_B$; &nbsp;paralel $R_{A\cup B}=R_A+R_B-R_AR_B=1-(1-R_A)(1-R_B)$</p>
-$$R_1=1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)$$
-$$R_2=R_FR_G$$
-$$R_3=R_HR_I+R_JR_K-R_HR_IR_JR_K \qquad (\mathrm{H\!-\!I}\parallel \mathrm{J\!-\!K})$$
-$$R_4=R_3\cdot R_L$$
-$$R_5=R_M+R_NR_O-R_MR_NR_O \qquad (\mathrm{M}\parallel \mathrm{N\!-\!O})$$
-$$R_6=R_P+R_R-R_PR_R \qquad (\mathrm{P}\parallel \mathrm{R})$$
-$$R_7=R_5\cdot R_6$$
-$$R_8=1-(1-R_2)(1-R_4)(1-R_7) \qquad \text{(cele 3 ramuri din mijloc în paralel)}$$
-$$R_9=1-(1-R_S)(1-R_TR_V)(1-R_U)$$
-
-<p>Schema echivalentă:</p>
-<svg width="520" height="150" viewBox="0 0 520 150" style="margin-left:24px">
-  <g stroke="#000" stroke-width="1.4" fill="none">
-    <circle cx="14" cy="75" r="4"/>
-    <line x1="18" y1="75" x2="60" y2="75"/>
-    <rect x="60" y="63" width="40" height="24"/>
-    <line x1="100" y1="75" x2="160" y2="75"/>
-    <line x1="160" y1="25" x2="160" y2="125"/>
-    <line x1="160" y1="25" x2="210" y2="25"/><rect x="210" y="13" width="40" height="24"/><line x1="250" y1="25" x2="300" y2="25"/>
-    <line x1="160" y1="75" x2="210" y2="75"/><rect x="210" y="63" width="40" height="24"/><line x1="250" y1="75" x2="300" y2="75"/>
-    <line x1="160" y1="125" x2="210" y2="125"/><rect x="210" y="113" width="40" height="24"/><line x1="250" y1="125" x2="300" y2="125"/>
-    <line x1="300" y1="25" x2="300" y2="125"/>
-    <line x1="300" y1="75" x2="360" y2="75"/>
-    <rect x="360" y="63" width="40" height="24"/>
-    <line x1="400" y1="75" x2="460" y2="75"/>
-    <circle cx="464" cy="75" r="4"/>
-  </g>
-  <g text-anchor="middle">
-    <text x="80" y="80">1</text><text x="230" y="30">2</text><text x="230" y="80">4</text>
-    <text x="230" y="130">7</text><text x="380" y="80">9</text>
-    <text x="14" y="102">IN</text><text x="470" y="102">OUT</text>
-    <text x="318" y="20" font-size="14">(8)</text>
-  </g>
-</svg>
-$$\boxed{R_{\mathrm{SIST}}=R_1\cdot R_8\cdot R_9}$$
-<p>Înlocuind:</p>
+$$R_1=1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)\qquad(\mathrm{A}\parallel\mathrm{B}\parallel\mathrm{C}\parallel\mathrm{D}\parallel\mathrm{E})$$
+$$R_2=R_FR_G\qquad(\mathrm{F\!-\!G})$$
+$$R_3=R_HR_I+R_JR_K-R_HR_IR_JR_K\qquad(\mathrm{H\!-\!I}\parallel\mathrm{J\!-\!K})$$
+$$R_4=R_3\cdot R_L\qquad(3\!-\!\mathrm{L})$$
+$$R_5=R_M+R_NR_O-R_MR_NR_O\qquad(\mathrm{M}\parallel\mathrm{N\!-\!O})$$
+$$R_6=R_P+R_R-R_PR_R\qquad(\mathrm{P}\parallel\mathrm{R})$$
+$$R_7=R_5\cdot R_6\qquad(5\!-\!6)$$
+$$R_8=1-(1-R_2)(1-R_4)(1-R_7)\qquad(2\parallel4\parallel7)$$
+$$R_9=1-(1-R_S)(1-R_TR_V)(1-R_U)\qquad(\mathrm{S}\parallel\mathrm{T\!-\!V}\parallel\mathrm{U})$$
+$$R_{\mathrm{SIST}}=R_1\cdot R_8\cdot R_9\qquad(1\!-\!8\!-\!9\ \text{în serie})$$
 $$R_{\mathrm{SIST}}=\big[1-(1-R_A)(1-R_B)(1-R_C)(1-R_D)(1-R_E)\big]\;\cdot$$
 $$\cdot\;\Big\{1-(1-R_FR_G)\big[1-(R_HR_I+R_JR_K-R_HR_IR_JR_K)R_L\big]\;\cdot$$
 $$\cdot\;\big[1-(R_M+R_NR_O-R_MR_NR_O)(R_P+R_R-R_PR_R)\big]\Big\}\;\cdot$$
 $$\cdot\;\big[1-(1-R_S)(1-R_TR_V)(1-R_U)\big]$$
-<div class="ind">în enunț scrie $R_A\dots R_U$, dar în desen nu există Q și există V; am folosit literele din desen.</div>
 
 <h2>2.</h2>
-<p>Sistemul paralel funcționează dacă funcționează cel puțin un element: &nbsp;$S=E_1\cup E_2\cup\dots\cup E_n$</p>
-<p>Cu relațiile lui de Morgan (sistemul se defectează numai dacă se defectează toate elementele):</p>
-$$\overline{S}=\overline{E_1\cup E_2\cup\dots\cup E_n}=\overline{E_1}\cap\overline{E_2}\cap\dots\cap\overline{E_n}$$
-<p>Pentru defectări independente:</p>
-$$F_{P(n)}=P(\overline{S})=P(\overline{E_1})\cdot P(\overline{E_2})\cdot\ldots\cdot P(\overline{E_n})=F_1F_2\dots F_n=\prod_{i=1}^{n}F_i=\prod_{i=1}^{n}(1-R_i)$$
-$$\boxed{R_{\mathrm{SIST}}=R_{P(n)}=1-F_{P(n)}=1-\prod_{i=1}^{n}(1-R_i)=1-(1-R_1)(1-R_2)\dots(1-R_n)}$$
-<p>ex.: $n=2\Rightarrow R_{\mathrm{SIST}}=R_1+R_2-R_1R_2$; &nbsp; elemente identice ($R_i=R$) $\Rightarrow R_{\mathrm{SIST}}=1-(1-R)^n$</p>
-<div class="ind">$\prod_{i=1}^{n}$ = produs (ca $\sum$, dar se înmulțește): $\prod_{i=1}^{n}F_i=F_1\cdot F_2\cdot\ldots\cdot F_n$.
-Bara lungă de deasupra lui $E_1\cup\dots\cup E_n$ acoperă toată reuniunea; în dreapta, fiecare $\overline{E_i}$ are bara lui.</div>
+<p>Sistemul paralel se defectează numai dacă se defectează toate cele n elemente:</p>
+$$F_{\mathrm{SIST}}=F_1F_2\dots F_n=\prod_{i=1}^{n}(1-R_i)$$
+$$\boxed{R_{\mathrm{SIST}}=1-\prod_{i=1}^{n}(1-R_i)=1-(1-R_1)(1-R_2)\dots(1-R_n)}$$
 </body>
 </html>

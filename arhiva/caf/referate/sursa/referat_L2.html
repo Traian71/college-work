@@ -36,104 +36,59 @@ td .katex, th .katex { font-size: 1em; }
 </style></head><body>
 <h1>CAF – Lucrarea 2: Calculul indicatorilor de fiabilitate prin metoda neparametrică</h1><div class="sub">File-Mitita Traian, grupa 441A</div>
 
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> Se copiază tot ce e cu negru. Tabelul mare (31 de rânduri) se scrie integral, e „tabelul de forma…” cerut. Graficele (2 pentru partea 1 și 2 pentru problemă)
-se fac pe <b>hârtie milimetrică</b>, cu scările din casetele gri. Problema e rezolvată cu datele din <i>desfasurarea lucrarii 2.docx</i> de pe Moodle
-(5, 7, 3, 2, 3, 4 defectări), varianta pe care ai lucrat-o și în Excel.</div>
-<h2>1. Scopul lucrării</h2>
-<p>Calculul indicatorilor de fiabilitate ai componentelor electronice pe baza rezultatelor experimentale, prin metoda neparametrică.</p>
+<h2>1. Noțiuni teoretice</h2>
+<p>Estimarea <b>neparametrică</b> se folosește când nu se cunoaște legea de distribuție a timpului de funcționare; valorile obținute nu se
+pot extrapola în afara duratei încercării. n = numărul inițial de produse, r = numărul cumulat de defecte la momentul t,
+n(t) = n − r, Δr(Δt) = defectările din intervalul (t, t+Δt).</p>
+$$\hat F(t)=\frac{r}{n};\qquad \hat R(t)=\frac{n-r}{n};\qquad \hat R(t_1,t_2)=\frac{\hat R(t_2)}{\hat R(t_1)}$$
+$$\hat{\bar f}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n\cdot\Delta t};\qquad \hat{\bar z}(t,t+\Delta t)=\frac{\Delta r(\Delta t)}{n(t)\cdot\Delta t}\qquad[\mathrm{h}^{-1}]$$
+$$\hat t_\alpha:\ \hat F(\hat t_\alpha)=\alpha;\qquad \hat m=\frac{1}{n}\sum_{i=1}^{n}t_i;\qquad \hat D=\frac{1}{n}\sum_{i=1}^{n}(t_i-\hat m)^2;\qquad \hat\sigma=\sqrt{\hat D}$$
 
-<h2>2. Noțiuni teoretice</h2>
-<p><b>Date inițiale.</b> Se face o încercare în laborator pe un eșantion de n componente prelevat aleator din lotul omogen care trebuie
-caracterizat. Rezultatul îl formează momentele t<sub>i</sub> (i = 1…r) la care se defectează componente, după un criteriu de defectare
-precis definit. Componentele defecte se pot înlocui cu altele noi (rar în practică), de unde r ≤ n. Dacă nu există un utilaj care să
-înregistreze automat defectările, toate componentele se măsoară la momentele t<sub>j</sub> și se numără defectele cumulate (cazul lucrării:
-măsurători din 100 în 100 de ore). Identitatea fiecărei componente se păstrează pentru analiza defectelor.</p>
-<p><b>Estimații.</b> Valorile adevărate ale indicatorilor nu se pot calcula, pentru că se cunoaște doar un eșantion; se calculează
-<b>estimații</b>: punctuale (o singură valoare) sau cu <b>interval de încredere</b> (limite θ<sub>inf</sub>, θ<sub>sup</sub> care conțin valoarea adevărată cu
-probabilitatea 1 − α = nivel de încredere). Bilateral simetric: P(θ &lt; θ<sub>inf</sub>) = P(θ &gt; θ<sub>sup</sub>) = α/2; unilateral: P(θ &gt; θ<sub>inf</sub>) = 1 − α.</p>
-<p><b>Estimarea neparametrică</b> se aplică atunci când nu se poate identifica legea de distribuție a timpului de funcționare.
-Valorile obținute <b>nu pot fi extrapolate</b> pentru intervale de timp diferite de durata încercării.</p>
-<p>Notații: n = numărul inițial de produse; r = numărul cumulat de defecte la momentul t; n(t) = n − r = produse în funcționare la t;
-Δr(Δt) = defectări în intervalul (t, t+Δt).</p>
-$$\hat F(t)=\frac{r}{n};\qquad \hat R(t)=1-\hat F(t)=\frac{n-r}{n}$$
-<p class="eq">(dacă ultima defectare coincide cu t: $\hat R=\dfrac{n-r+1}{n+1}$)</p>
-$$\hat{\bar f}(t,t+\Delta t)=\frac{n(t)-n(t+\Delta t)}{n\cdot\Delta t}=\frac{\Delta r(\Delta t)}{n\cdot\Delta t}\quad[\mathrm{h}^{-1}]$$
-$$\hat{\bar z}(t,t+\Delta t)=\frac{n(t)-n(t+\Delta t)}{n(t)\cdot\Delta t}=\frac{\hat{\bar f}(t,t+\Delta t)}{\hat R(t)}\quad[\mathrm{h}^{-1}]$$
-<p>f(t) și z(t) nu se pot estima ca valori instantanee, ci doar ca valori medii, considerate constante pe un interval suficient de mic (t, t+Δt)
-(de aici bara: $\hat{\bar{f}}$, $\hat{\bar{z}}$ = valoare medie estimată).</p>
-$$\hat t_\alpha:\ \hat F(\hat t_\alpha)=\alpha\ \ (\text{momentul la care apar } n\cdot\alpha \text{ defectări});\qquad \hat R(t_1,t_2)=\frac{\hat R(t_2)}{\hat R(t_1)}$$
-$$\hat m=\frac{1}{n}\sum_{i=1}^{n}t_i;\qquad \hat D=\frac{1}{n}\sum_{i=1}^{n}(t_i-\hat m)^2;\qquad \hat\sigma=\sqrt{\hat D}$$
-<p class="eq">(sumele se fac pe <b>toate</b> cele n produse ⇒ e nevoie de o încercare completă)</p>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> căciula ^ = „estimat” (calculat din date). La f și z scrii întâi o bară orizontală peste literă și apoi căciula deasupra barei
-(nu două căciule). Σ se scrie cu i = 1 dedesubt și n deasupra.</div>
-
-<h2>3. Desfășurarea lucrării</h2>
-<h3>(1) Încercare pe n = 1000 de tranzistoare, măsurate din 100 în 100 de ore (Δt = 100 h)</h3>
-<p>1. Indicatorii estimați ($\hat{\bar{f}}$ și $\hat{\bar{z}}$ sunt pe intervalul (t<sub>i</sub>, t<sub>i</sub> + 100 h), în 10<sup>−4</sup> h<sup>−1</sup>):</p>
-<table class="mic">
-<tr><th>$t_i$ (h)</th><th>$r$</th><th>$\Delta r(\Delta t_i)$</th><th>$n(t_i)$</th><th>$\hat F(t_i)$</th><th>$\hat R(t_i)$</th>
-<th>$\hat{\bar f}(t_i,t_i+\Delta t)$<br>$[10^{-4}\,\mathrm{h}^{-1}]$</th><th>$\hat{\bar z}(t_i,t_i+\Delta t)$<br>$[10^{-4}\,\mathrm{h}^{-1}]$</th></tr>
+<h2>2. Desfășurarea lucrării</h2>
+<h3>(1) n = 1000 de tranzistoare, Δt = 100 h</h3>
+<p>1. ($\hat{\bar{f}}$ și $\hat{\bar{z}}$ pe intervalul (t<sub>i</sub>, t<sub>i</sub> + 100 h), în 10<sup>−4</sup> h<sup>−1</sup>)</p>
+<table class="mic" style="page-break-inside: auto">
+<thead><tr><th>$t_i$ (h)</th><th>$r$</th><th>$\Delta r(\Delta t_i)$</th><th>$n(t_i)$</th><th>$\hat F(t_i)$</th><th>$\hat R(t_i)$</th>
+<th>$\hat{\bar f}(t_i,t_i+\Delta t)$<br>$[10^{-4}\,\mathrm{h}^{-1}]$</th><th>$\hat{\bar z}(t_i,t_i+\Delta t)$<br>$[10^{-4}\,\mathrm{h}^{-1}]$</th></tr></thead>
 <tr><td>0</td><td>0</td><td>–</td><td>1000</td><td>0,000</td><td>1,000</td><td>5,00</td><td>5,00</td></tr><tr><td>100</td><td>50</td><td>50</td><td>950</td><td>0,050</td><td>0,950</td><td>4,00</td><td>4,21</td></tr><tr><td>200</td><td>90</td><td>40</td><td>910</td><td>0,090</td><td>0,910</td><td>3,20</td><td>3,52</td></tr><tr><td>300</td><td>122</td><td>32</td><td>878</td><td>0,122</td><td>0,878</td><td>2,50</td><td>2,85</td></tr><tr><td>400</td><td>147</td><td>25</td><td>853</td><td>0,147</td><td>0,853</td><td>2,00</td><td>2,34</td></tr><tr><td>500</td><td>167</td><td>20</td><td>833</td><td>0,167</td><td>0,833</td><td>1,70</td><td>2,04</td></tr><tr><td>600</td><td>184</td><td>17</td><td>816</td><td>0,184</td><td>0,816</td><td>1,60</td><td>1,96</td></tr><tr><td>700</td><td>200</td><td>16</td><td>800</td><td>0,200</td><td>0,800</td><td>1,60</td><td>2,00</td></tr><tr><td>800</td><td>216</td><td>16</td><td>784</td><td>0,216</td><td>0,784</td><td>1,50</td><td>1,91</td></tr><tr><td>900</td><td>231</td><td>15</td><td>769</td><td>0,231</td><td>0,769</td><td>1,40</td><td>1,82</td></tr><tr><td>1000</td><td>245</td><td>14</td><td>755</td><td>0,245</td><td>0,755</td><td>1,50</td><td>1,99</td></tr><tr><td>1100</td><td>260</td><td>15</td><td>740</td><td>0,260</td><td>0,740</td><td>1,40</td><td>1,89</td></tr><tr><td>1200</td><td>274</td><td>14</td><td>726</td><td>0,274</td><td>0,726</td><td>1,40</td><td>1,93</td></tr><tr><td>1300</td><td>288</td><td>14</td><td>712</td><td>0,288</td><td>0,712</td><td>1,30</td><td>1,83</td></tr><tr><td>1400</td><td>301</td><td>13</td><td>699</td><td>0,301</td><td>0,699</td><td>1,40</td><td>2,00</td></tr><tr><td>1500</td><td>315</td><td>14</td><td>685</td><td>0,315</td><td>0,685</td><td>1,30</td><td>1,90</td></tr><tr><td>1600</td><td>328</td><td>13</td><td>672</td><td>0,328</td><td>0,672</td><td>1,30</td><td>1,93</td></tr><tr><td>1700</td><td>341</td><td>13</td><td>659</td><td>0,341</td><td>0,659</td><td>1,30</td><td>1,97</td></tr><tr><td>1800</td><td>354</td><td>13</td><td>646</td><td>0,354</td><td>0,646</td><td>1,40</td><td>2,17</td></tr><tr><td>1900</td><td>368</td><td>14</td><td>632</td><td>0,368</td><td>0,632</td><td>1,20</td><td>1,90</td></tr><tr><td>2000</td><td>380</td><td>12</td><td>620</td><td>0,380</td><td>0,620</td><td>1,20</td><td>1,94</td></tr><tr><td>2100</td><td>392</td><td>12</td><td>608</td><td>0,392</td><td>0,608</td><td>1,30</td><td>2,14</td></tr><tr><td>2200</td><td>405</td><td>13</td><td>595</td><td>0,405</td><td>0,595</td><td>1,20</td><td>2,02</td></tr><tr><td>2300</td><td>417</td><td>12</td><td>583</td><td>0,417</td><td>0,583</td><td>1,30</td><td>2,23</td></tr><tr><td>2400</td><td>430</td><td>13</td><td>570</td><td>0,430</td><td>0,570</td><td>1,40</td><td>2,46</td></tr><tr><td>2500</td><td>444</td><td>14</td><td>556</td><td>0,444</td><td>0,556</td><td>1,60</td><td>2,88</td></tr><tr><td>2600</td><td>460</td><td>16</td><td>540</td><td>0,460</td><td>0,540</td><td>2,00</td><td>3,70</td></tr><tr><td>2700</td><td>480</td><td>20</td><td>520</td><td>0,480</td><td>0,520</td><td>2,50</td><td>4,81</td></tr><tr><td>2800</td><td>505</td><td>25</td><td>495</td><td>0,505</td><td>0,495</td><td>3,00</td><td>6,06</td></tr><tr><td>2900</td><td>535</td><td>30</td><td>465</td><td>0,535</td><td>0,465</td><td>4,00</td><td>8,60</td></tr><tr><td>3000</td><td>575</td><td>40</td><td>425</td><td>0,575</td><td>0,425</td><td>–</td><td>–</td></tr>
 </table>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> în coloanele lui f și z numerele sunt deja înmulțite cu 10<sup>4</sup>: scrii unitatea [10<sup>−4</sup> h<sup>−1</sup>] în capul coloanei, ca aici, nu la fiecare valoare.</div>
-<p>Exemplu de calcul (t = 500 h):</p>
-$$\hat F(500)=\frac{167}{1000}=0{,}167;\qquad \hat R(500)=\frac{833}{1000}=0{,}833$$
-$$\hat{\bar f}(500,600)=\frac{833-816}{1000\cdot100}=1{,}7\cdot10^{-4}\,\mathrm{h}^{-1};\qquad \hat{\bar z}(500,600)=\frac{17}{833\cdot100}=2{,}04\cdot10^{-4}\,\mathrm{h}^{-1}$$
-<p>2., 3. Graficele F(t), R(t) și f(t), z(t) sunt pe foile milimetrice anexate. Rata defectărilor are forma de „cadă de baie”: scade la
-început (defectări timpurii, până la ≈ 500 h), este aproximativ constantă ≈ 2·10<sup>−4</sup> h<sup>−1</sup> între 500 și 2400 h (defectări
-aleatoare, perioada de viață utilă) și crește după 2500 h (defectări de uzură).</p>
-<p>4. Cuantilele ($\hat{t}$<sub>α</sub> = momentul la care s-au defectat n·α tranzistoare):</p>
-<ul>
-<li>α = 0,1: n·α = 100; r(200) = 90 &lt; 100 &lt; r(300) = 122 ⇒ $\hat t_{0{,}1}\in(200,\,300)\ \mathrm{h}$; prin interpolare liniară
-$$\hat t_{0{,}1}\approx 200+\frac{100-90}{122-90}\cdot100=\boxed{231\ \mathrm{h}}$$</li>
-<li>α = 0,5: n·α = 500; r(2700) = 480 &lt; 500 &lt; r(2800) = 505 ⇒
-$$\hat t_{0{,}5}\approx 2700+\frac{500-480}{505-480}\cdot100=\boxed{2780\ \mathrm{h}}$$</li>
-<li>α = 0,9: n·α = 900, dar până la 3000 h s-au defectat doar 575 ⇒ <span class="rez">$\hat t_{0{,}9}$ nu se poate determina</span> (nu se extrapolează).</li>
-</ul>
+<p>2., 3. Graficele sunt pe hârtia milimetrică.</p>
+<p>4. Cuantile:</p>
+<p class="eq">$\hat t_{0{,}1}$: r(200) = 90 &lt; 100 &lt; r(300) = 122 ⇒</p>
+$$\hat t_{0{,}1}\approx 200+\frac{100-90}{122-90}\cdot100=\boxed{231\ \mathrm{h}}$$
+<p class="eq">$\hat t_{0{,}5}$: r(2700) = 480 &lt; 500 &lt; r(2800) = 505 ⇒</p>
+$$\hat t_{0{,}5}\approx 2700+\frac{500-480}{505-480}\cdot100=\boxed{2780\ \mathrm{h}}$$
+<p class="eq">$\hat t_{0{,}9}$: la 3000 h s-au defectat doar 575 &lt; 900 ⇒ <span class="rez">nu se poate determina</span></p>
 <p>5.</p>
 $$\hat R(500,\,1500)=\frac{\hat R(1500)}{\hat R(500)}=\frac{0{,}685}{0{,}833}=\boxed{0{,}822}$$
-<p class="eq">(probabilitatea ca un tranzistor care funcționa la 500 h să funcționeze și la 1500 h).</p>
-<p>6. $\hat{m}$, $\hat{D}$, $\hat{\sigma}$: încercarea s-a oprit la 3000 h, când doar r = 575 din cele 1000 de tranzistoare se defectaseră;
-momentele de defectare ale celorlalte 425 nu se cunosc ⇒ <span class="rez">$\hat{m}$, $\hat{D}$, $\hat{\sigma}$ nu se pot estima neparametric</span>
-(formulele cer toate cele n momente). Orientativ, luând defectările la mijlocul intervalelor (50, 150, …, 2950 h):</p>
-$$\sum \Delta r\cdot t_{\text{mijloc}}=803\,350\ \mathrm{h};\quad \text{media celor 575 defectate}=\frac{803\,350}{575}\approx 1397\ \mathrm{h}$$
-$$\text{pentru tot lotul: } \frac{803\,350+425\cdot3000}{1000}\approx 2078\ \mathrm{h}$$
-<p class="eq">(valoare subestimată: cele 425 de tranzistoare rămase au fost socotite la 3000 h, deși încă funcționau, deci m real e mai mare).</p>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> La punctul 6 răspunsul corect pentru profesor este „nu se poate estima neparametric (încercare trunchiată)”: exact asta scrie el în feedback-ul
-de la grila finală din 2021 (din Drive). Rândul „Orientativ…” arată că știi și ce ar da calculul.</div>
+<p>6. $\hat{m}$, $\hat{D}$, $\hat{\sigma}$: <span class="rez">nu se pot estima neparametric</span> (încercare trunchiată: la 3000 h mai funcționau 425 de tranzistoare).</p>
+
 <h3>(2) Problemă: n = 200 tranzistoare, încercare trunchiată fără înlocuire, 1000 h</h3>
 <table class="mic">
 <tr><th>Interval (h)</th><th>$\Delta t$</th><th>$\Delta r$</th><th>$n(t)$</th><th>$n(t+\Delta t)$</th><th>r cumulat</th><th>$\hat R(t+\Delta t)$</th><th>$\hat{\bar z}(t,t+\Delta t)\ [\mathrm{h}^{-1}]$</th></tr>
 <tr><td>0 – 100</td><td>100</td><td>5</td><td>200</td><td>195</td><td>5</td><td>0,975</td><td>2,50·10<sup>−4</sup></td></tr><tr><td>100 – 200</td><td>100</td><td>7</td><td>195</td><td>188</td><td>12</td><td>0,940</td><td>3,59·10<sup>−4</sup></td></tr><tr><td>200 – 400</td><td>200</td><td>3</td><td>188</td><td>185</td><td>15</td><td>0,925</td><td>7,98·10<sup>−5</sup></td></tr><tr><td>400 – 600</td><td>200</td><td>2</td><td>185</td><td>183</td><td>17</td><td>0,915</td><td>5,41·10<sup>−5</sup></td></tr><tr><td>600 – 800</td><td>200</td><td>3</td><td>183</td><td>180</td><td>20</td><td>0,900</td><td>8,20·10<sup>−5</sup></td></tr><tr><td>800 – 1000</td><td>200</td><td>4</td><td>180</td><td>176</td><td>24</td><td>0,880</td><td>1,11·10<sup>−4</sup></td></tr>
 </table>
-$$\hat F(200)=\frac{r(200)}{n}=\frac{12}{200}=\boxed{0{,}06}\quad\text{(funcția de repartiție, adimensională)}$$
-$$\hat R(600)=\frac{n-r(600)}{n}=\frac{200-17}{200}=\boxed{0{,}915}\quad\text{(funcția de fiabilitate, adimensională)}$$
-<p class="eq">$\hat{F}$(1500): încercarea s-a oprit la 1000 h ⇒ <span class="rez">nu se poate estima</span> (nu se extrapolează)</p>
-$$\hat{\bar f}(200,\,400)=\frac{\Delta r}{n\cdot\Delta t}=\frac{3}{200\cdot200}=\boxed{7{,}5\cdot10^{-5}\,\mathrm{h}^{-1}}\quad\text{(densitatea de probabilitate medie)}$$
-$$\hat{\bar z}(100,\,600)=\frac{n(100)-n(600)}{n(100)\cdot\Delta t}=\frac{195-183}{195\cdot500}=\boxed{1{,}23\cdot10^{-4}\,\mathrm{h}^{-1}}$$
-<p class="eq">(rata medie a defectărilor)</p>
-$$\hat{\bar z}(200,\,600)=\frac{n(200)-n(600)}{n(200)\cdot\Delta t}=\frac{188-183}{188\cdot400}=\boxed{6{,}65\cdot10^{-5}\,\mathrm{h}^{-1}}$$
-<p class="eq">$\hat{m}$, $\hat{\sigma}$: la 1000 h funcționau încă 176 din 200 de tranzistoare ⇒ <span class="rez">nu se pot estima neparametric</span></p>
-<p class="eq">$\hat t_{0{,}05}$: n·α = 10 defectări; r(100) = 5 &lt; 10 &lt; r(200) = 12 ⇒ $\hat t_{0{,}05}\in(100,\,200)\ \mathrm{h}$, prin interpolare:</p>
-$$\hat t_{0{,}05}\approx 100+\frac{10-5}{12-5}\cdot100\approx\boxed{171\ \mathrm{h}}$$
-<p class="eq">$\hat t_{0{,}1}$: n·α = 20 defectări; r(800) = 20 ⇒ $\boxed{\hat t_{0{,}1}=800\ \mathrm{h}}$</p>
-<p class="eq">$\hat t_{0{,}2}$: n·α = 40 defectări, dar până la 1000 h s-au defectat doar 24 ⇒ <span class="rez">nu se poate determina</span></p>
-<p>(2) Graficele $\hat{R}$(t) și $\hat{\bar{z}}$(t) sunt pe foaia milimetrică anexată: R scade repede în primele 200 h, apoi încet; z este mare în
-primele 200 h (defectări timpurii) și apoi mică, aproximativ constantă.</p>
+$$\hat F(200)=\frac{12}{200}=\boxed{0{,}06};\qquad \hat R(600)=\frac{200-17}{200}=\boxed{0{,}915}$$
+<p class="eq">$\hat{F}$(1500): <span class="rez">nu se poate estima</span> (încercarea s-a oprit la 1000 h)</p>
+$$\hat{\bar f}(200,\,400)=\frac{3}{200\cdot200}=\boxed{7{,}5\cdot10^{-5}\,\mathrm{h}^{-1}}$$
+$$\hat{\bar z}(100,\,600)=\frac{195-183}{195\cdot500}=\boxed{1{,}23\cdot10^{-4}\,\mathrm{h}^{-1}}$$
+$$\hat{\bar z}(200,\,600)=\frac{188-183}{188\cdot400}=\boxed{6{,}65\cdot10^{-5}\,\mathrm{h}^{-1}}$$
+<p class="eq">$\hat{m}$, $\hat{\sigma}$: <span class="rez">nu se pot estima neparametric</span> (la 1000 h mai funcționau 176 de tranzistoare)</p>
+<p class="eq">$\hat t_{0{,}05}$: r(100) = 5 &lt; 10 &lt; r(200) = 12 ⇒</p>
+$$\hat t_{0{,}05}\approx100+\frac{10-5}{12-5}\cdot100\approx\boxed{171\ \mathrm{h}}$$
+<p class="eq">$\hat t_{0{,}1}$: r(800) = 20 = n·α ⇒ $\boxed{\hat t_{0{,}1}=800\ \mathrm{h}}$; &nbsp;
+$\hat t_{0{,}2}$: la 1000 h s-au defectat doar 24 &lt; 40 ⇒ <span class="rez">nu se poate determina</span></p>
+<p>(2) Graficele $\hat{R}$(t) și $\hat{\bar{z}}$(t) sunt pe hârtia milimetrică.</p>
 
 <h2 class="pb">Grafice (pe hârtie milimetrică)</h2>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 1 – F(t) și R(t) pe același grafic:</b> axa t de la 0 la 3000 h, scara <b>1 cm = 200 h</b> (15 cm); axa verticală de la 0 la 1,
-<b>1 cm = 0,1</b> (10 cm). Pui punctele (t<sub>i</sub>, F̂) și (t<sub>i</sub>, R̂) din tabel (31 + 31 de puncte) și le unești; cele două curbe sunt simetrice față de 0,5.</div>
-<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2_F_R.png" style="width:78%"><div class="cap">Model grafic 1 (la scară)</div></div>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 2 – f(t) și z(t) pe același grafic:</b> axa t ca la graficul 1; axa verticală de la 0 la 9·10<sup>−4</sup> h<sup>−1</sup>,
-<b>1 cm = 1·10<sup>−4</sup> h<sup>−1</sup></b> (9 cm). Fiecare valoare e media pe un interval, așa că punctul se pune la <b>mijlocul intervalului</b>
-(50, 150, 250, … 2950 h) și punctele se unesc. Se vede „cada de baie” la z(t).</div>
-<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2_f_z.png" style="width:78%"><div class="cap">Model grafic 2 (la scară)</div></div>
-<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 3 – problema, R(t):</b> axa t 0…1000 h, <b>1 cm = 100 h</b>; axa R de la 0,86 la 1 (nu de la 0, altfel nu se vede nimic),
-<b>1 cm = 0,02</b> (7 cm). Puncte: (0; 1), (100; 0,975), (200; 0,94), (400; 0,925), (600; 0,915), (800; 0,90), (1000; 0,88).
-<b>Grafic 4 – problema, z(t):</b> axa t la fel; axa z de la 0 la 4·10<sup>−4</sup> h<sup>−1</sup>, <b>1 cm = 0,5·10<sup>−4</sup></b> (8 cm).
-Intervalele au lungimi diferite, deci z se desenează ca <b>trepte</b> (segment orizontal pe fiecare interval) cu valorile din tabelul problemei.</div>
-<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2P_R.png" style="width:52%"><div class="cap">Model grafic 3</div></div>
-<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2P_z.png" style="width:52%"><div class="cap">Model grafic 4</div></div>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 1 – F(t) și R(t):</b> axa t 0…3000 h, <b>1 cm = 200 h</b>; axa verticală 0…1, <b>1 cm = 0,1</b>. Puncte (t<sub>i</sub>, F̂) și (t<sub>i</sub>, R̂) din tabel.</div>
+<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2_F_R.png" style="width:70%"><div class="cap">Model grafic 1 (la scară)</div></div>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 2 – f(t) și z(t):</b> axa t ca la graficul 1; axa verticală 0…9·10<sup>−4</sup> h<sup>−1</sup>, <b>1 cm = 1·10<sup>−4</sup> h<sup>−1</sup></b>.
+Punctul se pune la <b>mijlocul intervalului</b> (50, 150, …, 2950 h).</div>
+<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2_f_z.png" style="width:70%"><div class="cap">Model grafic 2 (la scară)</div></div>
+<div class="nota"><b class="t">Pentru tine (nu se copiază):</b> <b>Grafic 3 – problema, R(t):</b> axa t 0…1000 h, <b>1 cm = 100 h</b>; axa R 0,86…1, <b>1 cm = 0,02</b>.
+<b>Grafic 4 – problema, z(t):</b> axa t la fel; axa z 0…4·10<sup>−4</sup> h<sup>−1</sup>, <b>1 cm = 0,5·10<sup>−4</sup></b>; z se desenează în <b>trepte</b> (câte un segment orizontal pe fiecare interval).</div>
+<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2P_R.png" style="width:48%"><div class="cap">Model grafic 3</div></div>
+<div class="model"><img src="file:///C:/Users/tfm14/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/f99b4589-353b-4923-ac91-e40e38187bab/fff89534-ae43-417d-85bc-58663ffed196/scratch-2026-12-12-e5887e/repo/arhiva/caf/referate/sursa/grafice/L2P_z.png" style="width:48%"><div class="cap">Model grafic 4</div></div>
 
 </body></html>

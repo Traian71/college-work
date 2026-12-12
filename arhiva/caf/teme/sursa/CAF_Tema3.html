@@ -14,15 +14,10 @@
   .katex-display { margin: 4px 0 4px 24px; text-align: left; }
   .katex-display > .katex { text-align: left; }
   table.bl { border-collapse: collapse; margin: 2px 0 2px 24px; }
-  table.bl td { padding: 1px 14px 1px 0; vertical-align: middle; }
-  .ind { background: #e6e6e6; border-left: 3px solid #888; font-size: 10.5pt; line-height: 1.3;
-         padding: 3px 8px; margin: 4px 0 6px 24px; }
-  .ind::before { content: "Indicație (nu se copiază): "; font-weight: bold; }
-  .ind .katex { font-size: 1.05em; }
+  table.bl td { padding: 1px 12px 1px 0; vertical-align: middle; white-space: nowrap; }
   .cols { display: flex; gap: 60px; margin-left: 24px; }
   .cols ol { margin: 2px 0; padding-left: 22px; }
   svg text { font-family: "Times New Roman", serif; font-size: 15px; }
-  .pb { page-break-before: always; }
 </style>
 </head>
 <body>
@@ -30,19 +25,17 @@
 <div class="sub">File-Mitita Traian, grupa 441A</div>
 
 <h2>a.</h2>
-<p>Notez blocurile serie-paralel din diagramă și nodurile N1…N6:</p>
 <table class="bl">
   <tr><td>1: (B–C) ∥ D, între N1 și N2</td><td>$R_1=R_BR_C+R_D-R_BR_CR_D$</td></tr>
   <tr><td>2: E–F, între N1 și N3</td><td>$R_2=R_ER_F$</td></tr>
-  <tr><td>3: G–H (punte), între N2 și N3</td><td>$R_3=R_GR_H$</td></tr>
+  <tr><td>3: G–H, între N2 și N3</td><td>$R_3=R_GR_H$</td></tr>
   <tr><td>4: (I–J) ∥ (K–L), între N2 și N4</td><td>$R_4=R_IR_J+R_KR_L-R_IR_JR_KR_L$</td></tr>
   <tr><td>5: M ∥ (N–O), între N3 și N5</td><td>$R_5=R_M+R_NR_O-R_MR_NR_O$</td></tr>
-  <tr><td>6: P (punte), între N4 și N5</td><td>$R_6=R_P$</td></tr>
+  <tr><td>6: P, între N4 și N5</td><td>$R_6=R_P$</td></tr>
   <tr><td>7: Q ∥ R, între N4 și N6</td><td>$R_7=R_Q+R_R-R_QR_R$</td></tr>
   <tr><td>8: S–T, între N5 și N6</td><td>$R_8=R_SR_T$</td></tr>
   <tr><td>9: (U–V) ∥ W ∥ X ∥ (Y–Z)</td><td>$R_9=1-(1-R_UR_V)(1-R_W)(1-R_X)(1-R_YR_Z)$</td></tr>
 </table>
-
 <svg width="620" height="188" viewBox="0 0 660 200" style="margin-left:12px">
   <g stroke="#000" stroke-width="1.4" fill="none">
     <circle cx="14" cy="100" r="4"/><line x1="18" y1="100" x2="50" y2="100"/>
@@ -69,50 +62,24 @@
     <text x="14" y="128">IN</text><text x="640" y="128">OUT</text>
   </g>
 </svg>
-
-<p>A și blocul 9 sunt în serie cu structura dintre N1 și N6, care este nedecompozabilă (are două punți: 3 și 6):</p>
-$$R_{\mathrm{SIST}}=R_A\cdot R_{\mathrm{NED}}\cdot R_9$$
-<p><b>Formula probabilității totale (Bayes)</b>, element „cheie” P (blocul 6):</p>
-$$R_{\mathrm{NED}}=R_P\cdot P(S/P)+(1-R_P)\cdot P(S/\overline{P})$$
-<div class="ind">$P(S/P)$ = probabilitatea ca sistemul să funcționeze știind că P funcționează; $P(S/\overline{P})$ = știind că P e defect
-(bara de deasupra lui P = „P defect”). E aceeași notație ca în Cursul 5.</div>
-
-<p><b>Cazul 1: P funcționează</b> ⇒ N4 și N5 devin un singur nod. Rămâne o punte (1, 2, 3, 4, 5) în serie cu 7 ∥ 8.
-Aplic din nou formula probabilității totale, cu elementul cheie 3 (G–H):</p>
-<p style="margin-left:24px">– 3 bun (N2 = N3): (1 ∥ 2) serie (4 ∥ 5) $\;\Rightarrow\;(R_1+R_2-R_1R_2)(R_4+R_5-R_4R_5)$</p>
-<p style="margin-left:24px">– 3 defect: (1–4) ∥ (2–5) $\;\Rightarrow\;R_1R_4+R_2R_5-R_1R_2R_4R_5$</p>
+$$R_{\mathrm{SIST}}=R_A\cdot R_{\mathrm{NED}}\cdot R_9,\qquad R_{\mathrm{NED}}=R_P\cdot P(S/P)+(1-R_P)\cdot P(S/\overline{P})$$
+<p><b>P funcționează</b> (N4 = N5), element cheie 3:</p>
+<p style="margin-left:24px">3 bun: (1 ∥ 2)–(4 ∥ 5); &nbsp; 3 defect: (1–4) ∥ (2–5)</p>
 $$P(S/P)=\big[R_3(R_1+R_2-R_1R_2)(R_4+R_5-R_4R_5)\;+$$
 $$+\;(1-R_3)(R_1R_4+R_2R_5-R_1R_2R_4R_5)\big]\cdot(R_7+R_8-R_7R_8)$$
-
-<p><b>Cazul 2: P defect</b> ⇒ ramurile devin 4–7 (serie) și 5–8 (serie). Rămâne o punte cu elementul cheie 3:</p>
-<p style="margin-left:24px">– 3 bun: (1 ∥ 2) serie (4–7 ∥ 5–8) $\;\Rightarrow\;(R_1+R_2-R_1R_2)(R_4R_7+R_5R_8-R_4R_5R_7R_8)$</p>
-<p style="margin-left:24px">– 3 defect: (1–4–7) ∥ (2–5–8) $\;\Rightarrow\;R_1R_4R_7+R_2R_5R_8-R_1R_2R_4R_5R_7R_8$</p>
+<p><b>P defect</b> (ramurile 4–7 și 5–8), element cheie 3:</p>
+<p style="margin-left:24px">3 bun: (1 ∥ 2)–(4–7 ∥ 5–8); &nbsp; 3 defect: (1–4–7) ∥ (2–5–8)</p>
 $$P(S/\overline{P})=R_3(R_1+R_2-R_1R_2)(R_4R_7+R_5R_8-R_4R_5R_7R_8)\;+$$
 $$+\;(1-R_3)(R_1R_4R_7+R_2R_5R_8-R_1R_2R_4R_5R_7R_8)$$
-
-<p><b>Rezultat:</b></p>
 $$\boxed{\begin{aligned}R_{\mathrm{SIST}}=\;&R_A\cdot\big[R_P\cdot P(S/P)+(1-R_P)\cdot P(S/\overline{P})\big]\;\cdot\\ &\cdot\big[1-(1-R_UR_V)(1-R_W)(1-R_X)(1-R_YR_Z)\big]\end{aligned}}$$
-<p style="margin-left:24px">cu $R_1\dots R_8$, $P(S/P)$ și $P(S/\overline{P})$ de mai sus.</p>
-
-<p><b>Altă metodă: transfigurări triunghi → stea</b></p>
-<p>Pentru elemente de înaltă fiabilitate ($F_i\ll 1$), cu $F=1-R$ și relațiile aproximative</p>
-$$F_1\cong F_{12}F_{31};\qquad F_2\cong F_{23}F_{12};\qquad F_3\cong F_{31}F_{23}$$
-<p style="margin-left:24px">– triunghiul N1–N2–N3 (laturile 1, 2, 3) se transformă în stea cu centrul O:
-$\;F_{O-N1}\cong F_1F_2,\;\; F_{O-N2}\cong F_1F_3,\;\; F_{O-N3}\cong F_2F_3$;</p>
-<p style="margin-left:24px">– apare triunghiul O–N4–N5 (laturile O–N2–4, O–N3–5 și 6), care se transformă la fel în stea;</p>
-<p style="margin-left:24px">– rezultă o structură serie-paralel, care se calculează direct.</p>
-<p>(Se mai pot folosi și enumerarea stărilor sistemului sau metoda legăturilor / tăieturilor minimale.)</p>
-<div class="ind">$F_{12}$ = probabilitatea de defectare a laturii triunghiului dintre nodurile 1 și 2; $F_1$ = a brațului stelei care
-ajunge în nodul 1 (relațiile sunt cele din Cursul 5, „Transfigurări triunghi – stea”). $\ll$ = „mult mai mic decât”,
-$\cong$ = „aproximativ egal”.</div>
+<p><b>Altă metodă:</b> transfigurarea triunghi → stea (triunghiul N1–N2–N3, apoi triunghiul format cu N4–N5), după care
+rămâne o structură serie-paralel.</p>
 
 <h2>b.</h2>
-<p><b>Legătura (calea) minimală</b> = mulțime de elemente a căror bună funcționare asigură buna funcționare a sistemului
-și în care nu există o submulțime de elemente a căror funcționare singură să ducă la buna funcționare a sistemului
-(în graful de fiabilitate: drum de la IN la OUT în care fiecare nod este parcurs o singură dată).</p>
-<p><b>Tăietura</b> = mulțime de elemente a căror defectare conduce la defectarea sistemului, indiferent de starea celorlalte.
-<b>Tăietura minimală</b> = tăietura în care nu există o submulțime de elemente a căror defectare singură să ducă la
-defectarea sistemului.</p>
+<p><b>Legătura minimală</b> = mulțime de elemente a căror bună funcționare asigură buna funcționare a sistemului și care nu conține
+o submulțime cu aceeași proprietate.</p>
+<p><b>Tăietura minimală</b> = mulțime de elemente a căror defectare duce la defectarea sistemului și care nu conține o submulțime
+cu aceeași proprietate.</p>
 <div class="cols">
 <div>
 <p><b>Legături minimale:</b></p>
@@ -141,6 +108,5 @@ defectarea sistemului.</p>
 </ol>
 </div>
 </div>
-<div class="ind">la tăieturi, fiecare literă are bara ei (= elementul e defect); nu trage o bară lungă peste tot grupul.</div>
 </body>
 </html>

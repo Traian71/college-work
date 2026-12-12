@@ -22,22 +22,17 @@
 <h1>CAF – Tema 4</h1>
 <div class="sub">File-Mitita Traian, grupa 441A</div>
 
-<p><b>Metoda aleasă:</b> AMDEC (FMEA) – analiza modurilor de defectare și a consecințelor acestora.</p>
-<p><b>Exemplul:</b> FMEA pentru un bancomat (ATM), funcția „eliberează clientului suma de bani cerută”. Exemplul de
-bancomat apare pe site-ul ASQ (American Society for Quality), în pagina despre FMEA; notele S, O, D de mai jos le-am
-estimat eu, pe scara 1–10.</p>
+<p><b>Metoda:</b> AMDEC (FMEA). <b>Exemplul:</b> bancomat, funcția „eliberează suma cerută” (exemplu de pe site-ul ASQ, pagina despre FMEA).</p>
 
-<h2>1. Etapele metodei, aplicate pe exemplu</h2>
+<h2>1. Etapele metodei</h2>
 <ol>
-  <li><b>Definirea sistemului și a funcțiilor.</b> Sistem: bancomatul; funcția analizată: eliberarea sumei cerute.</li>
-  <li><b>Identificarea modurilor de defectare</b> (abordare directă: de la defectări spre efecte):
-    nu eliberează bani; eliberează mai mulți bani decât trebuie; eliberează banii foarte târziu.</li>
-  <li><b>Efectele fiecărui mod de defectare</b> și nota de <b>gravitate S</b> (severity).</li>
-  <li><b>Cauzele</b> fiecărui mod de defectare și nota de <b>apariție O</b> (occurrence).</li>
-  <li><b>Controalele existente</b> și nota de <b>detecție D</b> (cât de greu se detectează înainte să ajungă la client;
-    10 = nu se detectează).</li>
-  <li><b>Calculul criticității:</b> RPN = S · O · D (risk priority number) și ierarhizarea defectărilor.</li>
-  <li><b>Acțiuni corective</b> pentru RPN-urile mari, apoi recalcularea RPN.</li>
+  <li>Definirea sistemului și a funcției: bancomatul, eliberarea sumei cerute.</li>
+  <li>Identificarea modurilor de defectare: nu eliberează bani; eliberează prea mulți bani; eliberează foarte târziu.</li>
+  <li>Efectele fiecărui mod și nota de gravitate S.</li>
+  <li>Cauzele și nota de apariție O.</li>
+  <li>Controalele existente și nota de detecție D (10 = nu se detectează).</li>
+  <li>Criticitatea: RPN = S · O · D și ierarhizarea.</li>
+  <li>Acțiuni corective și recalcularea RPN.</li>
 </ol>
 
 <table>
@@ -46,36 +41,25 @@ estimat eu, pe scara 1–10.</p>
     <td>bancomat fără numerar</td><td class="n">5</td><td>monitorizare internă a numerarului</td><td class="n">5</td><td class="n">200</td></tr>
 <tr><td>blocarea mecanismului de eliberare</td><td class="n">3</td><td>niciunul</td><td class="n">8</td><td class="n">192</td></tr>
 <tr><td>cădere de tensiune în timpul tranzacției</td><td class="n">2</td><td>niciunul</td><td class="n">10</td><td class="n">160</td></tr>
-<tr><td rowspan="2">Eliberează prea mulți bani</td><td rowspan="2">pierdere pentru bancă, diferențe la închiderea casei</td><td class="n" rowspan="2">6</td>
+<tr><td rowspan="2">Eliberează prea mulți bani</td><td rowspan="2">pierdere pentru bancă</td><td class="n" rowspan="2">6</td>
     <td>bancnote lipite între ele</td><td class="n">3</td><td>senzor de grosime a bancnotei</td><td class="n">7</td><td class="n">126</td></tr>
 <tr><td>bancnote puse greșit în casete</td><td class="n">2</td><td>verificare la încărcare</td><td class="n">7</td><td class="n">84</td></tr>
 <tr><td>Eliberează foarte târziu</td><td>client nemulțumit</td><td class="n">3</td><td>legătura cu banca e lentă</td><td class="n">7</td>
     <td>monitorizarea rețelei</td><td class="n">4</td><td class="n">84</td></tr>
 </table>
 
-<p><b>Ierarhizare:</b> 200 &gt; 192 &gt; 160 &gt; 126 &gt; 84, deci prioritare sunt cauzele modului „nu eliberează bani”.</p>
-<p><b>Acțiuni corective propuse:</b></p>
-<ul>
-  <li>lipsa numerarului: alarmă automată la nivel minim + realimentare programată → O scade de la 5 la 2,
-    RPN = 8 · 2 · 5 = 80;</li>
-  <li>blocarea mecanismului: mentenanță preventivă și autotest la pornire → D scade de la 8 la 4, RPN = 8 · 3 · 4 = 96;</li>
-  <li>căderea de tensiune: sursă neîntreruptibilă (UPS) care permite terminarea tranzacției → O scade la 1, RPN = 80;</li>
-  <li>bancnote lipite: al doilea senzor (dublă verificare) → D scade la 3, RPN = 54.</li>
-</ul>
+<p><b>Ierarhizare:</b> 200 &gt; 192 &gt; 160 &gt; 126 &gt; 84 ⇒ prioritar e modul „nu eliberează bani”.</p>
+<p><b>Acțiuni corective:</b> alarmă la nivel minim de numerar (O: 5 → 2, RPN = 80); mentenanță preventivă și autotest (D: 8 → 4, RPN = 96);
+UPS (O: 2 → 1, RPN = 80); al doilea senzor de grosime (D: 7 → 3, RPN = 54).</p>
 
-<h2>2. Comentariu și avantajele metodei</h2>
+<h2>2. Comentariu și avantaje</h2>
 <ul>
-  <li>Este o metodă <b>sistematică</b>: se iau pe rând toate funcțiile și toate modurile de defectare, deci e greu să
-    scape o defectare importantă.</li>
-  <li>Se poate face <b>încă din proiectare</b> (analiză apriori), când corecturile costă puțin.</li>
-  <li><b>RPN-ul ierarhizează riscurile</b>, așa că resursele se îndreaptă întâi spre defectările cele mai critice
-    (în exemplu: lipsa numerarului, nu întârzierea).</li>
-  <li>Duce direct la <b>acțiuni corective concrete</b>, iar efectul lor se vede prin recalcularea RPN (200 → 80).</li>
-  <li>Formatul tabelar e ușor de citit și rămâne ca documentație pentru produsele următoare; tabelul servește și
-    ca punct de plecare pentru un arbore de defectare (cursul spune că AMDEC e prima etapă a acestei metode).</li>
-  <li>Comentariu: FMEA analizează defectările <b>pe rând</b>, nu combinațiile lor (de exemplu lipsă de numerar
-    <i>și</i> cădere de tensiune); pentru combinații se folosește metoda arborilor de defectare. Notele S, O, D sunt
-    și ele subiective, depind de echipa care face analiza.</li>
+  <li>metodă sistematică: se analizează pe rând toate modurile de defectare;</li>
+  <li>se poate aplica încă din proiectare, când corecturile costă puțin;</li>
+  <li>RPN-ul ierarhizează riscurile și arată unde trebuie intervenit întâi;</li>
+  <li>efectul acțiunilor corective se vede direct (RPN 200 → 80).</li>
 </ul>
+<p>Comentariu: FMEA tratează defectările pe rând, nu combinațiile lor (pentru acestea se folosesc arborii de defectare), iar notele
+S, O, D sunt subiective.</p>
 </body>
 </html>

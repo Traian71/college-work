@@ -37,3 +37,10 @@
   bara sub căciulă, integrale/Σ/∏ cu limite sus-jos, exp(…) în loc de exponent pe mai multe niveluri.
 - Atenție la build: o formulă mai lată decât foaia face ca Edge să micșoreze toată pagina (verificare: titlul trebuie să iasă la
   15,5 pt; `KATEX_RAPORT=1` pune în titlul PDF-ului formulele prea late, care se rup apoi pe două rânduri).
+
+## Varianta scurtă (12 dec 2026, cererea lui Traian)
+- „Exact ce a cerut profesorul.” Moodle cere teorie + parte aplicativă + răspunsuri la întrebări, deci au rămas toate trei, dar:
+  fără „Scopul lucrării”, teorie redusă la definițiile/formulele folosite, fără comentarii și exemple de calcul în plus, răspunsuri
+  de 1–3 rânduri. L2: m̂/D̂/σ̂ doar „nu se pot estima” (fără valorile orientative). L3: tabelul copiat are doar i, t, F̂, R̂;
+  coordonatele transformate sunt în caseta gri (doar dacă nu printează hârtiile). L5: **bonusul RDF 2000 (6, 7) a fost scos**
+  (e în istoricul git, commit 9273f0b, dacă îl vrea). Casete gri doar pentru scările graficelor și explicația 0,9814 de la L4.
