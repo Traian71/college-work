@@ -1,177 +1,77 @@
 ## 1. Calitatea și laturile ei
 
-### Calitatea
+> ★ **A picat la grile:** **conformitatea este latura statică a calității** (nu dinamică, nu „identice”). **Securitatea și siguranța în funcționare sunt concepte diferite**, iar **securitatea este componenta dinamică a siguranței în funcționare** (bifează ambele).
 
-- **Calitatea** = „ansamblul caracteristicilor unui sistem / serviciu care-i conferă aptitudinea de a satisface necesitățile exprimate/implicite.”
-- Altă formulare: calitatea evidențiază „**gradul în care un sistem își îndeplinește funcțiunea cerută**”, cu respectarea unor **constrângeri** funcționale, tehnice, tehnologice, socio-economice, ambientale ș.a.
-- Constrângerile sunt evidențiate prin **standarde / normative**; respectarea lor este verificată printr-un **proces de certificare**.
-- Calitatea contează pentru succesul companiei alături de **performanțele tehnice, cererea pe piață și cost**; beneficiarul judecă **raportul calitate/preț**. Este o problemă **tehnică** (asigurare, control), dar și **managerială, tehnologică, de certificare**.
-- Analiza se face pe **întreg ciclul de viață al produsului (CVP)**. **SR ISO/TS 14048:2005** îl definește ca „etape consecutive și intercorelate ale unui sistem / produs, de la achiziția materiilor prime / componentelor până la casarea / eliminarea finală”.
+### Schema laturilor calității (de știut)
 
-### Laturile calității (schema-cheie)
-
-| Momentul | Latura | Engleză / franceză |
-|---|---|---|
-| la t = 0 | **Conformitate** (latura **statică**) | conformity / conformité |
-| în timp | **Fiabilitate** | reliability / fiabilité |
-| în timp | **Mentenabilitate** | maintainability / maintenabilité |
-| în timp | **Securitate** | safety, security / sécurité |
-
-- **Fiabilitate + mentenabilitate ⇒ Disponibilitate** (availability).
-- Laturile dinamice, în interacțiune ⇒ **Siguranța în funcționare** (dependability / sûreté de fonctionnement).
-
-### Definiții de reținut cuvânt cu cuvânt
-
-- **Conformitatea** = calitatea la momentul **t = 0**, când sistemul este livrat beneficiarului. Este **latura statică** a calității.
-- **Fiabilitatea** = „**probabilitatea** ca un sistem (considerat în sens larg: componentă, bloc funcțional/subsistem, echipament) să-și îndeplinească **funcțiunea** pentru care a fost proiectat și realizat, într-o **perioadă de timp prestabilită (durata misiunii)**, funcționând într-un **ansamblu de condiții de utilizare dinainte precizate**.”
-- **Mentenabilitatea** = „**aptitudinea** unui echipament/sistem ca în condiții date de utilizare să fie **menținut sau restabilit** în starea de a-și îndeplini funcția impusă (într-un interval de timp prestabilit), atunci când activitățile de mentenanță sunt efectuate în condiții date și utilizând proceduri și mijloace prescrise în **manualul de mentenanță**.”
-  - Normativ: **SR CEI 60706:1998 – Ghid de mentenabilitate a echipamentelor**.
-- **Mentenanța** = „ansamblul de **activități tehnico-organizatorice** care au ca scop menținerea sau restabilirea unui sistem într-o stare specifică pentru ca acesta să fie în măsură de a asigura funcțiunea cerută.”
-  - **EN 13306:2001**: „ansamblul tuturor **acțiunilor tehnice, administrative și de management**, în timpul ciclului de viață al unui echipament/sistem, destinate menținerii sau restabilirii acestuia într-o stare în care să-și poată îndeplini funcția cerută.”
-- **Disponibilitatea** = „probabilitatea ca un sistem să-și îndeplinească funcțiunea pentru care a fost proiectat și realizat, funcționând într-un ansamblu de condiții de utilizare dinainte precizate, **la un moment de timp dat**.”
-  - Se cuantifică prin **A(t) – funcția de disponibilitate** și **A – coeficientul de disponibilitate**. Este importantă pentru **sistemele/rețelele de telecomunicații**.
-  - **R(1000) = 0,99**: funcționare corectă cu probabilitatea 0,99 **în intervalul [0, 1000] h**. **A(1000) = 0,99**: sistem disponibil cu probabilitatea 0,99 **la momentul t = 1000 h**.
-- **Securitatea** = **lipsa ieșirilor periculoase**: **safety** – nivel **hardware**; **security** – nivel **software**.
-  - **Securitatea cibernetică** = „starea de normalitate rezultată în urma aplicării unui ansamblu de **măsuri proactive și reactive** prin care se asigură **confidențialitatea, integritatea, disponibilitatea, autenticitatea și nonrepudierea** informațiilor în format electronic, a resurselor și serviciilor publice sau private, din spațiul cibernetic.”
-- **Survivabilitatea** = „**capacitatea** unui sistem/echipament sau proces de a-și **continua îndeplinirea funcției cerute după evenimente catastrofice** naturale (cutremure, incendii, inundații, catastrofe nucleare, chimice) sau provocate de om (atacuri militare, terorism clasic sau cibernetic etc.).”
-- **Reziliența / survivabilitatea infrastructurilor cibernetice** = „capacitatea componentelor infrastructurilor cibernetice de a **rezista unui incident sau atac cibernetic** și de a **reveni la starea de normalitate**.”
-- **Siguranța în funcționare** (dependability) = „un **concept integrator** care are în vedere **componentele dinamice ale calității, în interacțiunea acestora**: disponibilitate, fiabilitate, mentenabilitate, survivabilitate ș.a.”
-  - Diagrama din curs: Dependability = Security + Availability + Reliability + Safety + Resilience.
-  - Alte atribute (laborator): confidențialitate, integritate, autenticitate, responsabilitate (accountability), non-repudiere, robustețe, performabilitate, utilizabilitate.
-
-### Fiabilitate, mentenabilitate și disponibilitate
-
-| Fiabilitate | Mentenabilitate | Disponibilitate |
-|---|---|---|
-| constantă | scade | scade |
-| constantă | crește | crește |
-| crește | constantă | crește |
-| scade | constantă | scade |
-
-> ⚠ Conformitatea este **latura statică a calității**. Nu e latura dinamică, iar calitatea nu e „latura statică a conformității”; cele două **nu** sunt concepte identice.
-
-> ⚠ Securitatea și siguranța în funcționare **sunt concepte diferite**: **securitatea este o componentă dinamică a siguranței în funcționare**, nu invers.
-
-> ⚠ Fiabilitatea este o probabilitate pe un **interval** [0, t], disponibilitatea **la un moment** t. Mentenabilitatea este o **aptitudine**, mentenanța un **ansamblu de activități**.
-
-## 2. Standardizare, standarde și certificare
-
-### Organisme de standardizare
-
-- Nivel **global**: **ISO** – International Organization for Standardization; **IEC** – International Electrotechnical Commission (în română **CEI**). Nivel **național**: **ASRO** – Asociația de Standardizare din România.
-- **ASRO/CT 144 „Dependability – Siguranța în funcționare”** (președinte prof. Ioan Bacivarov) = **standardizarea în domeniul dependabilității** (fiabilitate, mentenabilitate, disponibilitate, mentenanță, sprijin logistic de mentenanță), **pe tot ciclul de viață**.
-- **IEC TC 56** = comitetul tehnic IEC pentru **Dependability** (standarde de vocabular, de proces și de sprijin).
-- Exemplu: **SR EN 61078 (CEI 61078)**, indice **U 33** – „Tehnici de analiză pentru siguranța în funcționare. **Metoda diagramei de fiabilitate**”, elaborat de CT 144.
-  - În titlu: **SR = standard român**; **EN = normă europeană**; **CEI = elaborat de Comitetul Electrotehnic Internațional**.
-
-### Standardizare voluntară și obligatorie
-
-- Standardizarea poate fi **voluntară** (**majoritatea** standardelor) sau **obligatorie** (standarde vizând **sănătatea, securitatea, protecția vieții** ș.a.).
-- Respectarea **legilor și reglementărilor este obligatorie** și permite funcționarea pe piață.
-- Un **standard național** devine obligatoriu **numai** prin prevederile unei **reglementări tehnice adoptate**. Asta se întâmplă când o cer ordinea publică, protecția vieții, sănătății și securității persoanelor, a mediului sau a consumatorilor.
-- **Aplicarea voluntară** = asumarea **pe proprie răspundere** a aplicării standardelor.
-- **Globalizarea** se bazează pe: respectarea reglementărilor tehnice, aplicarea voluntară a standardelor și proceduri de evaluare a conformității identice sau compatibile.
-- **ISO/PC 329** = comitet de proiect pentru **investigarea accidentelor suferite de consumatori**, în scopul prevenirii reapariției lor.
-
-### Standarde care permit certificarea sistemelor de management
-
-| Standard | Domeniu |
+| Când | Latura |
 |---|---|
-| **SR EN ISO 9000:2015** | SMC – **principii fundamentale și vocabular** |
-| **SR EN ISO 9001:2015** | SMC – **cerințe** (după el se **certifică** SMC) |
-| **SR EN ISO 9004:2015** | SMC – **linii directoare pentru îmbunătățirea performanțelor** |
-| **SR EN ISO 14001:2015** | management de **mediu** – cerințe (ciclul începe cu politica de mediu) |
-| **SR ISO 45001:2018** (ex **SR OHSAS 18001:2008**) | **sănătate și securitate ocupațională** – cerințe |
-| **SR EN ISO 22000:2015** | **siguranța alimentară** |
-| **ISO 26000** | **ghid** de **responsabilitate socială** |
-| **SA 8000** | Social Accountability |
-| **ISO/IEC 27000** | SMSI – **privire de ansamblu și vocabular** |
-| **ISO/IEC 27001** | SMSI – **cerințe** (certificarea SM al securității informației) |
-| **ISO/IEC 27002** | **cod de bună practică** pentru managementul securității informației |
+| la **t = 0** | **Conformitate** = latura **statică** (calitatea la livrare) |
+| **în timp** (laturi dinamice) | **Fiabilitate**, **Mentenabilitate**, **Securitate** |
 
-- Patru normative de certificare a SM: **ISO 9001** – calitate; **ISO 14001** – mediu; **ISO 45001** – sănătate și securitate ocupațională; **ISO 27001** – securitatea informației.
-- **Istoria standardelor SMC**: **1959 – MIL-Q-9858** (DoD SUA) → **1969 – seria NATO AQAP** → **1974 – BS 5179** → **1979 – BS 5750**, propus la ISO → **1987 – ISO 9000** → **1994** – prima revizie → **2000** – **ISO 9002 și 9003 comasate în ISO 9001** → **2008** – ISO 9001:2008 → **septembrie 2015** – ISO 9001:2015.
-- **ISO 22000** cere unei organizații din **lanțul alimentar** să demonstreze că **controlează pericolele**, astfel încât alimentul să fie **sigur în momentul consumului uman**.
-  - Integrează **HACCP** (Hazard Analysis and Critical Control Points – Analiza Pericolelor și a Punctelor Critice de Control) și etapele **Comisiei Codex Alimentarius**.
-- **ISO 26000**: **7 subiecte centrale** (guvernanța organizației, drepturile omului, relațiile de muncă, mediul, loialitatea practicilor, consumatorii, implicarea comunității) și **36 de domenii de acțiune**.
-- **Familia ISO/IEC 27000 (SMSI)** permite organizației să construiască un cadru pentru **gestionarea securității activelor informaționale** proprii și să se pregătească pentru o **evaluare independentă**.
+- **Fiabilitate + mentenabilitate ⇒ Disponibilitate.**
+- Laturile dinamice în interacțiune ⇒ **Siguranța în funcționare** (dependability) = **concept integrator**.
 
-### Marcajul CE
+### Definiții (pot pica)
 
-- **Marcaj OBLIGATORIU** pentru anumite produse din **Spațiul Economic European (SEE)**.
-- Arată conformitatea cu specificațiile **UE** privind **securitatea, siguranța și sănătatea consumatorului și a mediului**.
-- **CE = „conformité européenne”** (conformitate europeană). Marcând produsul, **producătorul declară** conformitatea.
-- A nu se confunda cu sigla **„China Export”** (litere mai apropiate), aplicată uneori incorect sau ilegal.
+- **Calitatea** = ansamblul caracteristicilor unui sistem / serviciu care îi conferă **aptitudinea de a satisface necesitățile exprimate / implicite**.
+- **Fiabilitatea** = **probabilitatea** ca un sistem să-și îndeplinească **funcțiunea**, într-o **perioadă de timp prestabilită (durata misiunii)**, în **condiții de utilizare precizate**.
+- **Mentenabilitatea** = **aptitudinea** unui sistem de a fi **menținut sau restabilit** în stare de funcționare (proprietate a sistemului). **Mentenanța** = **ansamblul de activități** (tehnice, administrative, de management) prin care se face asta.
+- **Disponibilitatea** = probabilitatea ca sistemul să funcționeze **la un moment de timp dat**.
+  - **R(1000) = 0,99** → funcționează în **intervalul [0, 1000] h** cu probabilitatea 0,99; **A(1000) = 0,99** → e disponibil **la momentul t = 1000 h**.
+  - Fiabilitatea sau mentenabilitatea crește → disponibilitatea crește; una scade → disponibilitatea scade.
+- **Securitatea** = **lipsa ieșirilor periculoase**: **safety** = nivel **hardware**, **security** = nivel **software**.
+  - Securitatea cibernetică asigură **confidențialitatea, integritatea, disponibilitatea, autenticitatea, nonrepudierea** informațiilor.
+- **Survivabilitatea** = capacitatea de a-și **continua funcția după evenimente catastrofice** (cutremure, incendii, atacuri). **Reziliența** = a **rezista** unui atac cibernetic și a **reveni la normal**.
 
-### Ciclul PDCA (Roata lui Deming)
+## 2. Standarde și certificare
 
-- **Managementul calității** urmărește **optimizarea relațiilor cauză–efect**, prin ciclul **P.D.C.A.**:
-  - **Plan** – planifică, analizează ce trebuie făcut;
-  - **Do** – execută (la scară mică);
-  - **Check** – verifică;
-  - **Act** – acționează: **îmbunătățire, creștere de calitate**.
-- **Ciclul Deming stă la baza implementării tuturor standardelor moderne privind certificarea sistemelor de management.**
+> ★ **A picat la grile** (doar atât trebuie știut pe dinafară):
+> - **ISO 9001** = **certificarea sistemului de management al calității** unei companii (NU a produselor; ISO nu certifică produse).
+> - **ISO 9000** = vocabularul / terminologia → la grilă cheia a fost „specificarea terminologiei…” (vezi grila 2).
+> - **ISO 27000** = **specificarea terminologiei** pentru SM al securității IT; **ISO 27001** = **certificarea** SM al securității IT; seria 27000 = **securitatea informației**.
+> - **SA 8000** = certificarea SM al **responsabilității sociale** (ISO 26000 e doar un ghid, nu se certifică).
+> - Standardele de sisteme de management se implementează pe baza **ciclului PDCA = roata lui Deming**.
+> - **Marcajul CE** = „**Conformitate Europeană**” (conformité européenne), marcaj **obligatoriu**; NU „Calitate Europeană”, NU „Comisia Europeană”.
 
-### Costurile calității
+### De recunoscut (doar ca să elimini variante, fără ani și coduri)
 
-- **Costul calității bune** = **prevenire** (FMEA, FTA, APQP, instruire, reducerea variației) + **evaluare** (inspecție la intrare, pe flux, finală; calibrare; audit).
-- **Costul non-calității** = **defectări interne** (rebut, refacere, retestare, opriri) + **defectări externe** (returnări, garanție, pierderea clienților, reparații la client).
-- **Costuri ascunse** („aisbergul”): se vede doar **costul de achiziție**; ascunse sunt mentenanța, operarea, pierderile de producție, mediul, stocurile, dezafectarea, garanția.
+| Standard | Pentru ce |
+|---|---|
+| ISO 9000 / **9001** / 9004 | calitate: vocabular / **certificare** / îmbunătățirea performanțelor |
+| ISO 14001 | mediu |
+| ISO 45001 | sănătate și securitate în muncă |
+| ISO 22000 | siguranță alimentară |
+| ISO 27000 / **27001** / 27002 | securitatea informației: vocabular / **certificare** / cod de bună practică |
+| ISO 26000 / **SA 8000** | responsabilitate socială: ghid / **certificare** |
+| **MIL-STD-105E = ISO 2859** | control statistic **la recepție prin atribute** (vezi cap. 4) |
+| MIL-STD-414 = ISO 3951 | control prin **măsurare** |
+| MIL-STD-1235C | control **secvențial** |
+| **MIL-HDBK-217** | **predicția** fiabilității (λ previzional) |
+| MIL-STD-781 | **încercări** de fiabilitate |
 
-> ⚠ **ISO 9001** = **certificarea sistemului de management al calității** unei companii, NU certificarea calității produselor. **ISO 9000** = principii și **vocabular** SMC; la grila „ISO 9000 este utilizat pentru” răspunsul dedus a fost „niciunul dintre celelalte răspunsuri”.
+- **PDCA**: **P**lan (planifică) → **D**o (execută) → **C**heck (verifică) → **A**ct (acționează = îmbunătățire).
+- Standardizarea e **voluntară** (majoritatea standardelor) sau **obligatorie** (sănătate, securitate, protecția vieții).
+- Costul calității bune = **prevenire + evaluare**; costul non-calității = **defectări interne + externe**.
 
-> ⚠ **ISO 27000** = **specificarea terminologiei** pentru SM al securității informației (IT); **ISO 27001** = **certificarea** SM al securității IT; **ISO 27002** = cod de bună practică.
+## 3. Personalități (doar recunoaștere)
 
-> ⚠ Marcajul CE este **obligatoriu** și îl declară **producătorul**. PDCA stă la baza **tuturor** standardelor de certificare a SM.
+> Nimic din capitolul acesta n-a picat în grilele din 2021–2026. Ajunge să recunoști perechile de mai jos.
 
-## 3. Evoluția calității și personalități
+| Cine / ce | Asociere |
+|---|---|
+| **Shewhart** | creatorul calității moderne; **fișele de control** |
+| **Dodge și Romig** | **planuri de control de recepție** |
+| **Deming** | **ciclul PDCA** |
+| **Juran** | **trilogia** (planificare → control → îmbunătățire); de origine română |
+| **Feigenbaum** | **TQC** – controlul total al calității |
+| **Crosby** | **„zero defecte”** |
+| **Ishikawa** | diagrama **„os de pește”** (fishbone) |
+| **Motorola** | **Six Sigma** |
+| **JUSE** (Japonia) | **metoda demeritelor** |
 
-### Aspectele și treptele calității
-
-- Calitatea are în vedere aspectele: **Control** (calitatea sub aspectul **conformității**), **Asigurare**, **Management**, **Certificare**.
-- Evoluția calității: **Inspecție (I) ⊂ Controlul calității (QC) ⊂ Asigurarea calității (QA) ⊂ Managementul calității totale (TQM)**.
-  - **I**: colectare; sortare, clasificare; acțiuni corective; identificarea surselor de neconformități.
-  - **QC**: manualul calității; performanța procesului; autoinspecție; testarea produselor; planificarea de bază a calității; statistică; controlul documentelor.
-  - **QA**: sistemul calității; planificarea avansată a calității; costurile calității; **FMEA**; **SPC**.
-  - **TQM**: politica de calitate; implicarea furnizorilor, clienților și angajaților; managementul proceselor; măsurarea performanței; lucrul în echipă.
-- Altă schemă: **QC** (produse) → **QA** (procese + produse; ex. ISO 9000) → **TQM** (companie + procese + produse).
-
-### Personalități
-
-| Cine | Ani | Ce se reține |
-|---|---|---|
-| **Walter Shewhart** | 1891–1967 | **creatorul calității moderne (1924)**; **fișele (diagramele) Shewhart** de control pe fluxul de fabricație (linie centrală, UCL, LCL) |
-| **Dodge și Romig** | anii '40 | **planuri de control de recepție** (sondaj simplu și dublu) |
-| **MIL-STD-105** | anii '50 | standard al apărării SUA: tabele de **eșantionare prin atribute** (pe baza lui Shewhart, Dodge, Romig) |
-| **Armand Feigenbaum** | n. 1922 | **Controlul Total al Calității (TQC)**, anii '50 |
-| **W. Edwards Deming** | 1900–1993 | **ciclul PDCA (Roata lui Deming)** |
-| **Joseph M. Juran** | 1904–2008 | **calitician american de origine română**; **trilogia Juran**; Premiul Român pentru Calitate J. M. Juran |
-| **Kaoru Ishikawa** | 1915–1989 | **diagrama Ishikawa = „fishbone” (os de pește) = diagrama cauză–efect** (cauzele → efectul, în „capul peștelui”) |
-| **Philip Crosby** | 1926–2001 | conceptul **„Zero defecte”** |
-| **Genichi Taguchi** | 1924–2012 | guru japonez al calității |
-| **JUSE** (Japonia) | – | **metoda demeritelor** |
-
-- **Trilogia Juran**: **planificarea calității → controlul calității (în timpul operațiilor) → îmbunătățirea calității**. Costul non-calității apare ca **pierdere cronică**.
-- **Premiul Juran** se bazează pe **modelul EFQM** (European Foundation for Quality Management):
-  - **factori determinanți (50%)**: leadership 10%, personal 9%, politică și strategie 8%, resurse 9%, **procese 14%**;
-  - **rezultate (50%)**: satisfacția personalului 9%, **satisfacția clienților 20%** (ponderea maximă), integrarea în colectivitate 6%, rezultate operaționale 15%.
-
-### Abordări notabile ale controlului calității
-
-| Abordare | Anul | Descriere |
-|---|---|---|
-| **SQC** – Statistical Quality Control | **anii 1940** | metode statistice: **fișe de control** și **eșantionare de acceptare** |
-| **TQC** – Total Quality Control | **1956** | **Feigenbaum**; implică și alte departamente decât producția |
-| **SPC** – Statistical Process Control | **anii 1960** | **fișe de control** pentru monitorizarea unui proces, cu feedback la operatori |
-| **CWQC** – Company-Wide Quality Control | **1968** | TQC „în stil japonez” |
-| **TQM** – Total Quality Management | **1985** | originar în **Departamentul Apărării al SUA (DoD)** |
-| **Six Sigma (6σ)** | **1986** | SQC aplicat strategiei de business; **Motorola** |
-
-- **Six Sigma** derivă din **controlul prin măsurare**. La distribuția normală: **μ ± 1σ = 68,27%**; **μ ± 2σ = 95,45%**; **μ ± 3σ = 99,73%**.
-
-> ⚠ **Shewhart** = fișe de control (1924); **Dodge și Romig** = planuri de recepție (anii '40); **Deming** = PDCA; **Feigenbaum** = TQC (1956); **TQM** = DoD (1985); **Six Sigma** = Motorola (1986); **CWQC** = 1968; **Crosby** = Zero defecte; **Juran** = trilogia, origine română.
-
-> ⚠ Diagrama **Ishikawa** (fishbone) nu este același lucru cu **diagrama cauză-efect** din analiza securității (capitolul 11), care combină arborii de evenimente cu arborii de defectare.
+- Evoluția calității: **Inspecție ⊂ Controlul calității (QC) ⊂ Asigurarea calității (QA) ⊂ TQM**.
+- Distribuția normală: μ ± σ = 68,27 %; μ ± 2σ = 95,45 %; μ ± 3σ = 99,73 %.
 
 ## 4. Controlul calității și controlul statistic de recepție
 
@@ -317,74 +217,23 @@ Controlul de recepție prin atribute după MIL-STD-105E / STAS 3160-84. Pentru u
 
 > ⚠ CO = probabilitatea de **acceptare** (nu de respingere) în funcție de proporția de defecte; este **mai abruptă la control mai sever**. AQL ↔ Pa = 1 − α; LQ ↔ Pa = β.
 
-## 5. Fiabilitatea: istoric, tipuri, defectare, studiu de fiabilitate, factori de mediu
+## 5. Fiabilitatea: tipuri, defectare, mediu
 
-### Istoric în lume
+> Istoricul (Coleridge 1816, AGREE, RADC, catedra din 1971) n-a picat niciodată; l-am scos. Rămâne ce poate pica.
 
-- **1816** – poetul **Samuel T. Coleridge** introduce termenul **„reliability”** („to be reliable” = a fi de încredere).
-- **Al Doilea Război Mondial (1939–1945)** – primele **cercetări sistematice** de fiabilitate. **Anii '50** – fiabilitatea devine **disciplină**.
-- **Războiul din Coreea** a scos la iveală probleme de fiabilitate și mentenabilitate ale echipamentelor militare:
-  - **1952 – AGREE** (Advisory Group on Reliability of Electronic Equipment);
-  - **1957 – raportul AGREE** „Reliability Factors for Ground Electronic Equipment” = **data de naștere a ingineriei fiabilității**, punctul de plecare al seriei Military Handbooks.
-- **1955 – RADC** (Rome Air Development Center) – cercetări militare de fiabilitate.
-- **MIL-STD-781 – Reliability Testing** (încercări de fiabilitate); **MIL-HDBK-217 – Reliability Prediction** (predicția fiabilității).
-- Extinderea cercetărilor: **înainte de 1960 – militar**; **după 1960 – profesional**; **după 1965 – grand public**; **mentenabilitate – după 1965**; **securitate – după 1970**.
-- Domenii de cercetare:
-  - **fiabilitate hardware**;
-  - **fiabilitate software – după 1970**;
-  - **sisteme tolerante la defectări – după 1971**;
-  - **sisteme de mare răspundere funcțională** (FMEA, arbori de defectare) – **după 1975**;
-  - **fiabilitate umană – după 1980**.
-- Organizații: **IEEE Reliability Society**, revista **IEEE Transactions on Reliability**, simpozionul **RAMS** (Reliability and Maintainability Symposium). Standardizare: **IEC TC 56**.
+- **Defectarea** = **încetarea capacității** unui sistem de a-și îndeplini funcția specificată.
+- Un **studiu de fiabilitate** cere: definirea **bunei funcționări** (și a criteriilor de defectare), a **condițiilor de funcționare** (inclusiv gama de temperaturi) și a **duratei de funcționare**.
 
-### Fiabilitatea în România
-
-- **Sfârșitul anilor '60**: primele articole, după modelul literaturii **ruse**.
-  - **Prof. Vasile Cătuneanu** – fiabilitatea **echipamentelor electronice**;
-  - **prof. Vasile Nițu** – fiabilitatea **echipamentelor energetice**.
-- **Avântul de după 1970** (universități, cercetare și industrie, legislație, standarde, publicații, conferințe) a creat o **„cultură a fiabilității”**.
-- **1971** – se înființează **Catedra „Tehnologie electronică și fiabilitate”** a Institutului Politehnic București (șef **Vasile Cătuneanu**). Noile domenii au fost:
-  - **Ioan Bacivarov** – sisteme de mare răspundere funcțională, telecomunicații, software, securitate/risc;
-  - **Angelica Bacivarov** – toleranța la defectări, testare și diagnoză, fiabilitate umană;
-  - **Adrian Mihalache** – teoria incertitudinii.
-  - Rezultatul este **„Școala românească de fiabilitate”**.
-- Prof. Ioan C. Bacivarov: laboratorul **EUROQUALROM**, masteratul **ICSFET**, președinte **ASRO/CT 144** și **ARASEC**, conferința **„Quality and Dependability” – CCF (din 1990)**.
-
-### Defectarea și studiul de fiabilitate
-
-- **Defectarea** (failure) = **încetarea capacității unui sistem de a-și îndeplini funcția specificată**. **Fizica defectelor** este esențială pentru componentele electronice.
-- Orice **studiu de fiabilitate** trebuie să aibă în vedere:
-  - (1) definirea riguroasă a **conceptului de bună funcționare**, inclusiv a **criteriilor de defectare**;
-  - (2) precizarea **condițiilor de funcționare** (laborator, aparatură mobilă, mediu naval…), inclusiv gama de temperaturi, ex. **−20 … +60 °C**;
-  - (3) stabilirea **duratei de funcționare** estimate, în anumite condiții de funcționare și mentenanță.
-
-### Tipurile fiabilității
-
-| Tip | Cum / când se determină |
+| Tipul fiabilității | Când / cum se determină |
 |---|---|
-| **Previzională** | **încă din faza de proiectare** |
-| **Experimentală (de laborator)** | în laborator, **pe prototip, seria zero**, prin **încercări de fiabilitate** în condiții similare cu cele reale; verifică calculele previzionale |
-| **Operațională (efectivă)** | **în timpul utilizării**, în **condiții reale de exploatare** |
-| **Nominală** | **stabilită prin tema de proiectare**, prescrisă în specificații (standarde, norme, **contracte, caiete de sarcini**) |
+| **Previzională** | **în faza de proiectare** (calcul cu λ din cataloage / MIL-HDBK-217) |
+| **Experimentală** (de laborator) | prin **încercări de fiabilitate** pe **prototip / seria zero**; verifică calculele previzionale |
+| **Operațională** (efectivă) | **în exploatare reală**, la beneficiar |
+| **Nominală** | **prescrisă** prin tema de proiectare, contracte, caiete de sarcini |
 
-### Indicatori generali și specifici
-
-- **Indicatorii de fiabilitate** caracterizează **cantitativ** fiabilitatea. Pot fi **generali** (pentru **toate** categoriile de componente și sisteme) sau **specifici** (unor categorii de sisteme).
-- **Rețelele de telecomunicații** se evaluează cu **grafuri de fluență** și **modele Markov**. Se pot adapta indicatori din rețelele electrice (**IEEE 1366-2003**), de exemplu **SAIDI** = (suma duratelor de întrerupere ale clienților) / (numărul total de clienți deserviți).
-- **Car Reliability Index** (UE), indicator complex (fiabilitate + mentenabilitate): **scor mai mare = mașină mai proastă** (defectări, cost reparații, timp în service, vârstă, kilometraj).
-
-### Factori de mediu
-
-- Proiectarea reală se face **în cazul cel mai nefavorabil – worst case design**, cu **zonare de mediu: climatică, seismică, hidrografică**.
-- **IEC 60654** (condiții de funcționare): **60654-1 – condiții climatice**; **60654-3 – influențe mecanice**; **60654-4 – influențe corozive și erozive**.
-- Zonare seismică: epicentrul **Vrancea** (IX½). În ultimii 300 de ani au fost **6 mari cutremure: 1701, 1738, 1802, 1838, 1940, 1977**.
-- **Temperatura are influența majoră** asupra fiabilității electronice. **Cauzele defectărilor în sistemele electronice** (US Air Force): **temperatura 55%, vibrațiile 20%, umiditatea 19%, praful 6%**. Rata de defectare crește puternic cu temperatura joncțiunii (punctele fierbinți, „hot spots”).
-
-> ⚠ 1816 – Coleridge; 1952 – AGREE; **1957 – raportul AGREE = nașterea ingineriei fiabilității**; 1955 – RADC. **MIL-STD-781** = încercări; **MIL-HDBK-217** = predicție.
-
-> ⚠ Fiabilitatea **previzională** = proiectare; **experimentală** = laborator, prototip, seria zero; **operațională** = exploatare reală; **nominală** = tema de proiectare, specificații.
-
-> ⚠ Cauzele defectărilor: temperatura 55% > vibrațiile 20% > umiditatea 19% > praful 6%.
+- **Temperatura** are influența majoră: cauzele defectărilor electronice sunt **temperatura 55 %**, vibrațiile 20 %, umiditatea 19 %, praful 6 %.
+- Proiectarea se face **în cazul cel mai nefavorabil (worst case design)**, cu zonare de mediu: climatică, seismică, hidrografică.
+- Indicatorii de fiabilitate pot fi **generali** (pentru orice componentă sau sistem) sau **specifici** (unei categorii de sisteme).
 
 ## 6. Indicatorii de fiabilitate și relațiile dintre ei
 

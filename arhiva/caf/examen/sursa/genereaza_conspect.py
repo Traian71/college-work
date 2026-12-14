@@ -155,9 +155,9 @@ def main():
 {INFO}
 <h3>Ce conține</h3>
 <ol class="toc">
-<li><b>Partea I – Teoria pe scurt</b>: tot ce poate deveni grilă, din cele 6 cursuri și din laboratoare.</li>
+<li><b>Partea I – Teoria pe scurt</b>: ce poate pica, din cele 6 cursuri și din laboratoare. Casetele <b>★ A picat la grile</b> sunt obligatorii; tabelele „de recunoscut” sunt doar ca să elimini variante. Codurile cu ani, istoricul și detaliile care n-au picat niciodată au fost scoase.</li>
 <li><b>Partea II – Grilele din anii trecuți, rezolvate</b>: fiecare întrebare o singură dată, cu răspunsul corect bifat, explicația și sursa (cheia Moodle, punctajul).</li>
-<li><b>Partea III – Grile noi probabile</b>: întrebări construite din cursuri, în stilul profesorului, cu răspuns și explicație.</li>
+<li><b>Partea III – Grile noi probabile</b>: întrebări construite din cursuri, în stilul profesorului, cu răspuns și explicație; la final o anexă cu 10 grile pe detalii puțin probabile (coduri, ani), de sărit dacă n-ai timp.</li>
 </ol>
 <p>Ordinea recomandată: citește Partea I o dată, apoi treci de 2 ori prin Partea II (acolo e cea mai mare parte din punctaj), apoi Partea III.
 Foaia de formule e într-un PDF separat.</p>

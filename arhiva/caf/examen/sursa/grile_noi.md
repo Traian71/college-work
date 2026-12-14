@@ -1,6 +1,6 @@
 # Grile noi probabile (din cursuri)
 
-Total 102 grile: cap. 1 – 12 · cap. 2 – 7 · cap. 3 – 11 · cap. 4 – 10 · cap. 5 – 10 · cap. 6 – 11 · cap. 7 – 13 · cap. 8 – 15 · cap. 9 – 13
+92 de grile probabile pe capitole + 10 în anexă (detalii puțin probabile).
 
 ## 1. Calitate, standarde, marcaj CE, management
 
@@ -12,46 +12,6 @@ Total 102 grile: cap. 1 – 12 · cap. 2 – 7 · cap. 3 – 11 · cap. 4 – 10
 > **De ce:** Este definiția calității din curs. Prima variantă este definiția fiabilității, a treia este conformitatea produsului (C2), iar a patra este conformitatea (latura statică a calității).
 > **Sursă:** curs 1 (definiția calității) · **Încredere:** mare
 
-### 2. Standardul SR ISO 45001:2018 (ex SR OHSAS 18001:2008) se referă la:
-- [ ] sisteme de management al mediului – cerințe
-- [ ] sisteme de management al siguranței alimentare
-- [x] sisteme de management al sănătății și securității ocupaționale – cerințe
-- [ ] sisteme de management al securității informației
-> **De ce:** ISO 45001 (ex OHSAS 18001) = sănătate și securitate ocupațională. Mediul = ISO 14001, siguranța alimentară = ISO 22000, securitatea informației = ISO/IEC 27001.
-> **Sursă:** curs 1 (standarde de certificare a SM) · **Încredere:** mare
-
-### 3. Standardul SR EN ISO 22000:2015:
-- [x] specifică cerințele pentru un sistem de management al siguranței alimentelor, pentru organizațiile din lanțul alimentar
-- [ ] este un ghid de responsabilitate socială, structurat pe 7 subiecte centrale
-- [x] integrează principiile sistemului HACCP și etapele de aplicare elaborate de Comisia Codex Alimentarius
-- [ ] este standardul după care se certifică sistemul de management al mediului
-> **De ce:** ISO 22000 = siguranța alimentară și integrează HACCP (Hazard Analysis and Critical Control Points) și Codex Alimentarius. Ghidul de responsabilitate socială este ISO 26000; mediul este ISO 14001.
-> **Sursă:** curs 1 (ISO 22000, HACCP) · **Încredere:** mare
-
-### 4. Standardul ISO 26000:
-- [ ] este standardul după care se certifică sistemul de management al calității unei companii
-- [ ] specifică cerințele pentru un sistem de management al siguranței alimentelor
-- [ ] cuprinde 7 domenii de acțiune grupate pe 36 de subiecte centrale
-- [x] este un ghid de responsabilitate socială, cu 36 de domenii de acțiune grupate pe 7 subiecte centrale
-> **De ce:** ISO 26000 = „Guidelines for social responsibility”, cu 7 subiecte centrale și 36 de domenii de acțiune. Certificarea SMC se face după ISO 9001, siguranța alimentară este ISO 22000, iar varianta „7 domenii / 36 subiecte” inversează cifrele.
-> **Sursă:** curs 1 (ISO 26000) · **Încredere:** mare
-
-### 5. Standardul SR EN ISO 9004:2015 este utilizat pentru:
-- [ ] certificarea sistemului de management al calității unei companii
-- [ ] specificarea principiilor fundamentale și a vocabularului sistemelor de management al calității
-- [ ] certificarea calității produselor unei companii
-- [x] niciunul dintre celelalte răspunsuri
-> **De ce:** ISO 9004:2015 = „SMC – linii directoare pentru îmbunătățirea performanțelor”, care nu e printre variante. Certificarea SMC se face după ISO 9001, principiile și vocabularul sunt ISO 9000, iar ISO nu certifică produse.
-> **Sursă:** curs 1 (familia ISO 9000) · **Încredere:** mare
-
-### 6. Standardul ISO/IEC 27002 (SR ISO/CEI 27002) este:
-- [ ] o privire de ansamblu și un vocabular pentru sistemele de management al securității informației
-- [x] un cod de bună practică pentru managementul securității informației
-- [ ] standardul de cerințe după care se certifică sistemul de management al securității informației
-- [ ] niciunul dintre celelalte răspunsuri
-> **De ce:** În familia SMSI: 27000 = privire de ansamblu și vocabular; 27001 = cerințe (certificare); 27002 = cod de bună practică.
-> **Sursă:** curs 1 (familia ISO/IEC 27000) · **Încredere:** mare
-
 ### 7. Ciclul P.D.C.A. (Roata lui Deming):
 - [ ] a fost introdus de Joseph M. Juran, sub denumirea de „trilogia calității”
 - [x] stă la baza implementării tuturor standardelor moderne privind certificarea sistemelor de management
@@ -59,22 +19,6 @@ Total 102 grile: cap. 1 – 12 · cap. 2 – 7 · cap. 3 – 11 · cap. 4 – 10
 - [x] are etapele Plan – Do – Check – Act, în care „Act” înseamnă îmbunătățire, creștere de calitate
 > **De ce:** PDCA = Plan (planifică) – Do (execută) – Check (verifică) – Act (acționează, adică îmbunătățește). Cursul notează că stă la baza tuturor standardelor moderne de certificare a SM. Trilogia este a lui Juran și e altceva.
 > **Sursă:** curs 1 (managementul calității, ciclul PDCA) · **Încredere:** mare
-
-### 8. Care dintre următoarele asocieri personalitate – contribuție sunt corecte (conform cursului)?
-- [x] Walter Shewhart – creatorul calității moderne (1924); fișe de control al calității pe fluxul de fabricație
-- [ ] Philip Crosby – controlul total al calității (Total Quality Control – TQC)
-- [x] Joseph M. Juran – calitician american de origine română; trilogia: planificarea – controlul – îmbunătățirea calității
-- [ ] Armand Feigenbaum – diagrama cauză–efect („os de pește”)
-> **De ce:** Crosby = conceptul „Zero defecte”; TQC = Feigenbaum; diagrama „fishbone” = Ishikawa.
-> **Sursă:** curs 2 (personalități ale calității) · **Încredere:** mare
-
-### 9. Conform tabelului „Notable approaches to quality control” prezentat la curs:
-- [x] Six Sigma (1986) a fost originat de Motorola
-- [ ] Total Quality Management (TQM, 1985) a fost originat de Motorola
-- [x] Total Quality Control (TQC, 1956) a fost popularizat de Armand V. Feigenbaum
-- [ ] Statistical Quality Control (SQC) a apărut în anii 1980, ca TQC „în stil japonez”
-> **De ce:** TQM (1985) provine din Departamentul Apărării al SUA (DoD). SQC datează din anii 1940, iar TQC „în stil japonez” este CWQC (1968).
-> **Sursă:** curs 2 (abordări ale controlului calității) · **Încredere:** mare
 
 ### 10. Marcajul CE:
 - [x] este o marcare obligatorie a unor produse, din cadrul Spațiului Economic European (SEE)
@@ -91,14 +35,6 @@ Total 102 grile: cap. 1 – 12 · cap. 2 – 7 · cap. 3 – 11 · cap. 4 – 10
 - [ ] voluntară – inclusiv în ce privește respectarea legilor și a reglementărilor tehnice
 > **De ce:** Cursul spune: standardizare voluntară pentru majoritatea standardelor și obligatorie pentru sănătate, securitate și protecția vieții. Respectarea legilor și reglementărilor este obligatorie.
 > **Sursă:** curs 1 (standardizarea) · **Încredere:** mare
-
-### 12. Conform modelului „Cost of Quality” prezentat la curs, costul calității bune (Cost of Good Quality) cuprinde:
-- [ ] costurile defectărilor externe (retururi, garanție, pierderea clienților)
-- [x] costurile de prevenire (ex. FMEA, FTA, instruire)
-- [x] costurile de evaluare (inspecție la intrare, pe flux și finală, calibrare, audit)
-- [ ] costurile defectărilor interne (rebuturi, reprelucrare, retestare)
-> **De ce:** Cost of Good Quality = Prevention + Appraisal. Defectările interne și externe formează Cost of Poor Quality (costul non-calității).
-> **Sursă:** curs 1 (costurile calității) · **Încredere:** mare
 
 ## 2. Securitate, siguranța în funcționare, mentenabilitate, disponibilitate
 
@@ -313,22 +249,6 @@ Total 102 grile: cap. 1 – 12 · cap. 2 – 7 · cap. 3 – 11 · cap. 4 – 10
 - [ ] „spațial”
 > **De ce:** Clasele sunt: grand public λ > 10⁻⁶; industrial 10⁻⁹ ≤ λ < 10⁻⁶; profesional 10⁻¹² ≤ λ < 10⁻⁹; spațial λ < 10⁻¹² h⁻¹. Valoarea 5·10⁻¹⁰ h⁻¹ cade în clasa profesional.
 > **Sursă:** curs 3 (clasificarea componentelor după λ) · **Încredere:** mare
-
-### 39. Referitor la istoria fiabilității:
-- [x] termenul „reliability” a fost introdus în 1816 de poetul Samuel T. Coleridge
-- [ ] primele cercetări sistematice de fiabilitate au avut loc în timpul Primului Război Mondial
-- [x] raportul AGREE din 1957 („Reliability Factors for Ground Electronic Equipment”) este considerat data de naștere a „Ingineriei fiabilității”
-- [ ] cercetările de fiabilitate din domeniul grand public le-au precedat pe cele din domeniul militar
-> **De ce:** Primele cercetări sistematice au avut loc în al II-lea Război Mondial. Cronologia pe domenii: militar înainte de 1960, profesional după 1960, grand public după 1965.
-> **Sursă:** curs 3 (istoria fiabilității) · **Încredere:** mare
-
-### 40. Car Reliability Index (indicator complex al siguranței în funcționare, util beneficiarilor):
-- [ ] cu cât scorul este mai mare, cu atât mașina este mai fiabilă
-- [x] cu cât scorul este mai mare, cu atât mașina este mai proastă
-- [ ] se calculează exclusiv pe baza numărului de defectări din primul an
-- [ ] ia în considerare numai costul de achiziție al vehiculului
-> **De ce:** Indexul combină numărul de defectări, costul reparației, timpul mediu în afara drumului, vârsta și kilometrajul mediu. La acest index, un scor mic înseamnă o mașină bună (ex. Honda Jazz 7), iar un scor mare una slabă (ex. Audi RS6 1137). Este un indicator complex, care ține cont de fiabilitate și de mentenabilitate.
-> **Sursă:** curs 3 (indicatori complecși – Car Reliability Index) · **Încredere:** mare
 
 ## 5. Calcule din R(t) / f(t)
 
@@ -843,3 +763,86 @@ Total 102 grile: cap. 1 – 12 · cap. 2 – 7 · cap. 3 – 11 · cap. 4 – 10
 - [ ] nivelul 5 de severitate („Catastrophic”) corespunde situației fără răniți („no injuries”)
 > **De ce:** Recomandările pe zone: High = procese noi / schimbarea planului; Med = gestionare agresivă; Low = monitorizare. Nivelul 5 Catastrophic înseamnă deces; „no injuries” este nivelul 1 Insignificant.
 > **Sursă:** curs 6 (analize de risc) · **Încredere:** mare
+
+## Anexă – detalii de curs puțin probabile (coduri de standarde, ani, personalități; sari dacă n-ai timp)
+
+### 2. Standardul SR ISO 45001:2018 (ex SR OHSAS 18001:2008) se referă la:
+- [ ] sisteme de management al mediului – cerințe
+- [ ] sisteme de management al siguranței alimentare
+- [x] sisteme de management al sănătății și securității ocupaționale – cerințe
+- [ ] sisteme de management al securității informației
+> **De ce:** ISO 45001 (ex OHSAS 18001) = sănătate și securitate ocupațională. Mediul = ISO 14001, siguranța alimentară = ISO 22000, securitatea informației = ISO/IEC 27001.
+> **Sursă:** curs 1 (standarde de certificare a SM) · **Încredere:** mare
+
+### 3. Standardul SR EN ISO 22000:2015:
+- [x] specifică cerințele pentru un sistem de management al siguranței alimentelor, pentru organizațiile din lanțul alimentar
+- [ ] este un ghid de responsabilitate socială, structurat pe 7 subiecte centrale
+- [x] integrează principiile sistemului HACCP și etapele de aplicare elaborate de Comisia Codex Alimentarius
+- [ ] este standardul după care se certifică sistemul de management al mediului
+> **De ce:** ISO 22000 = siguranța alimentară și integrează HACCP (Hazard Analysis and Critical Control Points) și Codex Alimentarius. Ghidul de responsabilitate socială este ISO 26000; mediul este ISO 14001.
+> **Sursă:** curs 1 (ISO 22000, HACCP) · **Încredere:** mare
+
+### 4. Standardul ISO 26000:
+- [ ] este standardul după care se certifică sistemul de management al calității unei companii
+- [ ] specifică cerințele pentru un sistem de management al siguranței alimentelor
+- [ ] cuprinde 7 domenii de acțiune grupate pe 36 de subiecte centrale
+- [x] este un ghid de responsabilitate socială, cu 36 de domenii de acțiune grupate pe 7 subiecte centrale
+> **De ce:** ISO 26000 = „Guidelines for social responsibility”, cu 7 subiecte centrale și 36 de domenii de acțiune. Certificarea SMC se face după ISO 9001, siguranța alimentară este ISO 22000, iar varianta „7 domenii / 36 subiecte” inversează cifrele.
+> **Sursă:** curs 1 (ISO 26000) · **Încredere:** mare
+
+### 5. Standardul SR EN ISO 9004:2015 este utilizat pentru:
+- [ ] certificarea sistemului de management al calității unei companii
+- [ ] specificarea principiilor fundamentale și a vocabularului sistemelor de management al calității
+- [ ] certificarea calității produselor unei companii
+- [x] niciunul dintre celelalte răspunsuri
+> **De ce:** ISO 9004:2015 = „SMC – linii directoare pentru îmbunătățirea performanțelor”, care nu e printre variante. Certificarea SMC se face după ISO 9001, principiile și vocabularul sunt ISO 9000, iar ISO nu certifică produse.
+> **Sursă:** curs 1 (familia ISO 9000) · **Încredere:** mare
+
+### 6. Standardul ISO/IEC 27002 (SR ISO/CEI 27002) este:
+- [ ] o privire de ansamblu și un vocabular pentru sistemele de management al securității informației
+- [x] un cod de bună practică pentru managementul securității informației
+- [ ] standardul de cerințe după care se certifică sistemul de management al securității informației
+- [ ] niciunul dintre celelalte răspunsuri
+> **De ce:** În familia SMSI: 27000 = privire de ansamblu și vocabular; 27001 = cerințe (certificare); 27002 = cod de bună practică.
+> **Sursă:** curs 1 (familia ISO/IEC 27000) · **Încredere:** mare
+
+### 8. Care dintre următoarele asocieri personalitate – contribuție sunt corecte (conform cursului)?
+- [x] Walter Shewhart – creatorul calității moderne (1924); fișe de control al calității pe fluxul de fabricație
+- [ ] Philip Crosby – controlul total al calității (Total Quality Control – TQC)
+- [x] Joseph M. Juran – calitician american de origine română; trilogia: planificarea – controlul – îmbunătățirea calității
+- [ ] Armand Feigenbaum – diagrama cauză–efect („os de pește”)
+> **De ce:** Crosby = conceptul „Zero defecte”; TQC = Feigenbaum; diagrama „fishbone” = Ishikawa.
+> **Sursă:** curs 2 (personalități ale calității) · **Încredere:** mare
+
+### 9. Conform tabelului „Notable approaches to quality control” prezentat la curs:
+- [x] Six Sigma (1986) a fost originat de Motorola
+- [ ] Total Quality Management (TQM, 1985) a fost originat de Motorola
+- [x] Total Quality Control (TQC, 1956) a fost popularizat de Armand V. Feigenbaum
+- [ ] Statistical Quality Control (SQC) a apărut în anii 1980, ca TQC „în stil japonez”
+> **De ce:** TQM (1985) provine din Departamentul Apărării al SUA (DoD). SQC datează din anii 1940, iar TQC „în stil japonez” este CWQC (1968).
+> **Sursă:** curs 2 (abordări ale controlului calității) · **Încredere:** mare
+
+### 12. Conform modelului „Cost of Quality” prezentat la curs, costul calității bune (Cost of Good Quality) cuprinde:
+- [ ] costurile defectărilor externe (retururi, garanție, pierderea clienților)
+- [x] costurile de prevenire (ex. FMEA, FTA, instruire)
+- [x] costurile de evaluare (inspecție la intrare, pe flux și finală, calibrare, audit)
+- [ ] costurile defectărilor interne (rebuturi, reprelucrare, retestare)
+> **De ce:** Cost of Good Quality = Prevention + Appraisal. Defectările interne și externe formează Cost of Poor Quality (costul non-calității).
+> **Sursă:** curs 1 (costurile calității) · **Încredere:** mare
+
+### 39. Referitor la istoria fiabilității:
+- [x] termenul „reliability” a fost introdus în 1816 de poetul Samuel T. Coleridge
+- [ ] primele cercetări sistematice de fiabilitate au avut loc în timpul Primului Război Mondial
+- [x] raportul AGREE din 1957 („Reliability Factors for Ground Electronic Equipment”) este considerat data de naștere a „Ingineriei fiabilității”
+- [ ] cercetările de fiabilitate din domeniul grand public le-au precedat pe cele din domeniul militar
+> **De ce:** Primele cercetări sistematice au avut loc în al II-lea Război Mondial. Cronologia pe domenii: militar înainte de 1960, profesional după 1960, grand public după 1965.
+> **Sursă:** curs 3 (istoria fiabilității) · **Încredere:** mare
+
+### 40. Car Reliability Index (indicator complex al siguranței în funcționare, util beneficiarilor):
+- [ ] cu cât scorul este mai mare, cu atât mașina este mai fiabilă
+- [x] cu cât scorul este mai mare, cu atât mașina este mai proastă
+- [ ] se calculează exclusiv pe baza numărului de defectări din primul an
+- [ ] ia în considerare numai costul de achiziție al vehiculului
+> **De ce:** Indexul combină numărul de defectări, costul reparației, timpul mediu în afara drumului, vârsta și kilometrajul mediu. La acest index, un scor mic înseamnă o mașină bună (ex. Honda Jazz 7), iar un scor mare una slabă (ex. Audi RS6 1137). Este un indicator complex, care ține cont de fiabilitate și de mentenabilitate.
+> **Sursă:** curs 3 (indicatori complecși – Car Reliability Index) · **Încredere:** mare
+
