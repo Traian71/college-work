@@ -11,9 +11,10 @@
   - `CAF conspect lucrare finala.pdf` – info + strategie; Partea I teorie (11 capitole, din cursurile 1–6 + laboratoare); Partea II
     grilele din anii trecuți (52 distincte, din ~200 de apariții), cu răspunsul bifat, explicație, sursă, încredere; Partea III grile noi
     (102, din cursuri și fișa L5).
-  - `CAF context AI.md` (14 dec) – același conținut, pentru un LLM-tutore: instrucțiuni de rol și moduri (quiz, simulare, explică),
-    regulile examenului, algoritmi de rezolvare pe tipuri de grile + capcanele cheii, formule, teorie, grilele P1–P52 și N1–N102,
-    laboratoarele și colocviul (~206 000 de caractere). Generat cu `sursa/genereaza_context_ai.py`.
+  - `CAF context AI.md` (14 dec) – context pentru un LLM care rezolvă grile, la cererea lui Traian strict sub 12 000 de caractere
+    (~10 400): cum alege variantele, cheia Moodle a grilelor repetate pe un rând fiecare, algoritmi și formule, teorie minimă; fără
+    logistică de examen și fără moduri de tutorat. Scris direct. Versiunea lungă (~206 000 de caractere, cu tot conspectul, P1–P52,
+    N1–N102, laboratoare, colocviu) e în `sursa/lucru/CAF context AI (lung).md` (`sursa/genereaza_context_ai.py`).
   - `CAF foaie de formule (model de copiat).pdf` – 2 pagini A4, doar formule, de copiat de mână pe o foaie față-verso.
 - **Materiale (`materiale/drive/`):** `caf.pdf` (5 încercări mai 2021), `CAF Probleme rezolvate.pdf`, 5 poze apr 2026,
   `CAF_GRILE_2 (text din Drive).txt` (OCR-ul celor 179 de pagini; PDF-ul de 44,8 MB nu trece de limita de 10 MB a conectorului Drive),

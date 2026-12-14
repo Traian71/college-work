@@ -1,6 +1,7 @@
 """Context .md pentru un asistent AI (tutore CAF): instructiuni + examen + algoritmi de rezolvare + formule + teorie + grile + laboratoare.
 
-Ruleaza: python3 genereaza_context_ai.py  ->  caf/examen/CAF context AI.md
+Ruleaza: python3 genereaza_context_ai.py  ->  sursa/lucru/CAF context AI (lung).md
+(versiunea scurta, < 12 000 de caractere, e scrisa de mana in caf/examen/CAF context AI.md)
 Foloseste: teorie.md, banca_grile.md, grile_noi.md (din acest folder) si intrebarile de colocviu din arhiva/caf/colocviu/sursa.
 """
 import os
@@ -313,7 +314,7 @@ def main():
         + LABS
         + colocviu()
     )
-    out = os.path.join(REPO, "caf", "examen", "CAF context AI.md")
+    out = os.path.join(AICI, "lucru", "CAF context AI (lung).md")
     with open(out, "w", encoding="utf-8") as f:
         f.write(doc)
     print("scris", out, len(doc), "caractere")
