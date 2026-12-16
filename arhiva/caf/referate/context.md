@@ -100,3 +100,10 @@
 - **Lipsuri / scăpări în scan, spuse lui Traian:** L3: pe graficul I lipsesc punctele 23 și 24 (942 h; 2,526) și (1000 h; 3,219); lipsesc
   rândurile de text pentru graficele 2 și 3. T3: R2 = R_E·R_I în loc de R_E·R_F. L4 4a: (1 − R_3) în loc de (1 − R_E). L1 titlu: „static” în loc de
   „statistic”.
+
+## Încărcat pe Moodle (16 dec 2026, 22:43–22:46)
+- La cererea lui Traian („lasă-le așa”, fără corectarea scăpărilor din scan), prin browserul din aplicație, toate „Submitted for grading”:
+  Tema 1 (assign view id=64577), Tema 2 (71921), Tema 3 (71922), Tema 4 (71948), câte un PDF; „Referate laborator” (58855), 5 PDF-uri.
+- Fișierele, împărțite din master: `caf/teme/CAF Tema N - File-Mitita Traian 441A.pdf` (N = 1…4) și
+  `caf/Lucrarea N/CAF Lucrarea N - File-Mitita Traian 441A.pdf` (N = 1…5). Verificate după încărcare: SHA-256 identic cu cele de pe Moodle.
+- Urmează colocviul de laborator, 17 dec 2026 (discuție pe baza referatelor și a temelor).

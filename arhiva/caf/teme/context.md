@@ -92,3 +92,6 @@ Rezolvări gata de copiat de mână; nu sunt încărcate.
   „blocul 6”; 1 = (B–C)∥D, 2 = E–F, 3 = G–H, 4 = (I–J)∥(K–L), 5 = M∥(N–O), 6 = Q∥R, 7 = S–T, 8 = blocul de ieșire;
   R_SIST = R_A·R_NED·R8. Schema redusă cu N1…N6 și câte o schemă mică pentru fiecare din cele 4 cazuri Bayes (P bun/defect × 3 bun/defect).
   Formula verificată prin enumerarea stărilor blocurilor (`sursa/verificare_t3_numerotare.py`), diferențe ~1e-16.
+
+## Încărcat (16 dec 2026)
+- Temele 1–4 sunt pe Moodle, „Submitted for grading” (detalii în `arhiva/caf/referate/context.md`, secțiunea „Încărcat pe Moodle”).
