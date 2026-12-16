@@ -68,3 +68,13 @@
   („momentul la care apar n·α defecte”): t0,1 = 231 h (`=A8+(K9-B8)/(B9-B8)*$B$4`), t0,5 = 2780 h, t0,9 nu se poate determina; la
   problemă t0,05 = 171 h (era 100), t0,1 = 800 h, t0,2 nu se poate determina. m̂, D̂, σ̂ (și m̂, σ̂ la problemă) = „nu se poate estima”
   (încercări trunchiate). Fișa de mână L2 are acum și două observații (interpolarea și motivul pentru m̂, D̂, σ̂).
+
+## L3: grafice model pe foaia lui Traian (16 dec 2026)
+- Cererea: „refă doar desenele, graficele 1, 2 și 3 de la L3”, ca scara să se potrivească perfect pe foile lui (milimetric Herlitz A4,
+  poza în `materiale/`); câte o foaie pe grafic, el pune numerele pe axe și punctele de mână.
+- Foaia măsurată din poză: caroiaj 18 × 28 cm, margini 2 / 1 cm (stânga/dreapta), 0,8 / 0,9 cm (jos/sus). Portret, originea la 2 cm
+  de marginea stângă și de jos a caroiajului.
+- Scări: G1 t 1,5 cm = 100 h, y 3 cm = 0,5 (0…3,5); G2 x = ln t 3 cm = 0,5 (4,5…7,0), y 2 cm = 0,5 (−3,5…1,5); G3 t 1,5 cm = 100 h,
+  z 2,5 cm = 0,5 (−2…2). Caseta gri din fiecare model are coordonatele punctelor în mm față de origine.
+- Fișiere: `caf/Lucrarea 3/CAF L3 graficul N model.pdf` (N = 1…3), generate de `sursa/grafice_foaie_l3.py`. Scările din caseta gri a
+  referatului (1 cm = 100 h etc.) sunt cele vechi; pentru desen contează modelele noi.
