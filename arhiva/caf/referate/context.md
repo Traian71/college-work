@@ -85,3 +85,18 @@
 - De făcut (cont nou de Claude): PDF master = scanul tăiat orizontal unde lipsesc tabele / unde e un tabel mâzgălit (acela scos),
   cu tabelele din `CAF LN rezolvare.xlsx` inserate, plus dreptele trase pe cele 3 foi L3. Promptul complet:
   `arhiva/caf/referate/PROMPT-master-pdf.md`. Nimic încărcat încă; termen 17 dec 08:59.
+
+## PDF-ul master (16 dec 2026, chat PC)
+- **Livrabil:** `caf/CAF teme si referate.pdf` (27 pagini, 6,3 MB, cu cuprins): Temele 1–4 (p. 1–8), L1 (9–12), L2 (13–16), L3 (17–21),
+  L4 (22–24), L5 (25–27); copie pe Desktop. Neîncărcat: Traian verifică întâi.
+- **Cum e făcut:** `sursa/master_pdf.py` (PyMuPDF + Pillow + scipy; `--separate <folder>` scoate și câte un PDF pe temă / lucrare) și
+  `sursa/exporta_excel.ps1` (tabelele și graficele exportate direct din Excel în `sursa/excel_export/`, virgulă zecimală; xlsx-urile nu se
+  modifică). Tăieturile merg printre rânduri; hârtia e albită, dungile de pe marginea scanului șterse, scrisul nemodificat.
+- Pagina 12 din scan e continuarea L1 (pusă înaintea L2); foile milimetrice erau I, III, II (puse I, II, III). Tabelul mâzgălit era unul
+  singur (L1, pct. 2). Restul tabelelor intră la punctul lor: L1 2)–5), L2 1–6 + problema, L3 după foi, L4 1), 2), 3), 5), L5 1–5. Numerele
+  tipărite „5)”, „1.” etc. apar doar unde nu există numărul scris de mână. Bonusul L5 (Ex6, Ex7) nu e inclus.
+- **Dreptele L3** = regresie (cele mai mici pătrate) pe cele 24 de puncte: I prin origine, y = 0,001956·t (Excel λ = 0,001821);
+  II panta 2,35 (Excel β = 2,974, verosimilitate maximă; primele două puncte trag dreapta); III z = 0,004389·t − 2,409, adică μ = 549 h, σ ≈ 228 h.
+- **Lipsuri / scăpări în scan, spuse lui Traian:** L3: pe graficul I lipsesc punctele 23 și 24 (942 h; 2,526) și (1000 h; 3,219); lipsesc
+  rândurile de text pentru graficele 2 și 3. T3: R2 = R_E·R_I în loc de R_E·R_F. L4 4a: (1 − R_3) în loc de (1 − R_E). L1 titlu: „static” în loc de
+  „statistic”.
