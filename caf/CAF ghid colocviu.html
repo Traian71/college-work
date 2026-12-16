@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAF colocviu – ghid de o oră</title>
+<style>
+:root { --foaie:#fdfdfb; --text:#22243a; --stins:#6a6d85; --pix:#3d42a0; --linie:#e2e2ea; --fund:#f3f3f8; --mm:#b4540f; --mmfund:#fdeee0; --bine:#2c7a4b; }
+@media (prefers-color-scheme: dark) {
+  :root { --foaie:#17181f; --text:#e6e6ef; --stins:#9c9fb6; --pix:#a9aeff; --linie:#2e303d; --fund:#20222c; --mm:#ffb27a; --mmfund:#3a2717; --bine:#7fd1a0; }
+}
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; }
+body { display:flex; background:var(--foaie); color:var(--text); font:16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { flex:1 1 0; min-width:0; height:100vh; overflow-y:auto; }
+.col { max-width:660px; margin:0 auto; padding:22px 22px 60px; }
+#pdf { display:none; flex:0 0 54%; height:100vh; border-left:1px solid var(--linie); }
+#pdf iframe { width:100%; height:100%; border:0; display:block; }
+@media (min-width:1250px) { body.cu-pdf #pdf { display:block; } }
+h1 { font-size:25px; line-height:1.2; margin:0 0 6px; }
+.intro { color:var(--stins); margin:0 0 14px; }
+.bara { position:sticky; top:0; z-index:2; background:var(--foaie); border-bottom:1px solid var(--linie); padding:8px 22px; display:flex; gap:14px; align-items:center; font-size:14px; }
+.bara b { font-variant-numeric:tabular-nums; }
+.prog { flex:1; height:6px; border-radius:3px; background:var(--linie); overflow:hidden; }
+.prog i { display:block; height:100%; width:0; background:var(--bine); transition:width .25s; }
+button { font:inherit; font-size:14px; color:var(--pix); background:none; border:1px solid var(--linie); border-radius:6px; padding:4px 10px; cursor:pointer; white-space:nowrap; }
+button:hover { background:var(--fund); }
+#btnpdf { display:none; }
+@media (min-width:1250px) { #btnpdf { display:inline-block; } }
+section { border-top:1px solid var(--linie); padding:20px 0 6px; margin-top:20px; }
+.cap { display:flex; align-items:baseline; gap:10px; }
+h2 { font-size:19px; margin:0; flex:1; }
+.min { color:var(--stins); font-size:14px; white-space:nowrap; }
+.poveste { margin:10px 0 12px; padding:10px 14px; background:var(--fund); border-radius:8px; font-size:17px; }
+.poveste small { display:block; color:var(--pix); font-size:13px; font-weight:600; }
+ul, ol { margin:8px 0; padding-left:20px; }
+li { margin:5px 0; }
+a.p { color:var(--mm); background:var(--mmfund); border-radius:5px; padding:1px 7px; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
+a.p:hover, a.p:focus-visible { outline:2px solid var(--mm); }
+details { border-bottom:1px solid var(--linie); }
+details:first-of-type { border-top:1px solid var(--linie); margin-top:12px; }
+summary { cursor:pointer; padding:8px 0; font-weight:600; }
+details p { margin:0 0 10px; padding-left:17px; }
+.gata { display:inline-flex; gap:8px; align-items:center; margin:14px 0 8px; cursor:pointer; color:var(--stins); }
+.gata input { width:18px; height:18px; accent-color:var(--bine); }
+table { border-collapse:collapse; width:100%; margin:10px 0; }
+td { border-bottom:1px solid var(--linie); padding:6px 8px 6px 0; vertical-align:top; }
+td:first-child { font-weight:600; white-space:nowrap; padding-right:16px; font-variant-numeric:tabular-nums; }
+sub, sup { line-height:0; }
+</style>
+</head>
+<body class="cu-pdf">
+<main id="sus">
+<div class="bara"><b id="cate">0 / 8</b><div class="prog"><i id="prog"></i></div><button id="toate">Arată răspunsurile</button><button id="btnpdf">Ascunde PDF-ul</button></div>
+<div class="col">
+
+<h1>Colocviu CAF, într-o oră</h1>
+<p class="intro">Îți deschide referatele și te întreabă ce ai făcut acolo. Îți ajunge să poți povesti fiecare lucrare în 20 de secunde și să arăți cu degetul pe pagină.</p>
+<ol>
+<li>Citești povestea <b>cu voce tare</b>.</li>
+<li>Apeși pe <a class="p" data-p="10">p. 10</a> și te uiți în PDF la ce scrie aici.</li>
+<li>Răspunzi la întrebări, apoi apeși pe ele ca să verifici.</li>
+</ol>
+
+<section>
+<div class="cap"><h2>Cele 5 idei din spatele tuturor</h2><span class="min">8 min</span></div>
+<ol>
+<li><b>R = câte mai merg, F = câte s-au stricat.</b> F = 1 − R. Dacă din 100 s-au stricat 5, R = 95%.</li>
+<li><b>f împarte la câte au fost la început, z la câte mai merg acum.</b> z = f / R. Pe românește, z spune cât de riscantă e ora următoare pentru o piesă care a ajuns până aici.</li>
+<li><b>Cada de baie:</b> z scade (defecte de început), stă constantă (viața utilă), crește (uzură). Când e constantă, R = e<sup>−λt</sup> și media m = 1/λ.</li>
+<li><b>Seria slăbește, paralelul întărește.</b> La serie înmulțești R-urile. La paralel înmulțești F-urile și scazi din 1.</li>
+<li><b>Orice test poate greși în două feluri.</b> α = resping ceva bun. β = accept ceva prost. Apare la loturi (L1) și la alegerea legii (L3).</li>
+</ol>
+<label class="gata"><input type="checkbox"> Le știu</label>
+</section>
+
+<section>
+<div class="cap"><h2>L1. Controlul de recepție</h2><span class="min">10 min · p. 9–12</span></div>
+<div class="poveste"><small>Povestea</small>Am un lot de 5000 de piese și nu le pot verifica pe toate. Scot un eșantion, număr defectele și le compar cu A și R din standardul MIL-STD-105E: până la A accept lotul, de la R în sus îl resping.</div>
+<ul>
+<li><a class="p" data-p="10">p. 10</a> Drumul: N = 5000 și nivel II → litera L → la AQL 0,65%: n = 200, A = 3, R = 4.</li>
+<li><a class="p" data-p="11">p. 11</a> Curbele OC: jos e proporția de defecte, pe verticală șansa ca lotul să fie acceptat. AQL mai mic = curba mai la stânga = control mai strict.</li>
+<li><a class="p" data-p="11">p. 11</a> Normal → sever: n rămâne 315, dar 7/8 devine 5/6.</li>
+</ul>
+<details><summary>Ce sunt AQL, α și β pe curbă?</summary><p>AQL e nivelul de defecte încă acceptabil. Acolo lotul trece cu probabilitatea 1 − α (la planul de 0,65%, cam 96%). α e riscul furnizorului: lot bun respins. β e riscul beneficiarului: lot slab acceptat. La același plan, un lot cu 3,3% defecte mai trece în 10% din cazuri.</p></details>
+<details><summary>De ce la AQL 0,15% ai n = 315, nu 200?</summary><p>În tabel era o săgeată în jos, deci iau planul literei următoare, M, cu tot cu n-ul lui. La AQL 10% săgeata e în sus: planul K, n = 125.</p></details>
+<details><summary>Ce înseamnă # și de ce minimum 2 pași?</summary><p># = la pasul acela nu ai voie să accepți, ai văzut prea puține piese. La mine pasul 1 are #, iar la pasul 2 A = 0, deci cu zero defecte accept cel mai devreme la pasul 2.</p></details>
+<details><summary>Simplu, dublu sau multiplu?</summary><p>Protecția e aceeași. Dublul și multiplul verifică mai puține piese când lotul e clar bun sau clar prost. Pentru calitate de mijloc, simplul e mai comod.</p></details>
+<details><summary>Atribute sau măsurare?</summary><p>La atribute spui doar bun / defect: ieftin, dar cu eșantion mare. La măsurare ai o valoare: mai multă informație, eșantion mic, dar verificarea costă mai mult.</p></details>
+<label class="gata"><input type="checkbox"> O pot povesti</label>
+</section>
+
+<section>
+<div class="cap"><h2>L2. Metoda neparametrică</h2><span class="min">10 min · p. 13–16</span></div>
+<div class="poveste"><small>Povestea</small>Am 1000 de tranzistoare și din 100 în 100 de ore număr câte s-au stricat. Din numărătoare scot direct F, R, f și z, fără să presupun vreo lege. De asta se cheamă neparametrică.</div>
+<ul>
+<li><a class="p" data-p="14">p. 14</a> Ia un rând și explică-l: la 500 h, r = 167, deci F = 0,167 și R = 0,833.</li>
+<li><a class="p" data-p="15">p. 15</a> Graficul 2: F crește, R scade, se întâlnesc la 0,5, pe la 2780 h. Aceea e cuantila t<sub>0,5</sub>.</li>
+<li><a class="p" data-p="15">p. 15</a> Graficul 3: z e cada de baie. Scade până pe la 500 h, stă la 2·10<sup>−4</sup>, crește după 2500 h.</li>
+</ul>
+<details><summary>Ce e t<sub>0,1</sub> și cum ți-a ieșit 231 h?</summary><p>Momentul până la care s-au stricat 10%, adică 100 de piese. La 200 h erau 90, la 300 h erau 122, deci am interpolat între ele. Practic, din cuantilă se alege garanția.</p></details>
+<details><summary>De ce scrie „nu se poate estima” la medie?</summary><p>Încercarea e trunchiată: am oprit-o la 3000 h, când mai mergeau 425. Nu știu când s-ar strica ele, deci nu pot face media.</p></details>
+<details><summary>Ce înseamnă R(500, 1500) = 0,822?</summary><p>Din cele care mergeau la 500 h, cam 82% merg și la 1500 h. Calculul: 0,685 / 0,833.</p></details>
+<details><summary>Care e dezavantajul metodei?</summary><p>Nu poți spune nimic despre ce se întâmplă după 3000 h. Pentru asta îți trebuie o lege, adică lucrarea 3.</p></details>
+<details><summary>Dacă insistă: cum ai calculat z în tabel?</summary><p>f / R de pe același rând, deci am împărțit la câte mergeau la sfârșitul intervalului. Strict după formulă se împarte la câte mergeau la început: primul rând ar fi 5,00 în loc de 5,26 (·10<sup>−4</sup>). Diferența e sub 10%, iar forma curbei e aceeași.</p></details>
+<label class="gata"><input type="checkbox"> O pot povesti</label>
+</section>
+
+<section>
+<div class="cap"><h2>L3. Metoda parametrică</h2><span class="min">10 min · p. 17–21</span></div>
+<div class="poveste"><small>Povestea</small>Am ținut 24 de fotodiode până s-au stricat toate. Caut legea pe care o urmează, ca să pot calcula orice, inclusiv după ultima măsurătoare. A ieșit Weibull.</div>
+<p>Trucul graficelor: aleg axele astfel încât legea bună să iasă <b>dreaptă</b>.</p>
+<ul>
+<li><a class="p" data-p="18">p. 18</a> Exponențială: punctele fac o curbă, nu o dreaptă prin origine. Nu se potrivește.</li>
+<li><a class="p" data-p="19">p. 19</a> Weibull: pe axe ln t și ln(−ln R). Punctele stau aproape de o dreaptă. Se potrivește.</li>
+<li><a class="p" data-p="20">p. 20</a> Normală: merge bine la mijloc și fuge la capete. Respinsă la 0,01.</li>
+<li><a class="p" data-p="21">p. 21</a> Tabelul: doar Weibull e acceptată peste tot.</li>
+</ul>
+<details><summary>Ce îți spun β ≈ 3 și η ≈ 613 h?</summary><p>β e forma: sub 1 defecte de început, 1 = exponențială, peste 1 uzură. La mine 2,97, deci piesele se uzează. η e momentul până la care s-au stricat 63,2%.</p></details>
+<details><summary>Ce face testul Kolmogorov–Smirnov?</summary><p>Ia cea mai mare distanță dintre date și legea presupusă și o compară cu o limită din tabel. Sub limită, accept legea. Weibull are 0,089, exponențiala 0,325.</p></details>
+<details><summary>De ce F = i/(n+1) și nu i/n?</summary><p>La ultima piesă i/n ar da F = 1, deci R = 0, iar ln 0 nu se poate desena.</p></details>
+<details><summary>De ce la 0,995 e acceptată și exponențiala?</summary><p>Acolo banda de toleranță din aplicație e atât de largă încât intră aproape orice lege.</p></details>
+<details><summary>Pe grafic panta e cam 2,35, dar în tabel β = 2,974. De ce?</summary><p>Dreapta e trasă prin regresie, iar primele două puncte o înclină. Aplicația folosește altă metodă, verosimilitatea maximă. Concluzia e aceeași: β peste 1, uzură.</p></details>
+<details><summary>Parametric sau neparametric?</summary><p>Neparametric: simplu, dar doar cât a durat încercarea. Parametric: pot extrapola, dar dacă aleg legea greșită, totul iese greșit.</p></details>
+<label class="gata"><input type="checkbox"> O pot povesti</label>
+</section>
+
+<section>
+<div class="cap"><h2>L4. Modele structurale</h2><span class="min">8 min · p. 22–24</span></div>
+<div class="poveste"><small>Povestea</small>Desenez sistemul ca pe un circuit. Dacă există un drum întreg de la intrare la ieșire, sistemul merge. Din desen calculez R.</div>
+<ul>
+<li><a class="p" data-p="23">p. 23</a> Ex. 1: 1000 de piese foarte bune în serie → media sistemului e doar 100 h.</li>
+<li><a class="p" data-p="23">p. 23</a> Ex. 2: aceleași două piese dau 40833 h în paralel și 12500 h în serie, de 3,3 ori mai puțin.</li>
+<li><a class="p" data-p="23">p. 23</a> Ex. 4: puntea nu e nici serie, nici paralel. Presupun că E merge, apoi că E e defect, și combin cazurile.</li>
+</ul>
+<details><summary>Ce rămâne din punte în cele două cazuri?</summary><p>E merge: (A paralel cu C) în serie cu (B paralel cu D). E defect: A–B în serie, în paralel cu C–D. Se combină cu formula probabilității totale.</p></details>
+<details><summary>Ce e o legătură minimală? Dar o tăietură?</summary><p>Legătură: un set de piese care, dacă merg, merge sistemul, și din care nu pot scoate niciuna. La punte: AB, CD, AED, CEB. Tăietură: un set care, dacă pică, pică tot. La punte: AC, BD, AED, CEB.</p></details>
+<details><summary>De ce e mesh mai bun decât inelul?</summary><p><a class="p" data-p="24">p. 24</a> Are 16 drumuri în loc de 2. Șansa de defectare scade de la 0,228 la 0,0186, de vreo 12 ori. Prețul: 10 elemente în loc de 5.</p></details>
+<details><summary>Dacă spune că la alții a ieșit 0,9994?</summary><p>Ei au tratat cele 16 drumuri ca independente, dar drumurile au piese comune. Am separat pe cazuri și iese 0,9814.</p></details>
+<details><summary>Ce e k din n?</summary><p>Sistemul merge dacă merg cel puțin k din n piese. k = n e serie, k = 1 e paralel.</p></details>
+<label class="gata"><input type="checkbox"> O pot povesti</label>
+</section>
+
+<section>
+<div class="cap"><h2>L5. Solicitări și mediu</h2><span class="min">6 min · p. 25–27</span></div>
+<div class="poveste"><small>Povestea</small>Aici nu testez nimic. Iau rata de defectare din modelul MIL-HDBK-217 și văd ce o strică: temperatura, mediul, calitatea și cât de tare forțez piesa.</div>
+<ul>
+<li><a class="p" data-p="26">p. 26</a> Model serie: dacă pică o piesă, pică tot, deci λ-urile se adună.</li>
+<li><a class="p" data-p="26">p. 26</a> Condensatorul: din laborator în avion, λ crește de 36 de ori.</li>
+<li><a class="p" data-p="27">p. 27</a> Ce ajută: temperatură mai mică, calitate mai bună (S în loc de R), solicitare mai mică.</li>
+</ul>
+<details><summary>Ce spune legea lui Arrhenius?</summary><p>Rata de defectare crește exponențial cu temperatura. La rezistoarele cu carbon se dublează la fiecare 27,5 °C.</p></details>
+<details><summary>Ce sunt factorii π?</summary><p>Pornesc de la o rată de bază λ<sub>b</sub> și o înmulțesc cu câte un factor pentru temperatură, putere, solicitare, calitate și mediu.</p></details>
+<details><summary>De ce R(t) arată ca o dreaptă?</summary><p>λt e foarte mic, iar atunci e<sup>−λt</sup> ≈ 1 − λt. În plus, axa verticală nu pornește de la 0.</p></details>
+<details><summary>De ce scade λ de 370 de ori la condensator?</summary><p>Era de 1 V și îi dădeam 5 V, deci era suprasolicitat. La 0,5 V lucrează sub nominal. Asta se cheamă derating.</p></details>
+<label class="gata"><input type="checkbox"> O pot povesti</label>
+</section>
+
+<section>
+<div class="cap"><h2>Temele 1–4</h2><span class="min">5 min · p. 1–8</span></div>
+<ul>
+<li><b>Tema 1</b> <a class="p" data-p="1">p. 1</a> Aria de sub f e 1, deci a<sub>1</sub> + a<sub>2</sub> = 1. R e integrala de la t la infinit. Media e a<sub>1</sub>/λ<sub>1</sub> + a<sub>2</sub>/λ<sub>2</sub>. <a class="p" data-p="2">p. 2</a> La f împart la 100, la z împart la 91, câte mai mergeau la 300 h.</li>
+<li><b>Tema 2</b> <a class="p" data-p="3">p. 3</a> Strâng desenul pe bucăți până rămân 3 blocuri în serie: R<sub>1</sub>·R<sub>8</sub>·R<sub>9</sub>.</li>
+<li><b>Tema 3</b> <a class="p" data-p="5">p. 5</a> Ca puntea, dar cu două piese care încurcă: P și blocul 3. Fiecare merge sau nu, deci 4 desene.</li>
+<li><b>Tema 4</b> <a class="p" data-p="7">p. 7</a> FMEA la bancomat. RPN = gravitate · apariție · detecție. Cel mai mare e 200: nu dă bani pentru că nu mai are numerar. Cu alarmă la nivel minim scade la 80.</li>
+</ul>
+<details><summary>Ce nu poate FMEA?</summary><p>Ia defectele pe rând, nu combinațiile lor. Pentru combinații se folosesc arborii de defectare. Iar notele S, O, D sunt subiective.</p></details>
+<label class="gata"><input type="checkbox"> Le știu</label>
+</section>
+
+<section>
+<div class="cap"><h2>Ultimele 3 minute</h2><span class="min">3 min</span></div>
+<p><b>Dacă observă ceva în PDF</b>, recunoști și spui varianta corectă:</p>
+<table>
+<tr><td><a class="p" data-p="5">p. 5</a></td><td>R<sub>2</sub> = R<sub>E</sub>·R<sub>F</sub>. Am scris I în loc de F.</td></tr>
+<tr><td><a class="p" data-p="23">p. 23</a></td><td>La 4a, prima formulă: e (1 − R<sub>E</sub>), nu R<sub>3</sub>.</td></tr>
+<tr><td><a class="p" data-p="9">p. 9</a></td><td>Titlul e „controlul <b>statistic</b>”.</td></tr>
+<tr><td><a class="p" data-p="18">p. 18</a></td><td>Lipsesc ultimele două puncte, la 942 h și 1000 h. Sunt și mai departe de dreaptă, deci concluzia e aceeași.</td></tr>
+<tr><td><a class="p" data-p="17">p. 17</a></td><td>N-am scris concluziile la graficele 2 și 3. Le spui tu: Weibull da, normala fuge la capete.</td></tr>
+</table>
+<p><b>Dacă te blochezi</b>, deschide graficul și descrie-l: ce e pe orizontală, ce e pe verticală, ce se întâmplă. De acolo te ajută el.</p>
+<p><b>Numere bune de ținut minte:</b></p>
+<table>
+<tr><td>200, 3/4</td><td>L1: eșantionul și A/R la AQL 0,65%</td></tr>
+<tr><td>231 h · 425</td><td>L2: t<sub>0,1</sub>, și câte mai mergeau la final</td></tr>
+<tr><td>2,97 · 613 h</td><td>L3: β și η la Weibull</td></tr>
+<tr><td>12 ori</td><td>L4: cât e mai sigur mesh decât inelul</td></tr>
+<tr><td>27,5 °C</td><td>L5: la atât se dublează λ la rezistor</td></tr>
+<tr><td>200 → 80</td><td>Tema 4: RPN înainte și după</td></tr>
+</table>
+<label class="gata"><input type="checkbox"> Gata, la somn</label>
+</section>
+
+</div>
+</main>
+<div id="pdf"></div>
+<script>
+const PDF = "CAF teme si referate.pdf", zona = document.getElementById("pdf"), lat = matchMedia("(min-width:1250px)");
+const adresa = p => encodeURI(PDF) + "?p=" + p + "#page=" + p + "&navpanes=0&view=FitH";
+let pagina = 0;
+function arata(p) {            // PDF-ul din dreapta, la pagina ceruta
+  pagina = p; zona.innerHTML = "";
+  const f = document.createElement("iframe"); f.title = "PDF-ul tau, pagina " + p; f.src = adresa(p); zona.append(f);
+}
+const inauntru = () => lat.matches && document.body.classList.contains("cu-pdf");
+document.querySelectorAll("a.p").forEach(a => {
+  a.href = adresa(a.dataset.p); a.target = "caf-pdf";
+  a.addEventListener("click", e => { if (inauntru()) { e.preventDefault(); arata(+a.dataset.p); } });
+});
+const verifica = () => { if (inauntru() && !pagina) arata(9); };
+lat.addEventListener("change", verifica); verifica();
+document.getElementById("btnpdf").onclick = e => {
+  const da = document.body.classList.toggle("cu-pdf"); e.target.textContent = da ? "Ascunde PDF-ul" : "Arată PDF-ul"; verifica();
+};
+let deschise = false;
+document.getElementById("toate").onclick = e => {
+  deschise = !deschise; document.querySelectorAll("details").forEach(d => d.open = deschise);
+  e.target.textContent = deschise ? "Ascunde răspunsurile" : "Arată răspunsurile";
+};
+const bife = [...document.querySelectorAll(".gata input")], CHEIE = "caf-colocviu";
+let stare = []; try { stare = JSON.parse(localStorage.getItem(CHEIE)) || []; } catch {}
+const scrie = () => {
+  const n = bife.filter(b => b.checked).length;
+  document.getElementById("cate").textContent = n + " / " + bife.length;
+  document.getElementById("prog").style.width = 100 * n / bife.length + "%";
+  try { localStorage.setItem(CHEIE, JSON.stringify(bife.map(b => b.checked))); } catch {}
+};
+bife.forEach((b, i) => { b.checked = !!stare[i]; b.onchange = scrie; }); scrie();
+</script>
+</body>
+</html>
