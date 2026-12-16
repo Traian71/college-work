@@ -78,3 +78,10 @@
   z 2,5 cm = 0,5 (−2…2). Caseta gri din fiecare model are coordonatele punctelor în mm față de origine.
 - Fișiere: `caf/Lucrarea 3/CAF L3 graficul N model.pdf` (N = 1…3), generate de `sursa/grafice_foaie_l3.py`. Scările din caseta gri a
   referatului (1 cm = 100 h etc.) sunt cele vechi; pentru desen contează modelele noi.
+
+## Scanurile de mână și PDF-ul master (16 dec 2026)
+- Traian a scris totul de mână: `caf/teme/teme_lucrari.pdf` (17 pagini: Temele 1–4 + referatele L1–L5) și
+  `caf/Lucrarea 3/foaie-milimetrica.pdf` (cele 3 grafice L3, cu punctele puse, fără drepte).
+- De făcut (cont nou de Claude): PDF master = scanul tăiat orizontal unde lipsesc tabele / unde e un tabel mâzgălit (acela scos),
+  cu tabelele din `CAF LN rezolvare.xlsx` inserate, plus dreptele trase pe cele 3 foi L3. Promptul complet:
+  `arhiva/caf/referate/PROMPT-master-pdf.md`. Nimic încărcat încă; termen 17 dec 08:59.
