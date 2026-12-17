@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=20261217c">
 </head>
 <body>
 <!--continut-->
@@ -21,7 +21,8 @@
 </aside>
 
 <div class="cronologie" id="cronologie">
-  <button id="reda" aria-label="Redă ultimele 24 de ore"></button>
+  <button id="reda" aria-label="Redă ultimele 24 de ore pe hartă" title="Redă ultimele 24 de ore pe hartă, oră cu oră"></button>
+  <span class="cron-eticheta">Ultimele 24 h</span>
   <input type="range" id="ora" min="0" max="23" value="23" aria-label="Ora afișată pe hartă">
   <output id="ora-txt" class="num">Acum</output>
 </div>
@@ -37,6 +38,6 @@
 </div>
 <!--/continut-->
 <script src="vendor/leaflet.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261217c"></script>
 </body>
 </html>

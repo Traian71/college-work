@@ -307,6 +307,16 @@ def detalii(statie):
     for p in POLUANTI:
         serii[p] = {"brut": [round(brut[p][t], 2) if t in brut[p] else None for t in timp],
                     "filtrat": [round(filtrat[p][t], 2) if t in filtrat[p] else None for t in timp]}
+    # vederea live: fiecare citire din ultima oră, neagregată (graficul avansează la fiecare citire nouă)
+    citiri = {p: {t: (b, f) for t, b, f in con.execute(
+        "SELECT timp, brut, filtrat FROM masuratori WHERE statie=? AND parametru=? AND timp > ? AND timp <= ? ORDER BY timp",
+        (statie, p, acum - 3600, acum))} for p in POLUANTI}
+    timp_r = sorted(set().union(*(citiri[p].keys() for p in POLUANTI)))
+    serii["recent"] = {"timp": timp_r}
+    for p in POLUANTI:
+        c = citiri[p]
+        serii["recent"][p] = {"brut": [round(c[t][0], 2) if t in c and c[t][0] is not None else None for t in timp_r],
+                              "filtrat": [round(c[t][1], 2) if t in c and c[t][1] is not None else None for t in timp_r]}
 
     zi = acum - 24 * 3600
     intervale = sum(con.execute(f"SELECT COUNT(DISTINCT timp - timp % {PAS}) FROM masuratori WHERE statie=? "

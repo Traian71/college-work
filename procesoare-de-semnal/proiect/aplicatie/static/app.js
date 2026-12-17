@@ -41,13 +41,14 @@
   };
 
   const S = { stare: null, demo: null, filtru: "toate", ordine: "poluat", ora: 23, selectat: null, detalii: null,
-              param: "pm25", brut: false, estimare: true, redare: null, conexiune: "pornire", eroareStatie: null };
-  const REIMPROSPATARE = 10000, REIMPROSPATARE_STATIE = 20000;
+              param: "pm25", interval: "live", brut: false, estimare: true, redare: null, conexiune: "pornire", eroareStatie: null };
+  const REIMPROSPATARE = 10000, REIMPROSPATARE_STATIE = 9000;
   const areDate = () => Boolean(S.stare && S.stare.acum);
   const $ = (sel) => document.querySelector(sel);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ZONA = "Europe/Bucharest";
   const hh = (t) => new Date(t * 1000).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", timeZone: ZONA });
+  const hhmmss = (t) => new Date(t * 1000).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: ZONA });
   const zi = (t) => new Date(t * 1000).toLocaleDateString("ro-RO", { weekday: "short", timeZone: ZONA }).replace(".", "");
   const data = (t) => new Date(t * 1000).toLocaleDateString("ro-RO", { day: "numeric", month: "short", timeZone: ZONA });
   const culoare = (n) => (n === null || n === undefined ? "var(--text-3)" : `var(--n${n})`);
@@ -309,10 +310,11 @@
       <section class="card">
         <div class="grafic-cap">
           <div class="segment" role="group" aria-label="Poluant">${["pm25", "pm10", "no2"].map((p) => `<button data-param="${p}" aria-pressed="${S.param === p}">${PARAM[p].n}</button>`).join("")}</div>
+          <div class="segment" role="group" aria-label="Interval">${[["live", "Live 1 h"], ["48h", "48 h"]].map(([k, t]) => `<button data-interval="${k}" aria-pressed="${S.interval === k}">${t}</button>`).join("")}</div>
           <label class="comutator"><input type="checkbox" id="brut" ${S.brut ? "checked" : ""}>Semnal brut</label>
         </div>
         <div class="grafic" id="grafic"></div>
-        <div class="legenda-grafic"><span><i></i>măsurat, filtrat</span><span><i class="p"></i>prognoză 24 h</span>${S.brut ? '<span><i class="b"></i>brut, de la senzor</span>' : ""}<span><i class="l"></i>limită legală</span></div>
+        <div class="legenda-grafic"><span><i></i>măsurat, filtrat</span>${S.interval === "live" ? '<span><i class="u"></i>ultima citire, la 30 s</span>' : '<span><i class="p"></i>prognoză 24 h</span>'}${S.brut ? '<span><i class="b"></i>brut, de la senzor</span>' : ""}<span><i class="l"></i>limită legală</span></div>
       </section>
       <section class="card ai">
         <div class="ai-cap">${ICON.ai}Prognoză AI<span>${sursaAi}</span></div>
@@ -339,8 +341,10 @@
   function grafic() {
     const box = $("#grafic");
     if (!box) return;
-    const d = S.detalii, p = S.param, ser = d.serii, prog = d.prognoza?.[p];
-    const W = Math.max(280, box.clientWidth), H = 176, st = 30, dr = 8, sus = 10, jos = 22;
+    const d = S.detalii, p = S.param;
+    const live = S.interval === "live" && d.serii.recent?.timp?.length > 1;
+    const ser = live ? d.serii.recent : d.serii, prog = live ? null : d.prognoza?.[p];
+    const W = Math.max(280, box.clientWidth), H = 176, st = 30, dr = live ? 46 : 8, sus = 10, jos = 22;
     const T = ser.timp, F = ser[p].filtrat, B = ser[p].brut;
     if (!T.length || F.every((v) => v === null)) {
       box.innerHTML = `<p class="gol">Încă nu sunt măsurători ${PARAM[p].n} la această stație.</p>`;
@@ -369,16 +373,21 @@
     let grid = "";
     for (let v = 0; v <= vmax; v += pas) grid += `<line class="grid" x1="${st}" x2="${W - dr}" y1="${y(v)}" y2="${y(v)}"/><text class="axa" x="${st - 6}" y="${y(v) + 3}" text-anchor="end">${v}</text>`;
     let axaX = "";
-    for (let t = t0 - (t0 % 3600) + 3600; t <= t1; t += 3600) {
+    if (live) for (let t = t0 - (t0 % 600) + 600; t <= t1; t += 600) {
+      if (x(t) > st + 14 && x(t) < W - dr - 16) axaX += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${sus}" y2="${H - jos}"/><text class="axa" x="${x(t)}" y="${H - 6}" text-anchor="middle">${hh(t)}</text>`;
+    }
+    else for (let t = t0 - (t0 % 3600) + 3600; t <= t1; t += 3600) {
       const ora = Number(new Date(t * 1000).toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: ZONA }));
       if (ora === 0) axaX += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${sus}" y2="${H - jos}"/><text class="axa" x="${x(t)}" y="${H - 6}" text-anchor="middle">${zi(t)}</text>`;
       else if (ora === 12 && x(t) > st + 14 && x(t) < W - 20) axaX += `<text class="axa" x="${x(t)}" y="${H - 6}" text-anchor="middle">12:00</text>`;
     }
     const acum = T[T.length - 1];
+    const iu = F.map((v, i) => (v === null ? -1 : i)).filter((i) => i >= 0).pop();
+    const ultim = iu === undefined ? null : { t: T[iu], v: F[iu] };
     const filt = linie(T, F);
     const zona = filt ? `${filt}L${x(acum).toFixed(1)},${y(0)}L${x(T.find((t, i) => F[i] !== null)).toFixed(1)},${y(0)}Z` : "";
     const banda = prog ? `M${PO.map((t, i) => `${x(t).toFixed(1)},${y(prog.sus[i]).toFixed(1)}`).join("L")}L${PO.map((t, i) => `${x(t).toFixed(1)},${y(prog.jos[i]).toFixed(1)}`).reverse().join("L")}Z` : "";
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${PARAM[p].n}: ultimele 48 de ore și prognoza pe 24 de ore">
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${PARAM[p].n}: ${live ? "fiecare citire din ultima oră" : "ultimele 48 de ore și prognoza pe 24 de ore"}">
       ${grid}${axaX}
       ${arataLimita ? `<line class="limita" x1="${st}" x2="${W - dr}" y1="${y(lim.v)}" y2="${y(lim.v)}"/><text class="limita-txt" x="${W - dr}" y="${y(lim.v) - 4}" text-anchor="end">${lim.t}</text>` : ""}
       ${banda ? `<path class="banda" d="${banda}"/>` : ""}
@@ -386,8 +395,10 @@
       ${S.brut ? `<clipPath id="decupaj"><rect x="${st}" y="${sus}" width="${W - st - dr}" height="${H - sus - jos}"/></clipPath><path class="brut" clip-path="url(#decupaj)" d="${linie(T, B)}"/>` : ""}
       <path class="filtrat" d="${filt}"/>
       ${prog ? `<path class="prog" d="M${x(acum).toFixed(1)},${y(F[F.length - 1] ?? PV[0]).toFixed(1)}L${linie(PO, PV).slice(1)}"/>` : ""}
-      <line class="acum" x1="${x(acum)}" x2="${x(acum)}" y1="${sus}" y2="${H - jos}"/>
-      <text class="axa" x="${x(acum) + 4}" y="${sus + 8}">acum</text>
+      ${live ? "" : `<line class="acum" x1="${x(acum)}" x2="${x(acum)}" y1="${sus}" y2="${H - jos}"/>
+      <text class="axa" x="${x(acum) + 4}" y="${sus + 8}">acum</text>`}
+      ${ultim ? `<circle class="halou" cx="${x(ultim.t).toFixed(1)}" cy="${y(ultim.v).toFixed(1)}" r="4"/><circle class="punct-live" cx="${x(ultim.t).toFixed(1)}" cy="${y(ultim.v).toFixed(1)}" r="3.5"/>
+      ${live ? `<text class="val-live num" x="${(x(ultim.t) + 8).toFixed(1)}" y="${(y(ultim.v) + 4).toFixed(1)}">${ultim.v.toLocaleString("ro-RO", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</text>` : ""}` : ""}
       <g id="ghid" style="display:none"><line class="ghid" y1="${sus}" y2="${H - jos}"/><circle class="punct-ghid" r="3.5"/></g>
     </svg><div class="indicatie num" id="indicatie" hidden></div>`;
 
@@ -402,7 +413,7 @@
       ghid.querySelector("circle").setAttribute("cx", x(q.t)); ghid.querySelector("circle").setAttribute("cy", y(q.v));
       ind.hidden = false;
       ind.style.left = `${Math.min(Math.max((x(q.t) / W) * 100, 16), 84)}%`;
-      ind.textContent = `${zi(q.t)} ${hh(q.t)} · ${fmt(q.v, p)} ${PARAM[p].u}${q.prog ? " (prognoză)" : S.brut && q.b !== null ? ` · brut ${fmt(q.b, p)}` : ""}`;
+      ind.textContent = `${live ? hhmmss(q.t) : `${zi(q.t)} ${hh(q.t)}`} · ${fmt(q.v, p)} ${PARAM[p].u}${q.prog ? " (prognoză)" : S.brut && q.b !== null ? ` · brut ${fmt(q.b, p)}` : ""}`;
     };
     svg.addEventListener("pointermove", muta);
     svg.addEventListener("pointerdown", muta);
@@ -471,6 +482,7 @@
     else if (t.id === "inapoi") inchide();
     else if (t.id === "reincearca" && S.selectat) deschide(S.selectat, { zbor: false });
     else if (t.dataset.param) { S.param = t.dataset.param; randeazaStatie(); }
+    else if (t.dataset.interval) { S.interval = t.dataset.interval; randeazaStatie(); }
     else if (t.id === "tema") schimbaTema();
   });
   $("#continut").addEventListener("change", (ev) => {
@@ -497,7 +509,7 @@
     if (!activa) { opresteRedarea(); oraTxt.textContent = "–"; }
   }
   cursor.addEventListener("input", () => { opresteRedarea(); seteazaOra(Number(cursor.value)); });
-  function opresteRedarea() { clearInterval(S.redare); S.redare = null; reda.innerHTML = ICON.play; reda.setAttribute("aria-label", "Redă ultimele 24 de ore"); }
+  function opresteRedarea() { clearInterval(S.redare); S.redare = null; reda.innerHTML = ICON.play; reda.setAttribute("aria-label", "Redă ultimele 24 de ore pe hartă"); reda.title = "Redă ultimele 24 de ore pe hartă, oră cu oră"; }
   reda.addEventListener("click", () => {
     if (S.redare) return opresteRedarea();
     if (!areDate()) return;
