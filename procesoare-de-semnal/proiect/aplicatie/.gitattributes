@@ -1,0 +1,3 @@
+# scripturile de shell și Makefile trebuie să aibă LF pe Mac, oricum ar fi setat git pe Windows
+*.sh text eol=lf
+Makefile text eol=lf

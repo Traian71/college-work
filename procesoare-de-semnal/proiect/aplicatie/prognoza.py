@@ -8,7 +8,10 @@ explicația și recomandarea, pe înțelesul oricui.
 import json
 import math
 import os
+import sqlite3
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from statistics import mean, median
 from zoneinfo import ZoneInfo
@@ -18,7 +21,9 @@ import prelucrare as pr
 ORA_LOCALA = ZoneInfo("Europe/Bucharest")
 MODEL = os.environ.get("VAZDUH_MODEL", "claude-opus-5-5")
 FOLOSESTE_CAMS = os.environ.get("VAZDUH_CAMS", "1") == "1"
-_cache_cams, _cache_comunitate = {}, {"timp": 0, "date": []}
+CALE_DB = None  # o setează server.py; firele din fundal își deschid propria conexiune
+_cache_cams, _cache_comunitate = {}, {"timp": 0, "date": [], "disponibil": None}
+_lacat_cams = threading.Lock()
 
 
 def ora_locala(t):
@@ -43,8 +48,9 @@ def cams(statie):
     if not FOLOSESTE_CAMS:
         return None
     cheie = statie["id"]
-    if cheie in _cache_cams and time.time() - _cache_cams[cheie][0] < 3600:
-        return _cache_cams[cheie][1]
+    with _lacat_cams:
+        if cheie in _cache_cams and time.time() - _cache_cams[cheie][0] < 3600:
+            return _cache_cams[cheie][1]
     try:
         import requests
         r = requests.get("https://air-quality-api.open-meteo.com/v1/air-quality", timeout=4, params={
@@ -57,7 +63,8 @@ def cams(statie):
                 for p, c in (("pm25", "pm2_5"), ("pm10", "pm10"), ("no2", "nitrogen_dioxide"))}
     except Exception:
         date = None
-    _cache_cams[cheie] = (time.time(), date)
+    with _lacat_cams:
+        _cache_cams[cheie] = (time.time(), date)
     return date
 
 
@@ -131,14 +138,27 @@ SCHEMA = {
 
 
 def are_cheie():
-    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+    """Textele le scrie Claude dacă serverul are o cheie (sau VAZDUH_AI=1 după `ant auth login`); VAZDUH_AI=0 le oprește."""
+    setare = os.environ.get("VAZDUH_AI", "auto")
+    if setare == "0":
+        return False
+    return setare == "1" or bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+
+
+_client = None
+_fundal = ThreadPoolExecutor(max_workers=2, thread_name_prefix="claude")
+_in_lucru, _esecuri = set(), {}
+_lacat_ai = threading.Lock()
+REINCEARCA = 600  # după o eroare, Claude se reîncearcă pentru aceeași cheie abia peste 10 minute
 
 
 def intreaba_claude(date):
+    global _client
     import anthropic
-    client = anthropic.Anthropic()
+    if _client is None:
+        _client = anthropic.Anthropic(timeout=45.0, max_retries=1)
     try:
-        raspuns = client.beta.messages.create(
+        raspuns = _client.beta.messages.create(
             model=MODEL,
             max_tokens=4000,
             betas=["server-side-fallback-2026-07-01"],
@@ -147,49 +167,85 @@ def intreaba_claude(date):
             system=SISTEM,
             messages=[{"role": "user", "content": json.dumps(date, ensure_ascii=False)}],
         )
-    except (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.APIStatusError):
+    except anthropic.AuthenticationError:
+        print("Claude: cheia ANTHROPIC_API_KEY nu e acceptată; rămân textele automate", flush=True)
+        return None
+    except anthropic.RateLimitError:
+        print("Claude: limita de cereri atinsă, reîncerc mai târziu", flush=True)
+        return None
+    except anthropic.APIStatusError as e:
+        print(f"Claude: eroare API {e.status_code}", flush=True)
+        return None
+    except anthropic.APIConnectionError:
+        print("Claude: fără conexiune la API", flush=True)
         return None
     if raspuns.stop_reason != "end_turn":
         return None
     text = next((b.text for b in raspuns.content if b.type == "text"), None)
-    return json.loads(text) if text else None
+    try:
+        return json.loads(text) if text else None
+    except ValueError:
+        return None
 
 
-def din_cache(con, cheie, calculeaza, durata=3600):
+def _calculeaza_in_fundal(cheie, calculeaza):
+    try:
+        rezultat = calculeaza()
+    except Exception as e:  # o eroare neprevăzută nu trebuie să oprească firul din fundal
+        print(f"Claude: {e!r}", flush=True)
+        rezultat = None
+    try:
+        if rezultat:
+            con = sqlite3.connect(CALE_DB, timeout=30)
+            with con:
+                con.execute("INSERT OR REPLACE INTO cache_ai VALUES (?,?,?)",
+                            (cheie, int(time.time()), json.dumps(rezultat, ensure_ascii=False)))
+            con.close()
+    finally:
+        with _lacat_ai:
+            _in_lucru.discard(cheie)
+            if not rezultat:
+                _esecuri[cheie] = time.time()
+
+
+def din_cache(con, cheie, calculeaza, reguli, durata=3600):
+    """Textul de la Claude dacă e deja în cache; altfel textul după reguli acum, iar Claude îl scrie în fundal
+    (pagina nu așteaptă API-ul; la următoarea reîmprospătare apare textul lui Claude)."""
     rand = con.execute("SELECT creat, continut FROM cache_ai WHERE cheie=?", (cheie,)).fetchone()
     if rand and time.time() - rand[0] < durata:
         return json.loads(rand[1])
-    rezultat = calculeaza()
-    if rezultat.get("sursa") == "claude":
-        with con:
-            con.execute("INSERT OR REPLACE INTO cache_ai VALUES (?,?,?)",
-                        (cheie, int(time.time()), json.dumps(rezultat, ensure_ascii=False)))
-    return rezultat
+    if are_cheie() and CALE_DB:
+        with _lacat_ai:
+            libera = cheie not in _in_lucru and time.time() - _esecuri.get(cheie, 0) > REINCEARCA
+            if libera:
+                _in_lucru.add(cheie)
+        if libera:
+            _fundal.submit(_calculeaza_in_fundal, cheie, calculeaza)
+    return reguli()
 
 
 def text_statie(con, statie, istoric, prog, acum):
     def reguli():
         return dict(reguli_statie(statie, prog, acum), sursa="reguli")
 
-    def calculeaza():
-        if not are_cheie():
-            return reguli()
-        date = {
-            "statie": {"nume": statie["nume"], "tip": statie["tip"], "sector": statie.get("sector")},
-            "ora_curenta": hh(acum),
-            "acum": statie["ultim"],
-            "indice_acum": pr.NIVELURI[statie["nivel"]] if statie["nivel"] is not None else None,
-            "ultimele_24h_pm25": [round(v) for t, v in sorted(istoric.get("pm25", {}).items()) if t > acum - 86400],
-            "prognoza": {p: {"ore": [hh(t) for t in prog["ore"]], "valori": prog[p]["valoare"]}
-                         for p in ("pm25", "pm10", "no2") if p in prog},
-            "cel_mai_curat_interval": ({"de_la": hh(prog["fereastra"]["start"]), "pana_la": hh(prog["fereastra"]["sfarsit"])}
-                                       if prog.get("fereastra") else None),
-            "praguri_indice_european_pm25": pr.PRAGURI_INDICE["pm25"],
-        }
-        text = intreaba_claude(date)
-        return dict(text, sursa="claude", model=MODEL) if text else reguli()
+    date = {
+        "statie": {"nume": statie["nume"], "tip": statie["tip"], "sector": statie.get("sector")},
+        "ora_curenta": hh(acum),
+        "acum": statie["ultim"],
+        "indice_acum": pr.NIVELURI[statie["nivel"]] if statie["nivel"] is not None else None,
+        "ultimele_24h_pm25": [round(v) for t, v in sorted(istoric.get("pm25", {}).items()) if t > acum - 86400],
+        "prognoza": {p: {"ore": [hh(t) for t in prog["ore"]], "valori": prog[p]["valoare"]}
+                     for p in ("pm25", "pm10", "no2") if p in prog},
+        "cel_mai_curat_interval": ({"de_la": hh(prog["fereastra"]["start"]), "pana_la": hh(prog["fereastra"]["sfarsit"])}
+                                   if prog.get("fereastra") else None),
+        "praguri_indice_european_pm25": pr.PRAGURI_INDICE["pm25"],
+    }
 
-    return din_cache(con, f"statie:{statie['id']}:{acum // 3600}", calculeaza)
+    def calculeaza():
+        text = intreaba_claude(date) if statie["nivel"] is not None else None
+        return dict(text, sursa="claude", model=MODEL) if text else None
+
+    return din_cache(con, f"statie:{statie['id']}:{acum // 3600}", calculeaza, reguli)
 
 
 NUME = {"pm25": "PM2.5", "pm10": "PM10", "no2": "NO₂"}
@@ -228,45 +284,52 @@ def rezumat_oras(con, statii, alerte, acum):
     baza = {"nivel": nivel, "cel_mai_curat": curat["id"], "cel_mai_poluat": poluat["id"]}
 
     def reguli():
-        text = (f"Cel mai curat aer e acum la {curat['nume']}, iar cel mai încărcat la {poluat['nume']}"
-                f" ({NUME[poluat['dominant']]} {poluat['ultim'][poluat['dominant']]:.0f} µg/m³).")
+        valoare = f"{NUME[poluat['dominant']]} {poluat['ultim'][poluat['dominant']]:.0f} µg/m³"
+        if curat["id"] == poluat["id"]:
+            text = f"Acum doar {curat['nume']} are măsurători din ultima oră ({valoare})."
+        else:
+            text = (f"Cel mai curat aer e acum la {curat['nume']}, iar cel mai încărcat la {poluat['nume']}"
+                    f" ({valoare}).")
         if alerte:
-            text += f" {len(alerte)} {'depășire' if len(alerte) == 1 else 'depășiri'} ale limitelor legale în ultimele 24 de ore."
+            text += (" O depășire a limitelor legale" if len(alerte) == 1
+                     else f" {len(alerte)} depășiri ale limitelor legale") + " în ultimele 24 de ore."
         return dict(baza, text=text, sursa="reguli")
 
+    date = {"ora_curenta": hh(acum), "indice_oras": pr.NIVELURI[nivel],
+            "statii": [{"nume": s["nume"], "tip": s["tip"], "pm25": s["ultim"].get("pm25"),
+                        "pm10": s["ultim"].get("pm10"), "no2": s["ultim"].get("no2"),
+                        "indice": pr.NIVELURI[s["nivel"]]} for s in cu_date],
+            "depasiri_legale_24h": [f"{a['nume']}: {a['text']}" for a in alerte]}
+
     def calculeaza():
-        if not are_cheie():
-            return reguli()
-        date = {"ora_curenta": hh(acum), "indice_oras": pr.NIVELURI[nivel],
-                "statii": [{"nume": s["nume"], "tip": s["tip"], "pm25": s["ultim"].get("pm25"),
-                            "pm10": s["ultim"].get("pm10"), "no2": s["ultim"].get("no2"),
-                            "indice": pr.NIVELURI[s["nivel"]]} for s in cu_date],
-                "depasiri_legale_24h": [f"{a['nume']}: {a['text']}" for a in alerte]}
         text = intreaba_claude(date)
         if not text:
-            return reguli()
+            return None
         return dict(baza, text=f"{text['rezumat']} {text['recomandare']}".strip(), sursa="claude", model=MODEL)
 
-    return din_cache(con, f"oras:{acum // 3600}", calculeaza)
+    rezultat = din_cache(con, f"oras:{acum // 3600}", calculeaza, reguli)
+    return dict(rezultat, **baza)  # stațiile extreme se iau din datele de acum, chiar dacă textul e din cache
 
 
 def senzori_comunitate():
     """Senzorii cetățenilor din rețeaua Sensor.Community, pe o rază de 15 km de centru (cache 5 minute)."""
     if time.time() - _cache_comunitate["timp"] < 300:
-        return _cache_comunitate["date"]
-    date = []
+        return {"senzori": _cache_comunitate["date"], "disponibil": _cache_comunitate["disponibil"]}
+    date, disponibil = [], True
     try:
         import requests
-        r = requests.get("https://data.sensor.community/airrohr/v1/filter/area=44.4268,26.1025,15", timeout=6,
+        r = requests.get("https://data.sensor.community/airrohr/v1/filter/area=44.4268,26.1025,15", timeout=8,
                          headers={"User-Agent": "vazduh/1.0 (proiect studentesc UPB)"})
         r.raise_for_status()
-        for m in r.json():
+        vazuti = set()
+        for m in sorted(r.json(), key=lambda m: m.get("timestamp", ""), reverse=True):
             valori = {v["value_type"]: v["value"] for v in m.get("sensordatavalues", [])}
-            if "P1" in valori and "P2" in valori:
+            if "P1" in valori and "P2" in valori and m["sensor"]["id"] not in vazuti:
+                vazuti.add(m["sensor"]["id"])  # API-ul dă mai multe citiri pe senzor: o păstrăm pe ultima
                 date.append({"id": m["sensor"]["id"], "lat": float(m["location"]["latitude"]),
                              "lon": float(m["location"]["longitude"]), "pm10": float(valori["P1"]),
                              "pm25": float(valori["P2"]), "timp": m.get("timestamp")})
     except Exception:
-        date = _cache_comunitate["date"]
-    _cache_comunitate.update(timp=time.time(), date=date)
-    return date
+        date, disponibil = _cache_comunitate["date"], bool(_cache_comunitate["date"])
+    _cache_comunitate.update(timp=time.time(), date=date, disponibil=disponibil)
+    return {"senzori": date, "disponibil": disponibil}

@@ -52,9 +52,7 @@
   - `statii.json`: 18 stații (6 trafic, 5 parcuri, 4 școli, 3 industrial), coordonate aproximative.
   - `static/`: `index.html`, `app.css`, `app.js` (fără framework), `harta.json` (contur ANCPI CC BY 4.0, cartiere
     OSM ODbL, din pachetele npm @nspot; generat cu `sursa/aplicatie/construieste_harta.py`), `vendor/leaflet`.
-- **Pornire:** `pip install -r requirements.txt`, `python3 pregatire_date.py --sursa reale --zile 30`,
-  `CHEIE_INGEST=... ANTHROPIC_API_KEY=... python3 server.py` (port 5000), apoi
-  `python3 simulator.py --cheie ... --interval 600` (timp real; implicit 10 s între seturi).
+- **Pornire:** (versiunea de atunci, port 5000; înlocuită de `./porneste.sh` pe portul 8050, vezi secțiunea din 17 dec).
 - **Testat aici:** server + simulator prin HTTP, toate rutele, previzualizarea pe desktop/telefon, luminos/întunecat.
 - **Previzualizare (date demonstrative):** https://claude.ai/artifact/4fGRNyKrKr5kX7mQzb7PNC (privat), fișierele în
   `sursa/previzualizare/`, refăcute cu `sursa/aplicatie/export_demo.py` + `construieste_previzualizare.py`.
@@ -66,3 +64,64 @@
   (RNMCA, Sensor.Community, InfoAer, Airly, uRADMonitor, IQAir/WAQI, Google AQ API, CAMS, Legea 104/2011, Directiva 2024/2881,
   CJUE C-638/18), SWOT în tabel 2×2, ce rezultă pentru etapele următoare. Sursa: `sursa/Analiza_P3.html` (din `sursa/analiza-p3.md`,
   fără afirmațiile greu de verificat). **Status: submitted, 3 dec 2026.**
+
+## Rulare pe macOS cu senzori simulați (17 dec 2026)
+
+- **Cerere (Traian, prin sesiunea PC):** aplicația a fost prezentată; profesorul a cerut punctele slabe, optimizare
+  și cum ar ieși pe piață. Acum: (1) aplicația 100% funcțională, fiecare buton, filtru, pagină și hartă face ce
+  promite, fără erori în consolă și fără funcții moarte, interfața rămâne cum e; (2) programe Python care simulează
+  senzori și trimit date continuu, pe baza seturilor de date ale proiectului, pornind de la trimiterea optimizată
+  existentă; (3) pachet pentru macOS: `git clone`/`git pull` și o singură comandă; (4) testat tot; (5) push pe `main`,
+  context pentru agentul de pe **MacBook-ul lui** (deși CLAUDE.md zice că Mac-ul nu mai e folosit, acum vrea s-o ruleze
+  pe un MacBook) și un README lângă cod.
+- **Pornire pe Mac, pas cu pas** (detalii în `procesoare-de-semnal/proiect/aplicatie/README.md`):
+  1. o dată: `xcode-select --install`, Homebrew (https://brew.sh), `brew install uv`;
+  2. `git clone https://github.com/Traian71/college-work.git` (sau `git pull`), apoi
+     `cd college-work/procesoare-de-semnal/proiect/aplicatie`;
+  3. `./porneste.sh` (sau `make run`): uv instalează Python 3.12 (`.python-version`) și pachetele din `uv.lock` în
+     `.venv`, se descarcă 8 zile de date reale în `date/masuratori.csv` dacă lipsesc (fără internet: sintetice),
+     pornește serverul, pornește simulatorul (istoric 7 zile în ~5 s, apoi o citire la 30 s de la fiecare nod) și
+     deschide http://localhost:8050. Ctrl+C oprește tot.
+- **Porturi:** doar **8050** (API + interfață). 5000 nu, pe macOS îl ia AirPlay Receiver. Serverul ascultă pe
+  127.0.0.1 și ::1; `./porneste.sh --lan` ascultă pe toate interfețele (telefonul din același Wi-Fi).
+- **Verifici că datele curg:** `make verifica` (două citiri ale `/api/sanatate` la 40 s: măsurători noi și vechimea
+  ultimei citiri pe stație), rândurile `[senzori] … · 216/min` din terminal, „Live · HH:MM” care avansează,
+  „Ritm de raportare: la 30 s” în pagina unei stații, `date/jurnal/*.log`.
+- **Ce s-a schimbat:**
+  - `simulator.py` rescris: 18 noduri virtuale (câte un fir), semnalul din set redat pe ora reală pe zile întregi și
+    în buclă (rulează oricât; vechiul simulator se oprea după 6 ore de date redate și le punea în viitor), senzor
+    virtual cu zgomot, derivă AR(1), vârfuri false și lipsuri −200; trimitere pe loturi JSON, keep-alive, gzip la
+    loturi mari, store-and-forward când serverul cade; completează istoricul doar de la ultima citire primită.
+  - `pregatire_date.py --sursa reale` reparat și testat (avea împărțire la zero la câmpuri goale din arhivă și lăsa
+    stații fără date): descărcare paralelă (~25 s pentru 8 zile), SDS011/SPS30 + BME280 până la 3 km, altfel PM
+    din CAMS și vremea din Open-Meteo, pe fiecare mărime; reîncercări la 503. Implicit 8 zile.
+  - `server.py`: seriile și mediile orare agregate în SQL pe intervale de 10 minute (merge la orice ritm de
+    trimitere), tabel `noduri` cu ultima citire pe stație, stații „fără semnal” după 15 min, `/api/sanatate`,
+    gzip la ingest, respinge timpi din viitor, un singur scriitor SQLite, cache 3 s la `/api/stare`, retenție 8 zile,
+    waitress, JSON la 404.
+  - `prognoza.py`: textele Claude se cer în fundal (pagina nu mai așteaptă API-ul), cache negativ 10 min la erori,
+    timeout 45 s, erori tratate pe tipuri; `VAZDUH_AI=1` pentru `ant auth login`, `VAZDUH_AI=0` le oprește;
+    senzorii cetățeni deduplicați, cu `disponibil`.
+  - Interfața (același design): actualizare live la 10 s (stația deschisă la 20 s), stări „Aștept date” și „Fără
+    conexiune” cu reîncercare (înainte cădea pe un `demo.json` inexistent), fiecare stație are adresa ei
+    (`#statie=unirii`, merg Înapoi și Escape), încărcare/eroare cu „Reîncearcă” la stație, „Fără semnal” în listă și
+    pe hartă, eticheta cartierelor cu PM2.5 estimat, stratul „Străzi” mutat pe OpenStreetMap (CARTO cere acum cheie
+    și afișa „API KEY REQUIRED”), senzorii cetățeni cu număr/„indisponibil acum”, „Ritm de raportare” și vechimea
+    ultimei citiri, bare fără NaN, fără „-0 °C”, panoul se rescrie doar când se schimbă ceva (nu mai pierde clicuri),
+    cronologia nu mai intră sub butoanele de zoom, favicon (fără 404).
+  - Nou: `porneste.sh`, `porneste.py` (lansator; cheia de ingest în `date/cheie_ingest`), `Makefile`,
+    `pyproject.toml` + `uv.lock` + `.python-version` (3.12), `.gitattributes` (LF la scripturi), `README.md`.
+- **Testat (pe PC-ul cu Windows, 17 dec):** date reale descărcate; lansatorul complet prin `uv run` și prin
+  `porneste.sh` (Git Bash); date reale și `--sursa demo`; în browserul din aplicație, la 1440×900, 1280×800 și
+  telefon 375×812: filtre, ordonare, temă, listă, marcaje, alertă (NO₂ > 200 injectat), pagina stației (PM2.5/PM10/NO₂,
+  semnal brut, survol pe grafic), Înapoi/Escape/butonul browserului, cronologie (redare, pauză, cursor), zoom,
+  legendă (estimare, senzori cetățeni, străzi, luminos/întunecat), foaia de jos și legenda pe telefon; serverul
+  oprit și repornit (pagina și simulatorul își revin, citirile păstrate se trimit); validarea la ingest (401, 400,
+  timp în viitor, stație necunoscută, −200); `porneste.py --verifica`; previzualizarea din arhivă încă merge.
+  Consola fără erori, în afară de `ERR_CONNECTION_REFUSED` cât timp serverul e oprit intenționat.
+- **Ce rămâne / neverificat:** nu a rulat pe un Mac (aici uv nu poate instala Python-ul lui, testele au folosit
+  Python 3.14 de pe PC): la prima rulare pe MacBook verifică `./porneste.sh` (bash 3.2, `brew install uv`, descărcarea
+  Python 3.12, deschiderea browserului) și `make verifica`. Textele scrise de Claude netestate cu o cheie reală (doar
+  ramura de eroare). Artefactul de previzualizare (`sursa/previzualizare/`) nu e refăcut cu interfața nouă.
+  Dacă `./porneste.sh` dă „permission denied”, bitul de execuție nu s-a păstrat: `chmod +x porneste.sh`.
+- **Status:** gata de rulat pe Mac; urcat pe `main` (17 dec 2026).

@@ -41,7 +41,9 @@
   };
 
   const S = { stare: null, demo: null, filtru: "toate", ordine: "poluat", ora: 23, selectat: null, detalii: null,
-              param: "pm25", brut: false, estimare: true, redare: null };
+              param: "pm25", brut: false, estimare: true, redare: null, conexiune: "pornire", eroareStatie: null };
+  const REIMPROSPATARE = 10000, REIMPROSPATARE_STATIE = 20000;
+  const areDate = () => Boolean(S.stare && S.stare.acum);
   const $ = (sel) => document.querySelector(sel);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const ZONA = "Europe/Bucharest";
@@ -54,27 +56,47 @@
     const i = PRAGURI[p].findIndex((x) => v <= x);
     return i === -1 ? 5 : i;
   };
-  const fmt = (v, p) => (v === null || v === undefined ? "–" : p === "co" ? v.toLocaleString("ro-RO", { maximumFractionDigits: 2 }) : Math.round(v).toLocaleString("ro-RO"));
+  const fmt = (v, p) => (v === null || v === undefined ? "–" : p === "co" ? v.toLocaleString("ro-RO", { maximumFractionDigits: 2 }) : (Math.round(v) || 0).toLocaleString("ro-RO"));
+
+  // panoul se rescrie doar dacă s-a schimbat ceva (reîmprospătarea la 10 s nu pierde clicuri, focus sau survolul)
+  let ultimulPanou = "";
+  function seteazaPanou(html) {
+    if (html === ultimulPanou) return false;
+    const cont = $("#continut"), activ = document.activeElement;
+    const cheie = activ && cont.contains(activ) ? ["id", "data-id", "data-filtru", "data-param"]
+      .map((a) => activ.getAttribute(a) && `[${a}="${CSS.escape(activ.getAttribute(a))}"]`).find(Boolean) : null;
+    cont.innerHTML = html;
+    ultimulPanou = html;
+    if (cheie) cont.querySelector(cheie)?.focus();
+    return true;
+  }
   const svgTip = (tip, n, extra = "") => `<svg viewBox="0 0 34 34" style="--c:${culoare(n)}" ${extra}>${TIPURI[tip].forma}${TIPURI[tip].glif}</svg>`;
   const tipMic = (tip) => `<svg viewBox="0 0 34 34">${TIPURI[tip].forma}</svg>`;
 
   // ---------- date: API-ul serverului sau, fără server, setul demonstrativ ----------
+  // window.VAZDUH_DEMO e setat doar de previzualizarea statică (arhiva/.../previzualizare), care are demo.json
   async function incarcaStare() {
-    if (!window.VAZDUH_DEMO && S.demo !== true) {
-      try {
-        const r = await fetch("api/stare", { cache: "no-store" });
-        const d = r.ok ? await r.json() : null;
-        if (d && d.acum) { S.stare = d; S.demo = false; return; }
-      } catch (e) { /* fără server: trecem pe datele demonstrative */ }
+    if (window.VAZDUH_DEMO) {
+      if (!S.demoDate) S.demoDate = await (await fetch("demo.json")).json();
+      S.stare = S.demoDate.stare;
+      S.demo = true;
+      S.conexiune = "ok";
+      return;
     }
-    const r = await fetch("demo.json");
-    S.demoDate = await r.json();
-    S.stare = S.demoDate.stare;
-    S.demo = true;
+    S.demo = false;
+    try {
+      const r = await fetch("api/stare", { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      S.stare = await r.json();
+      S.conexiune = S.stare.acum ? "ok" : "asteapta";
+    } catch (e) {
+      S.conexiune = "eroare";  // serverul nu răspunde: păstrăm ultimele date și reîncercăm
+    }
   }
   async function incarcaStatie(id) {
     if (S.demo) return S.demoDate.statii[id];
     const r = await fetch(`api/statie/${encodeURIComponent(id)}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   }
 
@@ -99,10 +121,13 @@
     const g = await (await fetch("harta.json")).json();
     for (const c of g.cartiere) {
       const strat = L.geoJSON(c.geometrie, { style: { className: "cartier" } }).addTo(harta);
-      strat.bindTooltip(c.nume, { sticky: true, className: "eticheta-cartier", direction: "top", offset: [0, -10] });
       const inel = c.geometrie.coordinates.reduce((a, p) => (p[0].length > a.length ? p[0] : a), []);
       const centru = inel.reduce((a, [x, y]) => [a[0] + y / inel.length, a[1] + x / inel.length], [0, 0]);
-      cartiere.push({ strat, centru });
+      const cartier = { strat, centru, nume: c.nume, estimare: null };
+      strat.bindTooltip(() => (S.estimare && cartier.estimare !== null
+        ? `${esc(cartier.nume)} · PM2.5 estimat ~${fmt(cartier.estimare)} µg/m³`
+        : esc(cartier.nume)), { sticky: true, className: "eticheta-cartier", direction: "top", offset: [0, -10] });
+      cartiere.push(cartier);
     }
     for (const s of g.sectoare) L.geoJSON(s.geometrie, { style: { className: "sector" }, interactive: false }).addTo(harta);
     L.geoJSON(g.oras, { style: { className: "contur-oras" }, interactive: false }).addTo(harta);
@@ -116,7 +141,8 @@
 
   // estimarea PM2.5 pe cartiere: interpolare cu inversul pătratului distanței (IDW) față de stații
   function coloreazaCartiere() {
-    const puncte = S.stare.statii.map((s) => [[s.lat, s.lon], valoareLa(s, S.ora, "pm25")]).filter((p) => p[1] !== null);
+    const puncte = areDate()
+      ? S.stare.statii.map((s) => [[s.lat, s.lon], valoareLa(s, S.ora, "pm25")]).filter((p) => p[1] !== null) : [];
     for (const c of cartiere) {
       let sw = 0, sv = 0;
       for (const [poz, v] of puncte) {
@@ -124,6 +150,7 @@
         if (d > 5) continue;
         sw += 1 / (d * d); sv += v / (d * d);
       }
+      c.estimare = sw ? sv / sw : null;
       const n = sw ? nivel("pm25", sv / sw) : null;
       c.strat.eachLayer((l) => {
         const el = l.getElement && l.getElement();
@@ -137,13 +164,14 @@
 
   function valoareLa(s, i, p) {
     if (i === 23) return s.ultim ? s.ultim[p] ?? null : null;
-    const h = s.istoric[i];
+    const h = s.istoric?.[i];
     if (!h) return null;
     return p === "pm25" ? h.pm25 ?? null : h.dominant === p ? h.valoare : null;
   }
-  const nivelLa = (s, i) => (i === 23 ? s.nivel : s.istoric[i]?.nivel ?? null);
+  const nivelLa = (s, i) => (i === 23 ? s.nivel ?? null : s.istoric?.[i]?.nivel ?? null);
 
   function deseneazaMarcaje() {
+    if (!S.stare) return;
     for (const s of S.stare.statii) {
       if (!marcaje[s.id]) {
         const icon = L.divIcon({ className: "marcaj", html: svgTip(s.tip, null), iconSize: [34, 34], iconAnchor: [17, 17] });
@@ -155,6 +183,7 @@
       el.querySelector("svg").style.setProperty("--c", culoare(nivelLa(s, S.ora)));
       el.classList.toggle("ales", S.selectat === s.id);
       el.classList.toggle("stins", S.filtru !== "toate" && s.tip !== S.filtru);
+      el.classList.toggle("fara-semnal", Boolean(s.fara_semnal) && S.ora === 23);
       marcaje[s.id].setZIndexOffset(S.selectat === s.id ? 1000 : 0);
     }
   }
@@ -165,25 +194,50 @@
     return n.length ? n[Math.floor((n.length - 1) / 2)] : null;
   }
 
+  // eticheta „Live” din colț: ora ultimei măsurători sau starea legăturii cu serverul
+  function eticheta(t) {
+    if (S.demo) return `<span class="live demo"><i></i>Demo · ${data(S.stare.acum)}, ${hh(S.stare.acum)}</span>`;
+    if (S.conexiune === "eroare") return '<span class="live offline" title="Reîncerc automat"><i></i>Fără conexiune</span>';
+    if (!t) return '<span class="live demo"><i></i>Aștept date</span>';
+    return `<span class="live"><i></i>Live · ${hh(t)}</span>`;
+  }
+  const butonTema = `<button class="buton-tema" id="tema" aria-label="Schimbă tema">${ICON.tema}</button>`;
+
+  // fără date: serverul nu răspunde sau încă n-a primit nimic de la senzori
+  function randeazaAsteptare() {
+    const eroare = S.conexiune === "eroare";
+    seteazaPanou(`
+      <header class="cap"><div class="marca">${ICON.marca}văzduh</div><span class="oras">București</span>${eticheta(null)}${butonTema}</header>
+      <section class="rezumat-oras" aria-live="polite">
+        <div class="eticheta">${eroare ? "Serverul nu răspunde" : "Se așteaptă datele"}</div>
+        <div class="nivel-mare"><span class="punct se-incarca" style="--c:var(--text-3)"></span>${eroare ? "Fără conexiune" : "Fără date încă"}</div>
+        <p>${eroare
+          ? "Nu pot ajunge la serverul Văzduh. Verifică terminalul în care ai pornit <code>./porneste.sh</code>; pagina reîncearcă singură."
+          : "Serverul rulează, dar n-a primit încă măsurători de la senzori. Simulatorul pornit de <code>./porneste.sh</code> completează întâi istoricul (câteva secunde), apoi trimite date live. Pagina se actualizează singură."}</p>
+      </section>
+      <p class="subsol">${S.stare ? `${S.stare.statii.length} stații proprii` : "Văzduh"} · indicele european al calității aerului (EEA)</p>`);
+  }
+
   function randeazaAcasa() {
+    if (!areDate()) return randeazaAsteptare();
     const st = S.stare, i = S.ora, live = i === 23;
     const statii = st.statii
       .filter((s) => S.filtru === "toate" || s.tip === S.filtru)
       .map((s) => {
         const p = (live ? s.dominant : s.istoric[i]?.dominant) || "pm25";
-        return { s, n: nivelLa(s, i), p, v: valoareLa(s, i, p) };
+        return { s, n: nivelLa(s, i), p, v: valoareLa(s, i, p), stins: live && s.fara_semnal };
       })
       .sort((a, b) => (S.ordine === "poluat" ? 1 : -1) * (((b.n ?? -1) - (a.n ?? -1)) || ((b.v ?? 0) - (a.v ?? 0))));
     const n = live && st.oras ? st.oras.nivel : nivelOras(i);
     const ora = live ? st.acum : st.statii[0].istoric[i].ora;
-    const sursa = st.oras?.sursa === "claude" ? "Rezumat scris de Claude" : S.demo ? "Rezumat automat · pe server îl scrie Claude" : "Rezumat automat";
+    const sursa = st.oras?.sursa === "claude" ? "Rezumat scris de Claude" : S.demo ? "Rezumat automat · pe server îl scrie Claude" : "Rezumat automat, după reguli";
 
-    $("#continut").innerHTML = `
+    seteazaPanou(`
       <header class="cap">
         <div class="marca">${ICON.marca}văzduh</div>
         <span class="oras">București</span>
-        <span class="live ${S.demo ? "demo" : ""}"><i></i>${S.demo ? `Demo · ${data(st.acum)}, ${hh(st.acum)}` : `Live · ${hh(st.acum)}`}</span>
-        <button class="buton-tema" id="tema" aria-label="Schimbă tema">${ICON.tema}</button>
+        ${eticheta(st.acum)}
+        ${butonTema}
       </header>
       <section class="rezumat-oras" aria-live="polite">
         <div class="eticheta">${live ? "Aerul acum" : `Aerul la ${hh(ora)}`}</div>
@@ -202,35 +256,49 @@
       <div>
         <div class="lista-cap"><span>${statii.length} ${statii.length === 1 ? "stație" : "stații"}</span>
           <button id="ordine">${S.ordine === "poluat" ? "Cele mai poluate întâi" : "Cele mai curate întâi"} ⇅</button></div>
-        <ul class="lista">${statii.map(({ s, n, p, v }) => `
+        <ul class="lista">${statii.map(({ s, n, p, v, stins }) => `
           <li><button class="rand ${S.selectat === s.id ? "ales" : ""}" data-id="${esc(s.id)}">
             ${svgTip(s.tip, n)}
             <span><b>${esc(s.nume)}</b><small>${TIPURI[s.tip].nume}${s.sector ? ` · Sector ${s.sector}` : ""}</small></span>
             <span class="val num"><b>${fmt(v, p)}</b><small>${PARAM[p].n}</small></span>
-            <span class="pastila" style="--c:${culoare(n)}">${n === null ? "–" : NIVELURI[n]}</span>
+            <span class="pastila" style="--c:${stins ? "var(--text-3)" : culoare(n)}">${stins ? "Fără semnal" : n === null ? "–" : NIVELURI[n]}</span>
           </button></li>`).join("")}
         </ul>
+        ${statii.length ? "" : '<p class="gol">Nicio stație de acest tip.</p>'}
       </div>
-      <p class="subsol">${S.stare.statii.length} stații proprii · un set de măsurători la 10 minute · indicele european al calității aerului (EEA)</p>`;
+      <p class="subsol">${S.stare.statii.length} stații proprii · date prelucrate la sosire (median, medie mobilă, corecție de umiditate) · indicele european al calității aerului (EEA)</p>`);
   }
 
   // ---------- panoul: o stație ----------
+  // cât timp vin detaliile stației (sau dacă nu vin), panoul arată deja numele ei
+  function randeazaIncarcare(id) {
+    const s = S.stare?.statii.find((q) => q.id === id);
+    seteazaPanou(`
+      <div class="cap-statie"><button class="inapoi" id="inapoi">${ICON.inapoi}Stații</button>${eticheta(s?.ultima)}</div>
+      <div class="titlu-statie"><h2>${esc(s?.nume || id)}</h2>
+        <p>${s ? `${TIPURI[s.tip].nume}${s.sector ? ` · Sector ${s.sector}` : ""}` : ""}</p></div>
+      ${S.eroareStatie
+        ? `<section class="card"><p>Nu am putut încărca datele stației (${esc(S.eroareStatie)}).</p><button class="buton-text" id="reincearca">Reîncearcă</button></section>`
+        : '<section class="card se-incarca-card" aria-busy="true"><p>Se încarcă măsurătorile și prognoza…</p></section>'}`);
+  }
+
   function randeazaStatie() {
     const d = S.detalii, n = d.nivel, dom = d.dominant || "pm25";
     const metrici = ["pm25", "pm10", "no2", "co", "temp", "umid"].map((p) => {
-      const v = d.ultim[p];
-      const nv = p === "co" ? (v < 5 ? 0 : v < 10 ? 2 : 4) : nivel(p, v);
-      const fr = p === "temp" ? (v + 10) / 50 : (v ?? 0) / PARAM[p].max;
+      const v = d.ultim[p] ?? null;
+      const nv = v === null ? null : p === "co" ? (v < 5 ? 0 : v < 10 ? 2 : 4) : nivel(p, v);
+      const fr = v === null ? 0 : p === "temp" ? (v + 10) / 50 : v / PARAM[p].max;
       return `<div class="metrica"><span>${PARAM[p].n}</span><b class="num">${fmt(v, p)}<small>${PARAM[p].u}</small></b>
         <div class="bara"><i style="width:${Math.max(4, Math.min(100, fr * 100)).toFixed(0)}%;--c:${nv === null ? "var(--text-3)" : culoare(nv)}"></i></div></div>`;
     }).join("");
     const ai = d.ai || {};
-    const sursaAi = ai.sursa === "claude" ? `Claude · ${hh(d.calitate.ultima_citire)}` : S.demo ? "Exemplu · pe server îl scrie Claude" : "Calculat automat";
+    const sursaAi = ai.sursa === "claude" ? `Claude · ${hh(d.calitate.ultima_citire)}` : S.demo ? "Exemplu · pe server îl scrie Claude" : "Calculat automat, după reguli";
     const f = d.prognoza?.fereastra;
     const c = d.calitate;
-    $("#continut").innerHTML = `
+    seteazaPanou(`
       <div class="cap-statie"><button class="inapoi" id="inapoi">${ICON.inapoi}Stații</button>
-        <span class="live ${S.demo ? "demo" : ""}"><i></i>${S.demo ? "Demonstrativ" : `Live · ${hh(c.ultima_citire)}`}</span></div>
+        ${S.demo ? '<span class="live demo"><i></i>Demonstrativ</span>' : d.fara_semnal
+          ? `<span class="live offline"><i></i>Fără semnal din ${hh(c.ultima_citire)}</span>` : eticheta(c.ultima_citire)}</div>
       <div class="titlu-statie"><h2>${esc(d.nume)}</h2>
         <p>${TIPURI[d.tip].nume}${d.sector ? ` · Sector ${d.sector}` : ""} · nod ESP32 cu SDS011 și BME280</p></div>
       <div class="erou" style="--c:${culoare(n)}">
@@ -248,7 +316,7 @@
       </section>
       <section class="card ai">
         <div class="ai-cap">${ICON.ai}Prognoză AI<span>${sursaAi}</span></div>
-        <p>${esc(ai.rezumat)}</p>
+        <p>${esc(ai.rezumat || "Încă nu sunt destule date pentru o prognoză.")}</p>
         ${ai.recomandare ? `<p class="rec">${esc(ai.recomandare)}</p>` : ""}
         ${f ? `<div class="fereastra">Cel mai curat aer · ${hh(f.start)}–${hh(f.sfarsit)}</div>` : ""}
       </section>
@@ -260,9 +328,10 @@
           <dt>Corecție de umiditate pentru PM</dt><dd>${c.corectie_activa ? "puternică" : "mică"} · ${fmt(c.umiditate, "umid")}%</dd>
           <dt>Filtrare</dt><dd>median 3 + medie mobilă 3</dd>
           <dt>Model de prognoză</dt><dd>${esc(d.prognoza?.model || "–")}</dd>
-          <dt>Ultima citire</dt><dd>${hh(c.ultima_citire)}</dd>
+          <dt>Ritm de raportare</dt><dd>${c.ritm ? (c.ritm < 120 ? `la ${c.ritm} s` : `la ${Math.round(c.ritm / 60)} min`) : "–"}</dd>
+          <dt>Ultima citire</dt><dd>${c.ultima_citire ? `${hh(c.ultima_citire)}${S.demo ? "" : ` · ${vechime(c.ultima_citire)}`}` : "–"}</dd>
         </dl>
-      </section>`;
+      </section>`);
     grafic();
   }
 
@@ -273,6 +342,10 @@
     const d = S.detalii, p = S.param, ser = d.serii, prog = d.prognoza?.[p];
     const W = Math.max(280, box.clientWidth), H = 176, st = 30, dr = 8, sus = 10, jos = 22;
     const T = ser.timp, F = ser[p].filtrat, B = ser[p].brut;
+    if (!T.length || F.every((v) => v === null)) {
+      box.innerHTML = `<p class="gol">Încă nu sunt măsurători ${PARAM[p].n} la această stație.</p>`;
+      return;
+    }
     const PO = prog ? d.prognoza.ore : [], PV = prog ? prog.valoare : [];
     const t0 = T[0], t1 = PO.length ? PO[PO.length - 1] : T[T.length - 1];
     // scala se face după semnalul filtrat și prognoză; vârfurile brute care o depășesc sunt tăiate sus
@@ -336,27 +409,58 @@
     svg.addEventListener("pointerleave", () => { ghid.style.display = "none"; ind.hidden = true; });
   }
 
-  // ---------- navigare ----------
-  async function deschide(id) {
-    S.selectat = id;
+  // ---------- navigare (fiecare stație are adresa ei: #statie=<id>, merge și butonul Înapoi) ----------
+  const vechime = (t) => {
+    const sec = Math.max(0, Math.round(Date.now() / 1000 - t));
+    return sec < 90 ? `acum ${sec} s` : sec < 5400 ? `acum ${Math.round(sec / 60)} min` : `acum ${Math.round(sec / 3600)} h`;
+  };
+  const statieDinAdresa = () => decodeURIComponent((location.hash.match(/^#statie=(.+)$/) || [])[1] || "");
+
+  async function deschide(id, { istoric = true, zbor = true } = {}) {
+    if (!areDate() || !S.stare.statii.some((q) => q.id === id)) return;
+    S.selectat = id; S.detalii = null; S.eroareStatie = null;
+    if (istoric && statieDinAdresa() !== id) history.pushState(null, "", `#statie=${encodeURIComponent(id)}`);
     deseneazaMarcaje();
     const s = S.stare.statii.find((q) => q.id === id);
-    if (s) {
+    if (zbor) {
       const z = Math.max(harta.getZoom(), 13);
       const pt = harta.project([s.lat, s.lon], z).add(ingust() ? [0, window.innerHeight * 0.2] : [-200, 0]);
       harta.flyTo(harta.unproject(pt, z), z, { duration: 0.6 });
     }
-    S.detalii = await incarcaStatie(id);
-    if (S.selectat !== id) return;
-    randeazaStatie();
+    randeazaIncarcare(id);
     $("#continut").scrollTop = 0;
+    S.detaliiLa = Date.now();
+    await reincarcaStatie(id);
   }
-  function inchide() {
-    S.selectat = null; S.detalii = null;
+  async function reincarcaStatie(id) {
+    try {
+      const d = await incarcaStatie(id);
+      if (S.selectat !== id) return;
+      const sus = $("#continut").scrollTop;
+      S.detalii = d; S.eroareStatie = null;
+      randeazaStatie();
+      $("#continut").scrollTop = sus;
+    } catch (e) {
+      if (S.selectat !== id) return;
+      if (!S.detalii) { S.eroareStatie = e.message; randeazaIncarcare(id); }
+    }
+  }
+  function inchide({ istoric = true } = {}) {
+    S.selectat = null; S.detalii = null; S.eroareStatie = null;
+    if (istoric && statieDinAdresa()) history.pushState(null, "", location.pathname + location.search);
     deseneazaMarcaje();
     randeazaAcasa();
   }
-  const randeaza = () => (S.detalii ? randeazaStatie() : randeazaAcasa());
+  window.addEventListener("popstate", () => {
+    const id = statieDinAdresa();
+    if (id && id !== S.selectat) deschide(id, { istoric: false });
+    else if (!id && S.selectat) inchide({ istoric: false });
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    if ($("#legenda").classList.contains("deschisa")) { $("#buton-legenda").click(); return; }
+    if (S.selectat) inchide();
+  });
 
   $("#continut").addEventListener("click", (ev) => {
     const t = ev.target.closest("button");
@@ -365,6 +469,7 @@
     else if (t.dataset.filtru) { S.filtru = t.dataset.filtru; randeazaAcasa(); deseneazaMarcaje(); }
     else if (t.id === "ordine") { S.ordine = S.ordine === "poluat" ? "curat" : "poluat"; randeazaAcasa(); }
     else if (t.id === "inapoi") inchide();
+    else if (t.id === "reincearca" && S.selectat) deschide(S.selectat, { zbor: false });
     else if (t.dataset.param) { S.param = t.dataset.param; randeazaStatie(); }
     else if (t.id === "tema") schimbaTema();
   });
@@ -376,17 +481,26 @@
   const reda = $("#reda"), cursor = $("#ora"), oraTxt = $("#ora-txt");
   reda.innerHTML = ICON.play;
   function seteazaOra(i) {
+    if (!areDate()) return;
     S.ora = i;
     cursor.value = i;
-    oraTxt.textContent = i === 23 ? "Acum" : `${zi(S.stare.statii[0].istoric[i].ora)} ${hh(S.stare.statii[0].istoric[i].ora)}`;
+    const ora = S.stare.statii[0].istoric[i].ora;
+    oraTxt.textContent = i === 23 ? "Acum" : `${zi(ora)} ${hh(ora)}`;
     deseneazaMarcaje();
     coloreazaCartiere();
-    if (!S.detalii) randeazaAcasa();
+    if (!S.selectat) randeazaAcasa();
+  }
+  function activeazaCronologia() {
+    const activa = areDate();
+    reda.disabled = cursor.disabled = !activa;
+    $("#cronologie").classList.toggle("inactiva", !activa);
+    if (!activa) { opresteRedarea(); oraTxt.textContent = "–"; }
   }
   cursor.addEventListener("input", () => { opresteRedarea(); seteazaOra(Number(cursor.value)); });
   function opresteRedarea() { clearInterval(S.redare); S.redare = null; reda.innerHTML = ICON.play; reda.setAttribute("aria-label", "Redă ultimele 24 de ore"); }
   reda.addEventListener("click", () => {
     if (S.redare) return opresteRedarea();
+    if (!areDate()) return;
     if (S.ora === 23) seteazaOra(0);
     reda.innerHTML = ICON.pauza; reda.setAttribute("aria-label", "Oprește redarea");
     S.redare = setInterval(() => { if (S.ora >= 23) opresteRedarea(); else seteazaOra(S.ora + 1); }, 650);
@@ -401,25 +515,57 @@
       <div class="scala">${NIVELURI.map((_, i) => `<i style="--c:var(--n${i})" title="${NIVELURI[i]}"></i>`).join("")}</div>
       <div class="scala-txt"><span>Bun</span><span>Moderat</span><span>Extrem de slab</span></div>
       <label class="comutator"><span>Estimare PM2.5 pe cartiere</span><input type="checkbox" id="estimare" ${S.estimare ? "checked" : ""}></label>
-      ${S.demo ? "" : `<label class="comutator"><span>Senzori cetățeni</span><input type="checkbox" id="comunitate"></label>
-      <label class="comutator"><span>Străzi</span><input type="checkbox" id="strazi"></label>`}
-      <div class="atribuire">${esc(S.atribuire || "")}${S.demo ? "" : " · Sensor.Community · © CARTO"}</div>`;
+      ${S.demo ? "" : `<label class="comutator"><span>Senzori cetățeni <small id="comunitate-stare"></small></span><input type="checkbox" id="comunitate"></label>
+      <label class="comutator"><span>Străzi <small id="strazi-stare"></small></span><input type="checkbox" id="strazi"></label>`}
+      <div class="atribuire">${esc(S.atribuire || "")}${S.demo ? "" : " · Sensor.Community · Străzi: © OpenStreetMap"}</div>`;
   }
-  $("#legenda").addEventListener("change", async (ev) => {
-    if (ev.target.id === "estimare") { S.estimare = ev.target.checked; coloreazaCartiere(); }
-    if (ev.target.id === "comunitate") {
-      if (!ev.target.checked) { stratComunitate?.remove(); return; }
-      const senzori = await (await fetch("api/comunitate")).json();
+  async function arataComunitatea(cutie) {
+    const st = $("#comunitate-stare");
+    st.textContent = "· se încarcă…";
+    try {
+      const r = await fetch("api/comunitate", { cache: "no-store" });
+      const { senzori, disponibil } = await r.json();
+      if (!cutie.checked) return;
+      if (!disponibil || !senzori.length) {
+        st.textContent = "· indisponibil acum";
+        cutie.checked = false;
+        return;
+      }
+      stratComunitate?.remove();
       stratComunitate = L.layerGroup(senzori.map((q) => L.circleMarker([q.lat, q.lon], { radius: 4, className: "comunitate" })
-        .bindTooltip(`Senzor cetățean #${q.id} · PM2.5 ${fmt(q.pm25)} µg/m³`, { className: "eticheta-cartier" })
+        .bindTooltip(`Senzor cetățean #${esc(q.id)} · PM2.5 ${fmt(q.pm25)} µg/m³ · PM10 ${fmt(q.pm10)} µg/m³`, { className: "eticheta-cartier" })
         .on("add", (e) => e.target.getElement()?.style.setProperty("--c", culoare(nivel("pm25", q.pm25))))));
       stratComunitate.addTo(harta);
+      st.textContent = `· ${senzori.length}`;
+    } catch (e) {
+      st.textContent = "· indisponibil acum";
+      cutie.checked = false;
+    }
+  }
+  // străzile vin de la OpenStreetMap (fără cheie); CSS-ul le face monocrome, luminoase sau întunecate după temă
+  function arataStrazile() {
+    stratStrazi?.remove();
+    let erori = 0;
+    stratStrazi = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { className: "strazi", maxZoom: 19 })
+      .on("tileerror", () => {
+        if (++erori === 6) {  // fără internet: oprim stratul în loc să cerem la nesfârșit
+          stratStrazi.remove(); stratStrazi = null;
+          $("#strazi").checked = false;
+          $("#strazi-stare").textContent = "· indisponibil acum";
+        }
+      })
+      .on("tileload", () => { $("#strazi-stare").textContent = ""; })
+      .addTo(harta);
+  }
+  $("#legenda").addEventListener("change", (ev) => {
+    if (ev.target.id === "estimare") { S.estimare = ev.target.checked; coloreazaCartiere(); }
+    if (ev.target.id === "comunitate") {
+      if (ev.target.checked) arataComunitatea(ev.target);
+      else { stratComunitate?.remove(); stratComunitate = null; $("#comunitate-stare").textContent = ""; }
     }
     if (ev.target.id === "strazi") {
-      if (!ev.target.checked) { stratStrazi?.remove(); return; }
-      const intunecat = getComputedStyle(document.documentElement).colorScheme === "dark";
-      stratStrazi = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${intunecat ? "dark_all" : "light_all"}/{z}/{x}/{y}{r}.png`,
-        { subdomains: "abcd", className: "strazi", maxZoom: 19 }).addTo(harta);
+      if (ev.target.checked) arataStrazile();
+      else { stratStrazi?.remove(); stratStrazi = null; }
     }
   });
   $("#buton-legenda").addEventListener("click", () => {
@@ -451,18 +597,60 @@
 
   window.addEventListener("resize", () => { if (S.detalii) grafic(); });
 
-  // ---------- pornire ----------
+  // ---------- pornire și reîmprospătare live ----------
+  function actualizeazaEticheta() {
+    const el = $("#continut .cap-statie .live");
+    const s = S.stare.statii.find((q) => q.id === S.selectat);
+    if (!el || !s || s.fara_semnal) return;
+    el.outerHTML = eticheta(s.ultima);
+  }
+
+  async function reimprospateaza() {
+    const aveaDate = areDate();
+    await incarcaStare();
+    activeazaCronologia();
+    if (!areDate()) {
+      S.selectat = null; S.detalii = null;
+      randeazaAsteptare();
+      deseneazaMarcaje();
+      coloreazaCartiere();
+      return;
+    }
+    if (!aveaDate) {  // primele date: desenăm totul și deschidem stația din adresă, dacă e una
+      seteazaOra(23);
+      const id = statieDinAdresa();
+      if (id) deschide(id, { istoric: false });
+      return;
+    }
+    if (S.redare) return;  // în timpul redării cronologiei nu schimbăm datele sub cursor
+    deseneazaMarcaje();
+    coloreazaCartiere();
+    if (!S.selectat) randeazaAcasa();
+    else actualizeazaEticheta();
+  }
+
+  async function bucla() {
+    await reimprospateaza();
+    if (S.selectat && S.detalii && Date.now() - (S.detaliiLa || 0) > REIMPROSPATARE_STATIE) {
+      S.detaliiLa = Date.now();
+      reincarcaStatie(S.selectat);
+    }
+    // cât timp nu sunt date sau serverul nu răspunde, verificăm la 3 s; apoi la 10 s
+    setTimeout(bucla, S.conexiune === "ok" ? REIMPROSPATARE : 3000);
+  }
+
   (async () => {
     await Promise.all([incarcaHarta(), incarcaStare()]);
     randeazaLegenda();
+    activeazaCronologia();
     deseneazaMarcaje();
-    coloreazaCartiere();
-    seteazaOra(23);
-    if (!S.demo) {
-      setInterval(async () => {
-        await incarcaStare();
-        if (S.ora === 23) { deseneazaMarcaje(); coloreazaCartiere(); if (!S.detalii) randeazaAcasa(); }
-      }, 60000);
+    if (areDate()) {
+      seteazaOra(23);
+      const id = statieDinAdresa();
+      if (id) deschide(id, { istoric: false });
+    } else {
+      randeazaAsteptare();
     }
+    if (!S.demo) setTimeout(bucla, S.conexiune === "ok" ? REIMPROSPATARE : 3000);
   })();
 })();

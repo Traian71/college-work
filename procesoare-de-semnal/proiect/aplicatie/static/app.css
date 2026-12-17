@@ -92,7 +92,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outl
   box-shadow: var(--umbra); border-radius: 8px; padding: 3px 8px; font-size: 12px;
 }
 .leaflet-tooltip.eticheta-cartier::before { display: none; }
-.strazi { opacity: 0.55; }
+.strazi { opacity: 0.5; filter: grayscale(1) contrast(0.9) brightness(1.06); }
+:root[data-theme="dark"] .strazi { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.85); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .strazi { filter: grayscale(1) invert(1) brightness(0.8) contrast(0.85); } }
 
 .marcaj { background: none; border: 0; }
 .marcaj svg { display: block; overflow: visible; transition: transform 0.18s ease; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18)); }
@@ -103,6 +105,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outl
 .marcaj.ales svg { transform: scale(1.3); }
 .marcaj.ales .forma { stroke: var(--text); }
 .marcaj.stins { opacity: 0.25; }
+.marcaj.fara-semnal .forma { fill: var(--text-3); }
+.marcaj.fara-semnal svg { opacity: 0.6; }
 .comunitate { fill: var(--c); fill-opacity: 0.85; stroke: var(--contur-marcaj); stroke-width: 1; }
 
 /* ---------- panou ---------- */
@@ -127,6 +131,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outl
 .live { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 12px; }
 .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--n0); box-shadow: 0 0 0 3px color-mix(in srgb, var(--n0) 22%, transparent); }
 .live.demo i { background: var(--text-3); box-shadow: none; }
+.live.offline i { background: var(--n4); box-shadow: 0 0 0 3px color-mix(in srgb, var(--n4) 22%, transparent); }
+.live:not(.demo):not(.offline) i { animation: puls 2.4s ease-in-out infinite; }
+@keyframes puls { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--n0) 8%, transparent); } }
+.punct.se-incarca { animation: clipire 1.2s ease-in-out infinite; }
+@keyframes clipire { 50% { opacity: 0.35; } }
+.rezumat-oras code, .card code { font: 12.5px ui-monospace, "SF Mono", Menlo, monospace; background: var(--hover); padding: 1px 4px; border-radius: 4px; }
+.gol { color: var(--text-2); font-size: 13px; margin: 8px 0; }
+.se-incarca-card p { margin: 0; color: var(--text-2); animation: clipire 1.2s ease-in-out infinite; }
+.card > p { margin: 0 0 8px; }
+.buton-text { color: var(--text); font-weight: 600; font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--linie); }
+.buton-text:hover { background: var(--hover); }
 .buton-tema { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--text-2); }
 .buton-tema:hover { background: var(--hover); }
 
@@ -244,7 +259,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outl
 /* ---------- cronologia și legenda ---------- */
 .cronologie {
   position: fixed; z-index: 450; left: calc(max(16px, env(safe-area-inset-left, 0px)) + 392px + 16px);
-  right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  right: calc(max(16px, env(safe-area-inset-right, 0px)) + 48px); bottom: max(16px, env(safe-area-inset-bottom, 0px));
   margin: 0 auto; max-width: 560px; display: flex; align-items: center; gap: 12px; padding: 10px 14px;
   background: var(--panou); border-radius: 14px; box-shadow: var(--umbra); border: 1px solid var(--linie);
   backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6);
@@ -252,6 +267,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outl
 .cronologie button { width: 30px; height: 30px; border-radius: 50%; background: var(--text); color: var(--fundal); display: grid; place-items: center; flex: none; }
 .cronologie svg { width: 12px; height: 12px; }
 .cronologie input[type="range"] { flex: 1; min-width: 0; accent-color: var(--text); }
+.cronologie.inactiva button, .cronologie.inactiva input { opacity: 0.35; cursor: default; }
 .cronologie output { width: 74px; text-align: right; font-size: 12.5px; color: var(--text-2); flex: none; }
 
 .legenda {
@@ -270,6 +286,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outl
 .scala i:last-child { border-radius: 0 3px 3px 0; }
 .scala-txt { display: flex; justify-content: space-between; color: var(--text-2); font-size: 11px; margin-top: 4px; }
 .legenda .comutator { margin-top: 10px; display: flex; justify-content: space-between; width: 100%; }
+.legenda .comutator small { color: var(--text-3); font-size: 11px; }
 .atribuire { margin-top: 10px; color: var(--text-3); font-size: 10.5px; line-height: 1.35; }
 .buton-legenda { display: none; }
 
