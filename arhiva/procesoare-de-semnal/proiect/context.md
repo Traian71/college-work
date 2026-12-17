@@ -134,3 +134,9 @@
 - Pentru asta am oprit VM-urile Lyra 201, 220 și 221 (`qm shutdown`; rămân pe disc, au `onboot=1`, deci pornesc iar la un restart al lui Orion). VM-ul 210 `iot-platform` (Distrigaz, LTE) n-a fost atins.
 - Verificare: `curl https://vazduh.orioncloud.dev/api/sanatate`; jurnale: `pct exec 230 -- journalctl -u vazduh -u vazduh-tunel -f`.
 - **17 dec, seara:** graficul stației are acum vederea „Live 1 h” (implicit): fiecare citire din ultima oră (`serii.recent` în `/api/statie`), un punct care pulsează cu ultima valoare, reîmprospătare la ~10 s; „48 h” păstrează vederea veche cu prognoza. Cronologia scrie „Ultimele 24 h” (redă ultimele 24 de ore pe hartă, oră cu oră; la „Acum” harta e live). `index.html` cere `app.js`/`app.css` cu `?v=` (Cloudflare le ține 4 h în cache). Urcat și pe Orion.
+
+## Prezentarea finală (P6, 17 dec 2026)
+
+- **Cerere:** prezentare PowerPoint de ~10 slide-uri pentru produsul final: cum e aplicația, unde e găzduită, cum funcționează, punctele slabe ale PoC-ului cerute de profesoară și cum le-am rezolvat, cum ne diferențiem și cum o vindem.
+- **Livrabil:** `procesoare-de-semnal/proiect/Pr2026 –File-Mitita_131451_Prezentare.pptx` (11 slide-uri, cu note pentru vorbitor), copie pe Desktop. Sursa: `sursa/prezentare/prezentare.js` (pptxgenjs) + capturile din aplicația live și codul QR spre vazduh.orioncloud.dev.
+- Conținut: titlu, ce am construit, punctele slabe P0–P2 → acum, prelucrarea semnalului (grafic brut vs filtrat), arhitectură și găzduire (Orion, LXC 230, tunel Cloudflare), aplicația, concurenți, ce oferim în plus, cum o vindem, limite rămase și pași următori, final cu QR.
