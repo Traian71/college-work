@@ -212,11 +212,12 @@ async function icon(Comp, color) {
     { text: "Filtre și ordonare după poluare", options: { bullet: true, breakLine: true } },
     { text: "Pagina stației, cu semnal brut", options: { bullet: true, breakLine: true } },
     { text: "Prognoză 24 h și cel mai curat interval", options: { bullet: true, breakLine: true } },
-    { text: "Cronologie: ultimele 7 zile", options: { bullet: true, breakLine: true } },
+    { text: "Grafic live pe ultima oră", options: { bullet: true, breakLine: true } },
+    { text: "Cronologie: ultimele 24 h", options: { bullet: true, breakLine: true } },
     { text: "Alertă la depășirea limitelor", options: { bullet: true, breakLine: true } },
     { text: "Stație „Fără semnal” după 15 min", options: { bullet: true } },
   ], { x: 9.95, y: 1.5, w: 2.8, h: 4.4, fontSize: 14, color: C.text1, valign: "top", margin: 0, paraSpaceAfter: 8, isTextBox: true, objectName: "Funcții" });
-  s.addNotes("Aici fac demonstrația live: deschid vazduh.orioncloud.dev, filtrez pe școli, deschid o stație, pornesc semnalul brut, apoi redau cronologia pe ultimele 7 zile.");
+  s.addNotes("Aici fac demonstrația live: deschid vazduh.orioncloud.dev, filtrez pe școli, deschid o stație, arăt graficul live care avansează la fiecare citire, pornesc semnalul brut, apoi redau pe hartă ultimele 24 de ore.");
 
   // ---------- 7. Piața ----------
   pres.addSection({ title: "Piața" });
