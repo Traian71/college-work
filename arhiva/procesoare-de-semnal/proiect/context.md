@@ -125,3 +125,11 @@
   ramura de eroare). Artefactul de previzualizare (`sursa/previzualizare/`) nu e refăcut cu interfața nouă.
   Dacă `./porneste.sh` dă „permission denied”, bitul de execuție nu s-a păstrat: `chmod +x porneste.sh`.
 - **Status:** gata de rulat pe Mac; urcat pe `main` (17 dec 2026).
+
+## Online pentru prezentare: https://vazduh.orioncloud.dev (17 dec 2026)
+
+- Rulează pe Orion (Proxmox, Tailscale 100.122.119.92), în containerul LXC **230 `vazduh`** (Debian 13, Python 3.13), în `/opt/vazduh`, pe routerul LTE (DHCP, 192.168.100.140). Routerul de acasă (192.168.1.1) nu răspundea pe cablul lui Orion.
+- Servicii systemd în container: `vazduh` (`porneste.py --fara-browser`: server + simulator, 18 noduri la 30 s) și `vazduh-tunel` (tunel Cloudflare cu nume `vazduh`, config în `/root/.cloudflared/config.yml`). Ambele pornesc singure la boot (`onboot=1`).
+- Instalare: `sursa/deploy-orion.sh` (venv + requirements, cloudflared din release-ul oficial). Tunelurile rapide trycloudflare n-au primit DNS, de aceea s-a făcut tunelul cu nume pe `orioncloud.dev`.
+- Pentru asta am oprit VM-urile Lyra 201, 220 și 221 (`qm shutdown`; rămân pe disc, au `onboot=1`, deci pornesc iar la un restart al lui Orion). VM-ul 210 `iot-platform` (Distrigaz, LTE) n-a fost atins.
+- Verificare: `curl https://vazduh.orioncloud.dev/api/sanatate`; jurnale: `pct exec 230 -- journalctl -u vazduh -u vazduh-tunel -f`.
